@@ -5,7 +5,7 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 ## 1. More reasons to replay
 
 - Challenges (S): one goal per run, such as "knife only until round 5", paid in points.
-- Gun levels (M): kills with a gun unlock scopes, bigger magazines and paint, kept between runs.
+- Levelling (L): character levels, skills, weapon mastery and unlocks kept between runs. See LEVELING.md.
 
 ## 2. Tougher enemies
 
