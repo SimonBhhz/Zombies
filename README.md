@@ -17,6 +17,10 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
 
+## Developer menu
+
+Pause the game and tap "Developer menu is off" to switch it on. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.
+
 ## Spoiler: the secret
 
 Three porcelain dolls are hidden in room corners, in three different rooms each run. Take all three with the power on, and a portal opens on the lobby floor. It leads to Room 13 and the forge, which has two upgrades per gun. Level 2 costs 5,000 points and gives more ammo and damage. Level 3 costs 7,500 and adds fire, frost or shock. Swapping the effect costs 2,500. You get 30 seconds there; then the portal recharges for 60.

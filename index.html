@@ -56,6 +56,12 @@ h1,h2{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;line-height:.95
 #call b{color:var(--or);font-weight:800;display:block}
 #hud.call #msg{display:none}
 #end{background:#120d0c;justify-content:center}#end>:first-child{margin-top:auto}#end>:last-child{margin-bottom:auto}#end h2{color:var(--or);margin-top:18px}#art{width:100%;max-width:400px;flex:none}#art svg{display:block;width:100%;border-radius:14px}#e3{color:var(--or)}
+#devb{pointer-events:auto;position:absolute;right:calc(14px + var(--r));top:calc(68px + var(--t));min-width:50px;height:44px;border-radius:12px;background:#120d0cb0;color:var(--or);font-weight:800;touch-action:none}
+#dev,#page{background:#120d0c}
+#tools{width:100%;max-width:360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+#tools h3{grid-column:1/-1;margin:8px 0 0;font-size:18px;font-weight:800;text-align:left;line-height:1.1}
+#tools button{min-height:48px;padding:6px 10px;border-radius:10px;background:#3a2c26;font-size:18px;line-height:1.1}
+#tools button.on{background:var(--or);color:#120d0c;font-weight:800}#tools button:active{transform:scale(.97)}#tools button:disabled{opacity:.4}
 #leaf{width:100%;max-width:350px;padding:26px 22px 34px 48px;text-align:left;color:#33221a;background:linear-gradient(90deg,#0000 34px,#c3191b66 34px 36px,#0000 36px),repeating-linear-gradient(#ecdfc2 0 29px,#cfc0a0 29px 30px);clip-path:polygon(0 0,100% 1%,99% 96%,90% 98%,80% 95%,68% 99%,55% 96%,42% 99%,29% 96%,15% 99%,1% 96%);line-height:30px}
 #leaf small{display:block;font-size:15px}#leaf strong{display:block;font:700 31px/30px Caveat,"Bradley Hand",cursive}
 #leaf p{margin:0 0 30px;font-size:17px}#leaf p:last-child{margin:0}#leaf em{display:block;font:700 23px/30px Caveat,"Bradley Hand",cursive;color:#a11517}
@@ -83,6 +89,7 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
     <button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="2" width="5" height="16"/><rect x="12" y="2" width="5" height="16"/></svg></button></div>
   <div id="mid"><div id="boss" hidden>The Night Manager<i><b id="bhp"></b></i></div><div id="buffs"></div><div id="call" role="button" aria-live="polite" hidden><b id="who"></b><span id="line"></span></div></div>
   <div id="msg"><h2 id="mh"></h2><p id="mp"></p></div>
+  <button id="devb" hidden>Dev</button>
   <button id="use" hidden></button>
   <button class="act" id="load" aria-label="Reload"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M32 13A14 14 0 1 0 34 23M33 4v10H23"/></svg></button>
   <button class="act" id="nade" aria-label="Throw grenade"><svg viewBox="0 0 40 40" fill="currentColor"><circle cx="18" cy="25" r="12"/><rect x="13" y="6" width="10" height="8" rx="2"/><path d="M22 7h8q5 1 4 9l-3-1q0-4-3-4h-6z"/></svg><span id="nn">2</span></button>
@@ -101,7 +108,8 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
   <li><b>Look closely.</b> Someone never checked out.</li>
   <li><b>Swap guns</b> by tapping your ammo counter.</li></ul>
   <p class="sub" id="goal" hidden></p>
-  <button class="go" id="resume">Resume</button><button class="go alt" id="book" hidden></button><button class="go alt" id="quit">Back to menu</button><button class="go txt" id="auto"></button><button class="go txt snd" style="margin-top:0"></button></div>
+  <button class="go" id="resume">Resume</button><button class="go alt" id="book" hidden></button><button class="go alt" id="quit">Back to menu</button><button class="go txt" id="auto"></button><button class="go txt snd" style="margin-top:0"></button><button class="go txt" id="devset" style="margin-top:0"></button></div>
+<div class="screen dim" id="dev" hidden><h2>Developer</h2><p class="sub" id="devinfo"></p><div id="tools"></div><button class="go" id="devback">Back to the game</button></div>
 <div class="screen dim" id="page" hidden><div id="leaf"></div><button class="go" id="turn"></button></div>
 <div class="screen" id="end" hidden><div id="art"></div><h2 id="et"></h2><p class="sub" id="e1"></p><p class="sub" id="e2"></p><p class="sub" id="e3"></p><button class="go" id="stay"></button><button class="go alt" id="bye">Back to menu</button></div>
 <div class="screen dim" id="over" hidden><h2 id="oh" style="color:var(--red)"></h2><p id="ob" class="sub"></p>
@@ -380,7 +388,7 @@ const LEAVES=[
 const HOMES=[{n:'Ada',x:px(3.5),y:px(14)+16,t:'Lay Ada\'s doll on her bed',g:'Your guns do 15% more damage.',l:['I only asked who was hammering at three in the morning.','It was him, boarding up my door. Here, take my temper. I\'m done with it.']},
   {n:'June',x:px(3),y:px(25)+16,t:'Put June\'s doll in machine 3',g:'You start healing twice as soon.',l:['I hid in machine three. Clever, I thought. Then he found a coin.','Take this. Everything comes out in the wash.']},
   {n:'Wren',x:px(26.5),y:px(13)+16,t:'Sit Wren\'s doll in her booth',g:'You have 50 more health.',l:['Two days under this table, and he only found me because of the crumbs.','Worth it. Finish the slice for me?']}];
-const LECT={x:px(7),y:px(3)+10},ABOOK={x:px(42),y:px(11)},NEAR=170;let defend=null,final=null,vents=[],hard=false;
+const LECT={x:px(7),y:px(3)+10},ABOOK={x:px(42),y:px(11)},NEAR=170;const dev={on:load('dev',false),god:false,ammo:false,kill:false,freeze:false};let cheat=false,devQuick=false,defend=null,final=null,vents=[],hard=false;
 const newQuest=()=>({step:0,pages:0,dolls:[0,0,0],bought:false}),ends=load('ends',{});
 /* step: 0 not started, 1 first call, 2 hunting pages, 3 second call, 4 act finished */
 let quest=newQuest(),phone={ring:0,wait:0,tick:0},call=null,bellAt=-1,leaf=0,leafEnd=null;
@@ -409,7 +417,7 @@ function defendTick(dt){
 /* act 5: the furnace hall. stage 1 shield fires, 2 the fight, 3 his offer */
 function startFinal(){
   saveRun();egg.away=0;egg.cool=0;defend=null;zs=[];bs=[];nades=[];thrown=[];drops=[];left=0;bossDue=false;restT=0;P.x=px(45);P.y=px(16);P.hp=P.max;P.inv=2;flowKey=-1;reflow();cam.x=P.x;cam.y=P.y;shake=16;S.power();S.round();
-  const z=mk('boss',px(45),px(9));z.hp=z.max=zHp()*100;Object.assign(z,{lockT:9,chT:5,keyT:7,wind:0,rush:0,phase:0,again:0,shield:true});zs.push(z);
+  const z=mk('boss',px(45),px(9));z.hp=z.max=zHp()*50;Object.assign(z,{lockT:9,chT:5,keyT:7,wind:0,rush:0,phase:0,again:0,shield:true});zs.push(z);
   [['Ada',41,9,'shock'],['June',49,9,'frost'],['Wren',45,12,'fire']].forEach(([n,x,y,weak])=>{const f=mk('flame',px(x),px(y));Object.assign(f,{n,weak});zs.push(f)});
   final={stage:1,boss:z,sp:7,vt:9,am:30,burst:0};
   talk('The Night Manager',['Room 12. You are early for checkout.','I burn the names, and the names keep the lights on. It is only business.'],()=>{if(final)say('Put out the fires','Three burning names protect him. The matching effect does triple damage.',4.5)});
@@ -442,7 +450,34 @@ function scene(k){
   else{q+=man(196,'#a5542a',R('#2b3a36',189,143,14,6,3));if(k==='dot')q+='<path d="M222 157h8l7 23h-22z" fill="#c3191b"/>'+R('#241519',220,178,3,10)+R('#241519',228,178,3,10)+'<circle cx="226" cy="150" r="9" fill="#5a2b1c"/><circle cx="226" cy="152" r="6" fill="#e0b088"/>'+R('#120d0c',220,149,12,3.5,1)+R('#e8b43a',239,172,15,12,2)}
   return`<svg viewBox="0 0 360 220" role="img" aria-label="The Lantern Motel ${night?'at night':'at sunrise'}">${q}</svg>`;
 }
-function record(){const rec=round>best.round||(round===best.round&&kills>best.kills);if(rec){best={round,kills};save('best',best)}return rec}
+/* ---------- Developer menu ---------- */
+const devActive=()=>dev.god||dev.ammo||dev.kill||dev.freeze;
+function goRound(n){zs=[];thrown=[];defend=null;endCall();bossDue=false;left=0;round=n;newRound()}
+function openAllDoors(){for(const d of DOORS){d.open=true;d.lock=0;open.add(d.a).add(d.b)}buildGrid();paintGround()}
+function openPortal(){power=true;egg.dolls=[1,1,1];openGate();egg.cool=0}
+function nextStory(){
+  endCall();defend=null;const q=quest;
+  if(q.step===0){openPortal();ringSoon(1,3)}else if(q.step===1){q.step=2;bellAt=hounds?-1:left}else if(q.step===2){q.pages=3;ringSoon(3,3)}else if(q.step===3)q.step=4;
+  else if(q.step===4){q.dolls=[1,1,1];setMax();P.hp=P.max;ringSoon(5,3)}else if(q.step===5)q.step=6;else if(q.step===6){q.step=7;q.pages=4}else if(q.step===7){startFinal();return true}
+}
+// [label, action, unavailable?]; an action that returns true closes the menu and goes back to the game
+const flip=k=>()=>{dev[k]=!dev[k]};
+const TOOLS=[['Cheats'],['Immortality',flip('god'),0,'god'],['Endless ammo',flip('ammo'),0,'ammo'],['One-hit kills',flip('kill'),0,'kill'],['Freeze zombies',flip('freeze'),0,'freeze'],
+  ['Points'],['+1,000',()=>{points+=1000}],['+10,000',()=>{points+=10000}],
+  ['Rounds'],['Skip this round',()=>{goRound(round+1);return true},()=>final],['Skip 5 rounds',()=>{goRound(round+5);return true},()=>final],['Next boss round',()=>{goRound((round/10|0)*10+10);return true},()=>final],['Back to round 1',()=>{goRound(1);return true},()=>final],
+  ['Weapons and perks'],[()=>'Gun: '+GUN[gunNow().k].n,()=>{const k=Object.keys(GUN),w=gunNow(),other=P.guns[1-P.gi]?.k;let i=k.indexOf(w.k);do i=(i+1)%k.length;while(k[i]===other);P.guns[P.gi]=newGun(k[i],w.lv||1);P.rl=0}],[()=>'Gun level: '+(gunNow().lv||1),()=>{const w=gunNow();P.guns[P.gi]=newGun(w.k,(w.lv||1)%3+1);P.rl=0}],
+  [()=>gunNow().lv>2?'Effect: '+FX[gunNow().fx].n:'Effect: level 3 only',()=>{const w=gunNow();w.fx=FXK[(FXK.indexOf(w.fx)+1)%3]},()=>gunNow().lv<3],['All perks',()=>{P.perks=Object.keys(PERK);setMax();P.hp=P.max},()=>P.perks.length===Object.keys(PERK).length],
+  ['Map and enemies'],['Open all doors',openAllDoors,()=>DOORS.every(d=>d.open)],['Turn on power',()=>{power=true;openGate()},()=>power],['Open the portal',openPortal,()=>egg.open&&egg.cool<=0],['Call the Night Manager',()=>{spawnBoss();return true},()=>final||egg.away>0||zs.some(z=>z.k==='boss')],
+  ['Kill all zombies',()=>{for(const z of zs)if(z.k!=='boss'&&z.k!=='flame')hurtZ(z,1e9,0,0,'nuke')}],['Drop max ammo',()=>{drops.push({x:P.x+50*(walk(P.x+50,P.y)?1:-1),y:P.y,k:'ammo',l:30});return true}],
+  ['Story'],[()=>['Start act 2','Answer first call','Get all pages','Answer second call','Take dolls home','Answer third call','Get master key','Start final fight','','Story finished'][quest.step],()=>nextStory(),()=>final||quest.step>7]];
+function drawTools(){
+  $('devinfo').textContent=`Round ${round}, ${points.toLocaleString('en')} points. Runs that use these tools do not count as a best.`;const el=$('tools');el.textContent='';
+  for(const[n,f,no,k]of TOOLS){const e=document.createElement(f?'button':'h3');e.textContent=typeof n==='function'?n():n;if(f){e.disabled=!!(no&&no());if(k){e.classList.toggle('on',dev[k]);e.textContent+=dev[k]?': on':': off';e.setAttribute('aria-pressed',dev[k])}
+    e.onclick=()=>{cheat=true;S.buy();if(f()){closeDev(true)}else drawTools()}}el.append(e)}
+}
+function openDev(quick){if(state==='play')pause();if(state!=='paused')return;devQuick=quick;drawTools();$('devback').textContent=quick?'Back to the game':'Back';$('dev').hidden=false;$('dev').scrollTop=0}
+function closeDev(play){$('dev').hidden=true;if(play||devQuick)resume();hud()}
+function record(){const rec=!cheat&&(round>best.round||(round===best.round&&kills>best.kills));if(rec){best={round,kills};save('best',best)}return rec}
 function ending(k){
   const e=ENDS[k];endCall();releaseInput();record();state='ending';ends[k]=1;save('ends',ends);quest.step=9;final=null;zs=[];
   if(k==='desk'){save('run',null);save('shift',true)}else saveRun();
@@ -478,7 +513,7 @@ const newHero=()=>({x:px(16),y:px(14),a:0,hp:100,max:100,guns:[newGun('pistol')]
 const has=k=>P.perks.includes(k);
 function resize(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=vw*dpr;cv.height=vh*dpr;dark.width=Math.ceil(vw/4);dark.height=Math.ceil(vh/4)}
 const zoom=()=>clamp(Math.sqrt(vw*vh)/(state==='menu'?480:610),.7,2);
-function show(id){for(const s of['menu','paused','over','page','end'])$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='over'||id==='end'}
+function show(id){for(const s of['menu','paused','over','page','end','dev'])$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='over'||id==='end'}
 function say(h,p='',t=2.5){$('mh').textContent=h;$('mp').textContent=p;$('msg').classList.add('on');msgT=t}
 function resetWorld(){zs=[];bs=[];ps=[];drops=[];nades=[];texts=[];rings=[];bolts=[];thrown=[];open=new Set(['lobby']);power=false;for(const d of DOORS)d.open=false;for(const w of WINS)w.b=6;crate={loc:Math.random()*3|0,phase:'idle',t:0,t2:0,uses:0,gun:'pistol'};insta=twice=0;egg={dolls:[0,0,0],open:false,away:0,cool:0};P=newHero();for(const d of DOORS)d.lock=0;bossDue=false;quest=newQuest();defend=final=null;vents=[];phone={ring:0,wait:0,tick:0};bellAt=-1;endCall();deal(shuffleSetup());releaseInput()}
 function menu(){
@@ -490,10 +525,10 @@ function menu(){
 function start(s){
   wakeAudio();resetWorld();points=500;earned=kills=0;round=1;hc={};
   if(s){try{deal(s.setup||BASE);round=s.round;points=s.points;earned=s.earned;kills=s.kills;power=s.power;s.doors.forEach((o,i)=>{if(o&&DOORS[i]){DOORS[i].open=true;open.add(DOORS[i].a).add(DOORS[i].b)}});s.wins.forEach((b,i)=>{if(WINS[i])WINS[i].b=b});P.perks=s.perks.filter(k=>PERK[k]);P.guns=s.guns.filter(w=>GUN[w.k]);for(const w of P.guns){w.lv=w.lv||(w.up?3:1);w.up=w.lv>1;if(w.lv>2&&!FX[w.fx])w.fx=pickOne(FXK)}if(!P.guns.length)P.guns=[newGun('pistol')];P.nades=s.nades;{quest={...newQuest(),...s.quest};if(s.quest?.bought===undefined)quest.bought=P.perks.length>0;phone.wait=6}if(s.egg){egg.dolls=s.egg.dolls;if((egg.open=!!s.egg.open))open.add('vault')}}catch{save('run',null);return start()}}
-  hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
+  cheat=!!s?.cheat||devActive();hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
   buildGrid();paintGround();cam.x=P.x;cam.y=P.y;state='play';show('');newRound();
 }
-function saveRun(){save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open},setup,quest,shift:hard});}
+function saveRun(){save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open},setup,quest,shift:hard,cheat});}
 function newRound(){
   if(egg.open&&!quest.step)ringSoon(1,8);
   saveRun();
@@ -511,7 +546,7 @@ function roundMark(){
 const zHp=()=>Math.round((round<10?50+round*100:950*Math.pow(1.1,round-9))*(hard?1.5:1));
 function mk(k,x,y){
   const r=Math.random(),run=clamp((round-2)*.13,0,.95),sp=k==='boss'?80:k==='hound'?rnd(185,160):k==='brute'?62:r<run*.55&&round>5?rnd(128,112):r<run?rnd(98,84):rnd(52,36);
-  const h=k==='flame'?zHp()*20:k==='boss'?zHp()*60:k==='hound'?zHp()*.6:k==='brute'?zHp()*6+600:zHp();return{k,x,y,hp:h,max:h,sp:hard?sp*1.12:sp,v:Math.random()*60|0,t:rnd(9),face:x>P.x?-1:1,flash:0,hitW:0,hitC:0,st:'in',tm:0,kx:0,ky:0,gr:rnd(9,2)};
+  const h=k==='flame'?zHp()*20:k==='boss'?zHp()*30:k==='hound'?zHp()*.6:k==='brute'?zHp()*6+600:zHp();return{k,x,y,hp:h,max:h,sp:hard?sp*1.12:sp,v:Math.random()*60|0,t:rnd(9),face:x>P.x?-1:1,flash:0,hitW:0,hitC:0,st:'in',tm:0,kx:0,ky:0,gr:rnd(9,2)};
 }
 function spotNear(a,b){reflow();const c=[];for(let i=0;i<flow.length;i++)if(flow[i]>=a&&flow[i]<=b)c.push(i);if(!c.length)return null;const i=pickOne(c);return[(i%GW+.5)*T,((i/GW|0)+.5)*T]}
 /* at 75, 50 and 25% health he slips away, calls the staff, then steps out somewhere close, angrier */
@@ -546,6 +581,7 @@ function pay(n,x,y){n*=(twice>0?2:1)*(hard?2:1);points+=n;earned+=n;if(x!==undef
 function hurtZ(z,d,kx=0,ky=0,how='gun'){
   if(z.dead||z.st==='gone')return;if(z.shield){z.flash=.03;return}const big=z.k==='brute'||z.k==='boss'||z.k==='flame';if(insta>0&&!big)d=1e9;
   if(z.k==='boss')d=Math.min(d,z.max*.0125); // no single hit may skip the fight
+  if(dev.kill)d=1e9;
   z.hp-=d;z.flash=.06;
   if(final&&z.k==='boss'&&z.hp<=z.max*.1){z.hp=z.max*.1;offer();return}
   if(z.k==='boss'&&z.phase<3&&z.hp<=z.max*(.75-z.phase*.25)){z.hp=z.max*(.75-z.phase*.25);vanish(z)}
@@ -560,11 +596,11 @@ const m=z.k==='flame'?0:z.k==='boss'?.04:big?.1:1;z.kx+=kx*m;z.ky+=ky*m;
   else if(z.st==='in'&&dropN<4&&(z.k==='brute'||Math.random()<.04)){dropN++;drops.push({x:z.x,y:z.y,k:pickOne(['ammo','insta','twice','nuke','wood']),l:26})}
 }
 function hurtP(d){
-  if(P.inv>0||P.down>0||state!=='play')return;P.hp-=d;P.hurt=.4;P.safe=0;shake=Math.max(shake,8);S.hurt();puff(P.x,P.y-25,'#8c1412',8,130);
+  if(dev.god||P.inv>0||P.down>0||state!=='play')return;P.hp-=d;P.hurt=.4;P.safe=0;shake=Math.max(shake,8);S.hurt();puff(P.x,P.y-25,'#8c1412',8,130);
   if(P.hp>0)return;P.hp=0;
   if(has('revive')){P.down=3;P.perks=[];setMax();P.rl=0;say('Down!','Second Breath is bringing you back.',3);S.boom();return}
   state='over';endCall();if(!final)save('run',null);S.boom();S.round();const rec=record();
-  $('oh').textContent='You lasted '+(round===1?'1 round':round+' rounds');$('ob').textContent=rec?'That is your new best.':`Your best is round ${best.round}, with ${best.kills} kills.`;if(final)$('ob').textContent='The book is still open. Choose Back to menu, then Continue, to face him again.';$('r1').textContent=round;$('r2').textContent=kills;$('r3').textContent=earned.toLocaleString('en');
+  $('oh').textContent='You lasted '+(round===1?'1 round':round+' rounds');$('ob').textContent=cheat?'Developer tools were used, so this run does not count as a best.':rec?'That is your new best.':`Your best is round ${best.round}, with ${best.kills} kills.`;if(final)$('ob').textContent='The book is still open. Choose Back to menu, then Continue, to face him again.';$('r1').textContent=round;$('r2').textContent=kills;$('r3').textContent=earned.toLocaleString('en');
   releaseInput();$('hud').hidden=true;setTimeout(()=>{if(state==='over')show('over')},1300);
 }
 /* forge effects; bosses shrug most of it off */
@@ -584,7 +620,7 @@ function knife(){
   if(b){P.a=Math.atan2(b.y-P.y,b.x-P.x);if(bd>12){P.x+=Math.cos(P.a)*12;P.y+=Math.sin(P.a)*12;collide(P,11)}hurtZ(b,160,Math.cos(P.a)*160,Math.sin(P.a)*160,'knife');S.hit()}
 }
 function throwNade(){
-  if(state!=='play'||P.nades<1||P.down>0)return;P.nades--;const z=target(280);let a=P.a,d=150;if(z&&!aiming()){a=Math.atan2(z.y-P.y,z.x-P.x);d=clamp(hyp(z.x-P.x,z.y-P.y),50,240)}
+  if(state!=='play'||P.nades<1||P.down>0)return;if(!dev.ammo)P.nades--;const z=target(280);let a=P.a,d=150;if(z&&!aiming()){a=Math.atan2(z.y-P.y,z.x-P.x);d=clamp(hyp(z.x-P.x,z.y-P.y),50,240)}
   nades.push({x:P.x,y:P.y,vx:Math.cos(a)*d/.7,vy:Math.sin(a)*d/.7,l:1});S.knife();
 }
 function giveGun(k){const i=P.guns.findIndex(w=>w.k===k);if(i>=0){const w=P.guns[i];w.mag=magOf(w);w.res=resOf(w);P.gi=i}else if(P.guns.length<2){P.guns.push(newGun(k));P.gi=1}else P.guns[P.gi]=newGun(k);P.rl=0}
@@ -632,6 +668,7 @@ function grab(k){
 }
 let hc={};const put=(k,v,f)=>{if(hc[k]!==v){hc[k]=v;f(v)}};
 function hud(){
+  put('dv',dev.on,v=>$('devb').hidden=!v);
   const w=gunNow(),G=GUN[w.k];put('p',points,v=>$('pts').textContent=v.toLocaleString('en'));put('g',w.lv>2?G.up+' · '+FX[w.fx].n:w.up?G.up+' · Lv 2':G.n,v=>{$('gn').textContent=v;$('gn').style.color=w.lv>2?FX[w.fx].c:w.up?'#ffd36b':''});
   put('a',P.rl>0?'Reloading':w.mag+' / '+w.res,v=>$('ga').textContent=v);put('lo',w.mag<=magOf(w)*.25,v=>$('gun').classList.toggle('low',v));
   put('n',P.nades,v=>{$('nn').textContent=v;$('nade').classList.toggle('off',!v)});
@@ -657,7 +694,7 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.screen'))e.pr
 for(const t of['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>e.preventDefault());
 document.addEventListener('pointerup',()=>{if(ac&&ac.state!=='running')wakeAudio()});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(state==='play'&&(k===' '||k.startsWith('arrow')))e.preventDefault();if(e.repeat)return;keys.add(k);
-  if(k==='r')reload();if(k==='q')swap();if(k==='g')throwNade();if(k==='v'||(k===' '&&state==='play'))knife();if(k==='e'||k==='f')useDown();if(k==='p'||k==='escape')state==='play'?pause():state==='paused'&&$('page').hidden&&resume()});
+  if(k==='r')reload();if(k==='q')swap();if(k==='g')throwNade();if(k==='v'||(k===' '&&state==='play'))knife();if(k==='e'||k==='f')useDown();if(k==='p'||k==='escape')state==='play'?pause():state==='paused'&&$('page').hidden&&$('dev').hidden&&resume()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);if(k==='e'||k==='f')useHeld=false});addEventListener('blur',()=>{keys.clear();useHeld=false});
 function moveVec(){
   let x=0,y=0;if(mvS.id!==null){x=(mvS.cx-mvS.x)/R;y=(mvS.cy-mvS.y)/R;if(hyp(x,y)<.14)x=y=0}
@@ -665,9 +702,9 @@ function moveVec(){
 }
 const press=(id,f)=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('touchstart',e=>e.preventDefault(),{passive:false})};
 press('knife',knife);press('nade',throwNade);press('load',reload);press('gun',swap);press('use',useDown);$('use').addEventListener('pointerdown',e=>useId=e.pointerId);for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===useId){useHeld=false;useId=null}});
-function pause(){if(state!=='play')return;state='paused';releaseInput();$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
+function pause(){if(state!=='play')return;state='paused';releaseInput();$('devset').textContent=dev.on?'Developer menu is on':'Developer menu is off';$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
 function resume(){wakeAudio();state='play';$('paused').hidden=true}
-$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('play').onclick=$('again').onclick=()=>start();$('cont').onclick=()=>start(load('run',null));
+press('devb',()=>openDev(true));$('devback').onclick=()=>closeDev();$('devset').onclick=()=>{dev.on=!dev.on;save('dev',dev.on);if(!dev.on)dev.god=dev.ammo=dev.kill=dev.freeze=false;$('devset').textContent=dev.on?'Developer menu is on':'Developer menu is off';hud()};$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('play').onclick=$('again').onclick=()=>start();$('cont').onclick=()=>start(load('run',null));
 $('bye').onclick=menu;$('shift').onclick=()=>{save('shift',!load('shift',false));labels()};
 const labels=()=>{$('shift').textContent=load('shift',false)?'Manager\'s shift is on: harder, double points':'Manager\'s shift is off';document.querySelectorAll('.snd').forEach(b=>b.textContent=muted?'Sound is off':'Sound is on');$('auto').textContent=autoFire?'Auto-fire is on':'Auto-fire is off'};
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{muted=!muted;save('mute',muted);wakeAudio();labels();S.buy()});$('auto').onclick=()=>{autoFire=!autoFire;save('auto',autoFire);labels()};labels();
@@ -677,7 +714,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});a
 function shoot(){
   const p=P,w=gunNow(),G=GUN[w.k];if(p.cd>0||p.rl>0||p.stab>0)return;
   if(w.mag<=0){if(w.res>0)reload();else{p.cd=.4;S.dry();if(p.guns.length>1&&p.guns[1-p.gi].mag+p.guns[1-p.gi].res>0)swap()}return}
-  w.mag--;p.cd=1/(G.rate*(has('twice')?1.33:1));p.kick=1;S[G.snd||'shot']();const n=G.num||1,sp=G.sp||700;
+  if(!dev.ammo)w.mag--;p.cd=1/(G.rate*(has('twice')?1.33:1));p.kick=1;S[G.snd||'shot']();const n=G.num||1,sp=G.sp||700;
   for(let i=0;i<n;i++){const a=p.a+(n>1?(i/(n-1)-.5)*G.spread*2:rnd(G.spread,-G.spread));bs.push({x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:G.range*1.15/sp,d:G.dmg*(w.up?2.6:1)*(quest.dolls[0]?1.15:1),n:(G.pierce||0)+(w.up?1:0),G,fx:w.fx,hit:[]})}
   if(w.mag<=0&&w.res>0)reload();
 }
@@ -710,7 +747,7 @@ function update(dt){
   else if(crate.phase==='offer'&&(crate.t-=dt)<=0){if(crate.moving){crate.loc=(crate.loc+1+(Math.random()*2|0))%3;crate.uses=0;crate.moving=false}crate.phase='idle'}
   // zombies
   for(const z of zs){
-    if(z.dead)continue;const r=KR[z.k],w=z.win;if(z.k==='flame'||(z.k==='boss'&&final&&final.stage>2)){z.t+=dt*.4;z.flash-=dt;if(z.k==='boss')z.face=p.x<z.x?-1:1;continue}z.t+=dt;z.flash-=dt;z.hitC-=dt;if(z.cold>0)z.cold-=dt;if(z.burn>0){z.burn-=dt;if((z.bt=(z.bt||0)-dt)<=0){z.bt=.5;puff(z.x,z.y+mid(z),FX.fire.c,3,60);hurtZ(z,zHp()*.12,0,0,'burn');if(z.dead)continue}}
+    if(z.dead)continue;const r=KR[z.k],w=z.win;if(dev.freeze){z.flash-=dt;continue}if(z.k==='flame'||(z.k==='boss'&&final&&final.stage>2)){z.t+=dt*.4;z.flash-=dt;if(z.k==='boss')z.face=p.x<z.x?-1:1;continue}z.t+=dt;z.flash-=dt;z.hitC-=dt;if(z.cold>0)z.cold-=dt;if(z.burn>0){z.burn-=dt;if((z.bt=(z.bt||0)-dt)<=0){z.bt=.5;puff(z.x,z.y+mid(z),FX.fire.c,3,60);hurtZ(z,zHp()*.12,0,0,'burn');if(z.dead)continue}}
     if((z.gr-=dt)<0){z.gr=rnd(14,5);if(onScreen(z))z.k==='hound'?S.bark():S.groan()}
     const d=hyp(p.x-z.x,p.y-z.y)||1;
     if(z.st==='gone'){if((z.tm-=dt)<=0)appear(z);continue}
@@ -839,7 +876,7 @@ function frame(now){
 resize();menu();requestAnimationFrame(frame);
 // chalk and signs use web fonts, so repaint once they arrive
 document.fonts?.load('20px "Rubik Dirt"').then(()=>{if(state==='menu')paintGround()}).catch(()=>{});
-window.deadVacancy={get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,quest,phone,call,PHONE,bellAt}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf}; // for automated tests
+window.deadVacancy={get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,dev,cheat,best,quest,phone,call,PHONE,bellAt}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf}; // for automated tests
 // offline support when hosted on its own site; ignored inside embedded viewers
 if('serviceWorker'in navigator&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
