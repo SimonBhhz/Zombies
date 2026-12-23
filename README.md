@@ -13,10 +13,10 @@ Everything is in `index.html`. To run it locally: `python3 -m http.server`, then
 | Reload, swap, grenade | Round buttons; tap the ammo counter to swap | R, Q, G |
 | Pause | Pause button | P |
 
-Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The Night Manager comes every tenth round: he charges, chains doors shut and drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round.
+Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The Night Manager comes every tenth round: he charges, throws keys, chains doors shut, and slips away three times to call more zombies. Beating him drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
 
 ## Spoiler: the secret
 
-Three porcelain dolls are hidden in room corners, in three different rooms each run. Take all three with the power on, and a portal opens on the lobby floor. It leads to Room 13 and the forge, which upgrades your gun for 5,000 points and adds fire, frost or shock. Reforging for another effect costs 2,500. You get 30 seconds there; then the portal recharges for 60.
+Three porcelain dolls are hidden in room corners, in three different rooms each run. Take all three with the power on, and a portal opens on the lobby floor. It leads to Room 13 and the forge, which has two upgrades per gun. Level 2 costs 5,000 points and gives more ammo and damage. Level 3 costs 7,500 and adds fire, frost or shock. Swapping the effect costs 2,500. You get 30 seconds there; then the portal recharges for 60.
