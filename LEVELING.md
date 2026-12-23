@@ -34,12 +34,15 @@ Story XP makes the early levels faster than this.
 
 ## 2. Skills
 
-One point per level, 29 in total, and 40 ranks to choose from, so you cannot have everything. Points can be reset for free in the menu.
+One point per level, 29 in total, and 44 ranks to choose from, so you cannot have everything. Points can be reset for free in the menu.
+
+The skills form a tree. Your level is the trunk, and each category is a branch. The first skill of a branch is always open, 2 points in it open the two forks, and 6 points in the branch open its special skill.
 
 | Branch | Skill | Per rank | Ranks |
 | --- | --- | --- | --- |
 | Survivor | Thick skin | 5 more health | 5 |
 | Survivor | Quick recovery | Healing starts 0.2 seconds sooner | 5 |
+| Survivor | Bandages | Heal 10% faster | 4 |
 | Survivor | Last chance (needs 6 points in Survivor) | Survive one deadly hit per run | 1 |
 | Fighter | Steady hands | 2% more gun damage | 5 |
 | Fighter | Fast fingers | 3% faster reload | 5 |
@@ -89,7 +92,7 @@ New guns join the mystery crate. New perks join the machines.
 ## 5. Screens
 
 - **Main menu:** your level, an XP bar, and a "Staff file" button.
-- **Staff file:** three pages for Skills, Guns and Unlocks.
+- **Staff file:** the skill tree, with pages for Guns and Unlocks to come.
 - **During a run:** a small line when you level up or a gun ranks up. Nothing pauses the action.
 - **After a run:** XP earned, line by line, with the bar filling up.
 - **Developer menu:** add levels for testing, then bring the real level back with one tap.

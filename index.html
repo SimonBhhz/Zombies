@@ -61,11 +61,20 @@ h1,h2{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;line-height:.95
 #purse{display:flex;align-items:center;gap:10px}#xp{width:46px;font-size:15px;line-height:1}#xp i{display:block;height:5px;border-radius:3px;background:#000a;margin-top:3px;overflow:hidden}#xp b{display:block;height:100%;background:var(--or);transform-origin:left}
 #toast{width:max-content;max-width:calc(100vw - 32px);margin:0 auto 8px;padding:6px 16px;border-radius:10px;background:var(--ink);color:#120d0c;font-weight:800;text-shadow:none;text-align:center}
 .track{display:block;height:12px;border-radius:6px;background:#3a2c26;overflow:hidden}.track b{display:block;height:100%;border-radius:6px;background:var(--or);transform-origin:left;transition:transform .9s}
-#rank,#skills,#backup,#gain{width:100%;max-width:360px;text-align:left}#rank>div,#gain div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#rank{margin-top:14px}#rank div b{font-weight:800;font-size:30px}#rank p{margin:8px 0 0;color:var(--or);font-weight:800}
-#skills h3,#backup h3{margin:20px 0 4px;font-size:24px;font-weight:800;line-height:1.1}#skills h3 small{font-size:16px;font-weight:600;margin-left:8px}
-.skill{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #3a2c26;line-height:1.2}
-.skill b{font-weight:800;font-size:20px}.skill span{display:block;font-size:17px}.skill i{display:flex;gap:4px;margin-top:6px}.skill i u{width:22px;height:6px;border-radius:3px;background:#3a2c26}.skill i u.f{background:var(--or)}
-.skill button{height:48px;border-radius:12px;background:var(--or);color:#120d0c;font-size:28px;font-weight:800;line-height:1}.skill button:disabled{background:#3a2c26;color:var(--ink);opacity:.55;font-size:16px}
+#rank,#backup,#gain{width:100%;max-width:360px;text-align:left}#rank>div,#gain div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#staff{overflow-x:hidden}#staff h2{font-size:34px}
+#rank{margin-top:4px}#rank .track{margin-top:4px;height:8px}#rank p{margin:0;color:var(--or);font-weight:800}
+#backup h3{margin:20px 0 4px;font-size:24px;font-weight:800;line-height:1.1}
+#tree{position:relative;width:100%;max-width:400px;aspect-ratio:360/378;flex:none;margin-top:12px}#tree svg{position:absolute;inset:0;width:100%;height:100%}
+#tree h3{position:absolute;top:0;width:33.3%;margin:0;font-size:19px;font-weight:800;line-height:1}
+.node{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;border-radius:50%;display:grid;place-items:center;background:#241a16;box-shadow:0 0 0 3px #4a3a33;color:#8d7b6d}
+.node.cap{width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:16px}.node svg{position:static!important;width:25px!important;height:25px!important}.node.cap svg{width:32px!important;height:32px!important}
+.node.open{color:var(--ink);box-shadow:0 0 0 3px var(--c)}.node.has{background:var(--c);color:#120d0c;box-shadow:0 0 0 3px var(--c)}.node.sel{outline:3px solid #fff;outline-offset:5px}
+.node u{position:absolute;right:-9px;top:-8px;min-width:25px;padding:2px 3px;border-radius:7px;background:#120d0c;color:var(--ink);font-size:13px;line-height:1.05;font-weight:800;text-decoration:none}
+.node em{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);width:56px;font-size:14px;line-height:1;font-style:normal;background:#120d0c;color:var(--ink);padding-bottom:2px}.node.cap em,.node.root em{width:92px}
+#trunk{position:absolute;left:50%;top:89.4%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--ink);color:#120d0c;display:grid;place-content:center;line-height:1;font-size:15px}#trunk b{font-size:32px;font-weight:800;line-height:.95}
+#info{position:sticky;bottom:0;z-index:2;width:calc(100% + 40px);max-width:440px;padding:10px 20px calc(10px + var(--b));background:#241a16;border-radius:16px;text-align:left}#info>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}#info b{font-size:24px;font-weight:800}#info p{margin:2px 0 0;min-height:44px;font-size:17px;line-height:1.3}#info .go{margin-top:6px;max-width:none;min-height:50px;font-size:21px}#info .go:disabled{background:#4a3a33;color:var(--ink)}
+@media(max-width:379px){#tree{width:calc(100% + 36px)}}
+@media(max-height:500px) and (min-width:640px){#staff{padding-right:calc(340px + var(--r))}#info{position:fixed;right:calc(16px + var(--r));bottom:calc(16px + var(--b));width:304px;padding-bottom:16px}}
 #backup p{margin:0 0 4px;line-height:1.3}#backup label{display:block;margin:16px 0 4px}#code{width:100%;padding:10px 12px;border:2px solid #5a463c;border-radius:10px;background:#1f1714;color:var(--ink);font:600 16px/1.3 "Barlow Condensed",system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto;resize:none}#bmsg{min-height:24px;margin-top:8px!important;color:var(--or)}
 #gain{margin:4px 0 8px;font-size:18px}#gain .tot{font-weight:800;font-size:22px;margin:4px 0}#gain p{margin:6px 0 0;color:var(--or);font-weight:800}#e4{color:var(--ink);margin-top:0}
 #tools{width:100%;max-width:360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 8px}
@@ -120,8 +129,9 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
   <p class="sub" id="goal" hidden></p>
   <button class="go" id="resume">Resume</button><button class="go alt" id="book" hidden></button><button class="go alt" id="file2"></button><button class="go alt" id="quit">Back to menu</button><button class="go txt" id="auto"></button><button class="go txt snd" style="margin-top:0"></button><button class="go txt" id="devset" style="margin-top:0"></button></div>
 <div class="screen dim" id="staff" hidden><h2>Staff file</h2>
-  <div id="rank"><div><b id="sl"></b><span id="sx"></span></div><i class="track"><b id="sb"></b></i><p id="sp"></p></div>
-  <div id="skills"></div>
+  <div id="rank"><div><p id="sp"></p><span id="sx"></span></div><i class="track"><b id="sb"></b></i></div>
+  <div id="tree"><svg viewBox="0 0 360 378" aria-hidden="true"></svg></div>
+  <div id="info"><div><b id="iname"></b><span id="irank"></span></div><p id="itext"></p><button class="go" id="addpt"></button></div>
   <button class="go alt" id="respec">Reset all skills</button><button class="go txt" id="fresh"></button>
   <div id="backup"><h3>Backup</h3><p>Your level is saved in this browser. Copy the code to keep it safe or move it to another device.</p>
     <button class="go alt" id="copy">Copy backup code</button><label for="code">Restore from a code</label><textarea id="code" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your code here"></textarea><button class="go alt" id="restore">Restore</button><p id="bmsg" role="status"></p></div>
@@ -469,17 +479,22 @@ function scene(k){
   return`<svg viewBox="0 0 360 220" role="img" aria-label="The Lantern Motel ${night?'at night':'at sunrise'}">${q}</svg>`;
 }
 /* ---------- Staff file: levels and skills that stay between runs ---------- */
-const SKILLS=[
-  ['Survivor',['skin','Thick skin',5,n=>`${n*5} more health`],['recover','Quick recovery',5,n=>`Healing starts ${(n*.2).toFixed(1)} seconds sooner`],['last','Last chance',1,()=>'Survive one deadly hit per run',6]],
-  ['Fighter',['hands','Steady hands',5,n=>`${n*2}% more gun damage`],['fingers','Fast fingers',5,n=>`${n*3}% faster reload`],['knife','Sharp knife',4,n=>`${n*15}% more knife damage`],['pockets','Deep pockets',1,()=>'Carry two more grenades',6]],
-  ['Handyman',['boots','Good boots',5,n=>`Move ${n}% faster`],['carp','Carpenter',4,n=>`Repair ${n*10}% faster`],['guest','Regular guest',4,n=>`Start new runs with ${n*100} more points`],['hag','Haggler',1,()=>'Doors cost 20% less',6]]];
+const SKILLS=[ // each branch: name, colour, first skill, two forks, special skill
+  ['Survivor','#e0594d',['skin','Thick skin',5,n=>`${n*5} more health`],['recover','Quick recovery',5,n=>`Healing starts ${(n*.2).toFixed(1)} seconds sooner`],['bandage','Bandages',4,n=>`Heal ${n*10}% faster`],['last','Last chance',1,()=>'Survive one deadly hit per run']],
+  ['Fighter','#e8b43a',['hands','Steady hands',5,n=>`${n*2}% more gun damage`],['fingers','Fast fingers',5,n=>`${n*3}% faster reload`],['knife','Sharp knife',4,n=>`${n*15}% more knife damage`],['pockets','Deep pockets',1,()=>'Carry two more grenades']],
+  ['Handyman','#7fc25a',['boots','Good boots',5,n=>`Move ${n}% faster`],['carp','Carpenter',4,n=>`Repair ${n*10}% faster`],['guest','Regular guest',4,n=>`Start new runs with ${n*100} more points`],['hag','Haggler',1,()=>'Doors cost 20% less']]];
+const SICON={skin:'M20 3l15 5v11q0 12-15 18Q5 31 5 19V8z',recover:'M20 4a16 16 0 1 0 .1 0zM18 10h5v9l7 5-3 4-9-6z',bandage:'M15 5h10v10h10v10H25v10H15V25H5V15h10z',last:'M20 35C4 23 4 15 7 10c4-6 11-4 13 1 2-5 9-7 13-1 3 5 3 13-13 25z',
+  hands:'M17 2h6v7a12 12 0 0 1 8 8h7v6h-7a12 12 0 0 1-8 8v7h-6v-7a12 12 0 0 1-8-8H2v-6h7a12 12 0 0 1 8-8zM20 15a5 5 0 1 0 .1 0z',fingers:'M23 3L8 23h10l-3 14 17-21H21z',knife:'M36 4Q34 18 18 26l-5-5zM11 22l7 7-3 3-2-2-6 7-4-4 7-6-2-2z',pockets:'M13 6h10v3h5q7 1 6 10l-3-1q0-4-4-4h-4a12 12 0 1 1-10 0z',
+  boots:'M7 7h11v10l14 7q4 2 4 8H7z',carp:'M6 6h20q8 0 9 9l-9-3v4h-6v20h-7V16H6z',guest:'M20 3l5 11 12 1-9 8 3 13-11-7-11 7 3-13-9-8 12-1z',hag:'M8 3h24v34H8zM25 18v5h4v-5z'};
 const MAXLV=30,need=l=>500*(l-1)+125*(l-1)*(l-2),levelOf=x=>{let l=1;while(l<MAXLV&&x>=need(l+1))l++;return l},whole=(v,a,b)=>clamp(Math.floor(Number(v))||0,a,b);
-const branchPts=(b,k)=>b.slice(1).reduce((n,q)=>n+(k[q[0]]||0),0),spent=k=>SKILLS.reduce((n,b)=>n+branchPts(b,k),0);
+const branchPts=(b,k)=>b.slice(2).reduce((n,q)=>n+(k[q[0]]||0),0),spent=k=>SKILLS.reduce((n,b)=>n+branchPts(b,k),0);
+/* the forks need 2 points in the first skill, the special skill needs 6 in its branch */
+const unlocked=(b,i,k)=>i===2||(i<5?(k[b[2][0]]||0)>=2:branchPts(b,k)-(k[b[5][0]]||0)>=6);
 /* anything read back from storage or a pasted code passes through here */
 function cleanMeta(o){
-  const m={v:1,xp:whole(o?.xp,0,need(MAXLV)),skills:{},acts:{}};for(const b of SKILLS)for(const q of b.slice(1)){const n=whole(o?.skills?.[q[0]],0,q[2]);if(n)m.skills[q[0]]=n}
+  const m={v:1,xp:whole(o?.xp,0,need(MAXLV)),skills:{},acts:{}};for(const b of SKILLS)for(const q of b.slice(2)){const n=whole(o?.skills?.[q[0]],0,q[2]);if(n)m.skills[q[0]]=n}
   for(const a of[1,2,3,4])if(o?.acts?.[a])m.acts[a]=1;
-  if(spent(m.skills)>levelOf(m.xp)-1||SKILLS.some(b=>b.slice(1).some(q=>q[4]&&m.skills[q[0]]&&branchPts(b,m.skills)-1<q[4])))m.skills={};return m;
+  if(spent(m.skills)>levelOf(m.xp)-1||SKILLS.some(b=>b.slice(2).some((q,i)=>m.skills[q[0]]&&!unlocked(b,i+2,m.skills))))m.skills={};return m;
 }
 const lvl=()=>levelOf(meta.xp),free=()=>lvl()-1-spent(meta.skills),sk=k=>fresh?0:meta.skills[k]||0,frac=()=>{const l=lvl();return l>=MAXLV?1:(meta.xp-need(l))/(need(l+1)-need(l))};
 const maxNades=()=>4+2*sk('pockets'),doorCost=d=>Math.round(d.cost*(sk('hag')?.8:1));
@@ -497,13 +512,24 @@ function showGain(el){
   row('Level '+lvl(),tot.toLocaleString('en')+' XP','tot');const t=document.createElement('i'),b=document.createElement('b');t.className='track';b.style.transform='scaleX(0)';t.append(b);el.append(t);setTimeout(()=>b.style.transform=`scaleX(${frac()})`,250);
   if(tally.up){const q=document.createElement('p');q.textContent=`You gained ${tally.up} level${tally.up>1?'s':''}. Spend your points in the staff file.`;el.append(q)}
 }
+let sel='skin';
 function drawStaff(){
-  const l=lvl(),f=free();$('sl').textContent='Level '+l;$('sx').textContent=l>=MAXLV?'Highest level':`${(meta.xp-need(l)).toLocaleString('en')} of ${(need(l+1)-need(l)).toLocaleString('en')} XP`;$('sb').style.transform=`scaleX(${frac()})`;
+  const l=lvl(),f=free();$('sx').textContent=l>=MAXLV?'Highest level':`${(meta.xp-need(l)).toLocaleString('en')} of ${(need(l+1)-need(l)).toLocaleString('en')} XP`;$('sb').style.transform=`scaleX(${frac()})`;
   $('sp').textContent=f?`${f} skill point${f>1?'s':''} to spend`:l>=MAXLV?'All points spent':'Next skill point at level '+(l+1);
-  const el=$('skills');el.textContent='';const mkEl=(p,t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.append(e);return e};
-  for(const b of SKILLS){const pts=branchPts(b,meta.skills),h=mkEl(el,'h3',b[0]);mkEl(h,'small',pts+(pts===1?' point':' points'));
-    for(const[id,n,max,d,req]of b.slice(1)){const v=meta.skills[id]||0,lock=req&&!v&&pts<req,row=mkEl(el,'div','','skill'),t=mkEl(row,'div');mkEl(t,'b',n);mkEl(t,'span',lock?`${d(1)}. Needs ${req} points in ${b[0]}.`:v&&v<max?`${d(v)}. Next: ${d(v+1)[0].toLowerCase()+d(v+1).slice(1)}`:d(v||1));const pip=mkEl(t,'i');for(let i=0;i<max;i++)mkEl(pip,'u','',i<v?'f':'');
-      const a=mkEl(row,'button',v>=max?'Max':'+');a.id='sk-'+id;a.setAttribute('aria-label',v>=max?n+' is at its highest rank':'Add a point to '+n);a.disabled=v>=max||!f||!!lock;a.onclick=()=>{if(free()<1||(meta.skills[id]||0)>=max)return;meta.skills[id]=(meta.skills[id]||0)+1;save('meta',meta);S.up();drawStaff()}}}
+  const el=$('tree'),put=(p,t,x,c)=>{const e=document.createElement(t);if(x!=='')e.textContent=x;if(c)e.className=c;p.append(e);return e},line=(d,c,on)=>`<path d="${d}" fill="none" stroke="${on?c:'#3a2c26'}" stroke-width="${on?6:4}" stroke-linecap="round"/>`;
+  for(const e of[...el.children])if(e.tagName!=='svg')e.remove();
+  let art='',cur=null;
+  SKILLS.forEach((b,bi)=>{
+    const x=60+bi*120,c=b[1],k=meta.skills,at=[[x,248],[x-28,156],[x+28,156],[x,58]],open=i=>unlocked(b,i+2,k),h=put(el,'h3',b[0]);h.style.left=bi*33.3+'%';h.style.color=c;
+    art+=line(`M180 338C180 290 ${x} 330 ${x} 248`,c,true)+[1,2].map(i=>line(`M${x} 248C${x} 205 ${at[i][0]} 210 ${at[i][0]} 156`,c,open(i))+line(`M${at[i][0]} 156C${at[i][0]} 105 ${x} 115 ${x} 58`,c,open(3))).join('');
+    b.slice(2).forEach((q,i)=>{const v=k[q[0]]||0,o=open(i),e=put(el,'button','','node'+(i===3?' cap':i?'':' root')+(o?' open':'')+(v?' has':'')+(sel===q[0]?' sel':''));e.id='sk-'+q[0];e.style.cssText=`left:${at[i][0]/3.6}%;top:${at[i][1]/3.78}%;--c:${c}`;
+      e.innerHTML=`<svg viewBox="0 0 40 40" fill="currentColor" fill-rule="evenodd"><path d="${SICON[q[0]]}"/></svg>`;put(e,'u',v+'/'+q[2]);put(e,'em',q[1]);e.setAttribute('aria-label',`${q[1]}, ${b[0]}, ${v} of ${q[2]}${o?'':', locked'}`);e.setAttribute('aria-pressed',sel===q[0]);
+      e.onclick=()=>{sel=q[0];S.tick();drawStaff();$('sk-'+sel).focus({preventScroll:true})};if(sel===q[0])cur={b,q,i,v,o}});
+  });
+  el.querySelector('svg').innerHTML=art;const tr=put(el,'div','Level');tr.id='trunk';put(tr,'b',l);
+  {const{b,q,i,v,o}=cur,[id,n,max,d]=q;$('iname').textContent=n;$('irank').textContent=`${v} of ${max}`;$('info').style.boxShadow='inset 0 4px 0 '+b[1];
+    $('itext').textContent=(v?`Now: ${d(v)}.`:`${d(1)}.`)+(v&&v<max?` Next: ${d(v+1)[0].toLowerCase()+d(v+1).slice(1)}.`:'')+(o?'':i===3?` Unlocks with 6 points in ${b[0]}; you have ${branchPts(b,meta.skills)}.`:` Unlocks with 2 points in ${b[2][1]}.`);
+    const a=$('addpt');a.disabled=!o||v>=max||!f;a.textContent=v>=max?'Highest rank':!o?'Locked':f?'Add a point':'No points left';a.onclick=()=>{if(free()<1||!unlocked(b,i+2,meta.skills)||(meta.skills[id]||0)>=max)return;meta.skills[id]=(meta.skills[id]||0)+1;save('meta',meta);S.up();drawStaff()}}
   $('respec').disabled=!spent(meta.skills);$('respec').style.opacity=spent(meta.skills)?1:.4;$('fresh').textContent=load('fresh',false)?'Fresh start is on: new runs use no skills, 25% more XP':'Fresh start is off';
 }
 function openStaff(){wakeAudio();armed='';$('bmsg').textContent='';$('code').value='';$('staff').hidden=false;$('staff').scrollTop=0;drawStaff()}
@@ -801,7 +827,7 @@ function impact(b,z){
 }
 function update(dt){
   const p=P;p.t+=dt;p.cd-=dt;p.kick=Math.max(0,p.kick-dt*9);p.hurt-=dt;p.inv-=dt;p.stab-=dt;p.stabCd-=dt;p.safe+=dt;insta-=dt;twice-=dt;
-  if(p.safe>(quest.dolls[1]?2:4)-.2*sk('recover')&&p.hp<p.max&&p.down<=0)p.hp=Math.min(p.max,p.hp+p.max*.45*dt);
+  if(p.safe>(quest.dolls[1]?2:4)-.2*sk('recover')&&p.hp<p.max&&p.down<=0)p.hp=Math.min(p.max,p.hp+p.max*.45*(1+.1*sk('bandage'))*dt);
   if(p.down>0){if((p.down-=dt)<=0){p.hp=p.max;p.inv=2;p.safe=0;blast(p.x,p.y,190,zHp()*2,'#59b7d9')}p.mv=0}
   else{
     if(p.rl>0&&(p.rl-=dt)<=0){const w=gunNow(),n=Math.min(magOf(w)-w.mag,w.res);w.mag+=n;w.res-=n}

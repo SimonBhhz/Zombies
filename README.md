@@ -19,7 +19,7 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend in the staff file, reached from the main or pause menu. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) in the staff file, reached from the main or pause menu. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Developer menu
 
