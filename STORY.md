@@ -15,6 +15,8 @@ The Lantern Motel, 1974. You pull in from the rain and take the last room. The N
 
 ## How it is told
 
+Tone: dark comedy, like the gun names.
+
 No cutscenes. The story comes from one-line phone calls, chalk on walls, torn guest-book pages, and rooms that change. A player who ignores all of it still gets the full survival game.
 
 ## Quest steps
@@ -22,7 +24,7 @@ No cutscenes. The story comes from one-line phone calls, chalk on walls, torn gu
 | Act | What the player does | What it reveals |
 | --- | --- | --- |
 | 1. Vacancy | Collect three dolls, turn on the power, enter the portal (in game) | Room 13 exists, and the forge is really his furnace |
-| 2. Wake-up call | The lobby phone rings; answer it before it stops. Dot asks for three torn guest-book pages, dropped by zombies in bellhop caps | The sisters' names, and yours |
+| 2. Wake-up call | After the first portal trip the lobby phone rings; answer it, or it rings again later. Dot asks for three torn guest-book pages, each carried by a bellhop, at most one a round. Reward: 2,000 points and a longer-lasting portal (in game) | The sisters' names, and yours |
 | 3. Room service | Carry each doll to its owner's place (a bed, a washer, a diner booth) and defend it for 45 seconds | How each sister died; each one gives a small permanent bonus for the run |
 | 4. Master key | Beat the Night Manager while holding all three pages. He drops the master key instead of a perk | He is a guest too: his name is on page one |
 | 5. Checkout | Use the key on the furnace. The portal shuts behind you and the final fight starts in Room 13 | Dot was calling from inside the book |
@@ -41,7 +43,7 @@ No cutscenes. The story comes from one-line phone calls, chalk on walls, torn gu
 
 ## Build order
 
-1. Guest-book pages, the phone, and a quest tracker saved with the run (medium)
+1. Done: guest-book pages, the phone, and a quest tracker saved with the run
 2. Doll defence events (medium)
 3. Master key and the final fight (large)
 4. Endings and the "manager" mode (medium)
@@ -51,6 +53,5 @@ Each step is playable alone, so the story can ship one act at a time. Steps shou
 
 ## Open choices
 
-- Tone: straight horror, or dark comedy like the gun names?
 - After "Check out", end the run or let the player carry on for a high score?
-- Phone calls as text only, or with recorded voices?
+- Phone calls are text for now. Add recorded voices later?

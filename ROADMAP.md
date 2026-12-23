@@ -31,8 +31,8 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 
 ## Suggested order
 
-Story acts 2 and 3, traps, special rounds, then the final fight and endings.
+Story act 3, traps, special rounds, then the final fight and endings.
 
 ## Done
 
-The Night Manager, forge effects and random map setup.
+The Night Manager, forge effects, random map setup, three weapon levels and story act 2.
