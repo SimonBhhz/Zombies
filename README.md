@@ -13,6 +13,10 @@ Everything is in `index.html`. To run it locally: `python3 -m http.server`, then
 | Reload, swap, grenade | Round buttons; tap the ammo counter to swap | R, Q, G |
 | Pause | Pause button | P |
 
-Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, perks and the forge. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The run is saved at the start of each round.
+Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The run is saved at the start of each round.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
+
+## Spoiler: the secret
+
+Three porcelain dolls are hidden in the bedrooms, the boiler room and the store. Take all three with the power on, and a portal opens on the lobby floor. It leads to Room 13 and the forge, which upgrades your gun for 5,000 points. You get 30 seconds there; then the portal recharges for 60.
