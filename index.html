@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dead Vacancy</title>
-<meta name="claude:search" content="A 2D round-based zombie survival shooter for phones, set in a dark roadside motel. You earn points for hits and kills, repair boarded windows, buy wall guns, open doors, turn on the power, drink perks, spin a mystery crate and upgrade weapons while rounds get harder. A hidden story is told through phone calls and torn guest-book pages. Top-down cartoon-grim look with orange lamplight. Similar to classic wave-based zombies modes in console shooters.">
+<meta name="claude:search" content="A 2D round-based zombie survival shooter for phones, set in a dark roadside motel. You earn points for hits and kills, repair boarded windows, buy wall guns, open doors, turn on the power, drink perks, spin a mystery crate and upgrade weapons while rounds get harder. A hidden story is told through phone calls and torn guest-book pages. Levels and skills stay between runs. Top-down cartoon-grim look with orange lamplight. Similar to classic wave-based zombies modes in console shooters.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#120d0c">
 <meta name="mobile-web-app-capable" content="yes">
@@ -57,7 +57,17 @@ h1,h2{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;line-height:.95
 #hud.call #msg{display:none}
 #end{background:#120d0c;justify-content:center}#end>:first-child{margin-top:auto}#end>:last-child{margin-bottom:auto}#end h2{color:var(--or);margin-top:18px}#art{width:100%;max-width:400px;flex:none}#art svg{display:block;width:100%;border-radius:14px}#e3{color:var(--or)}
 #devb{pointer-events:auto;position:absolute;right:calc(14px + var(--r));top:calc(68px + var(--t));min-width:50px;height:44px;border-radius:12px;background:#120d0cb0;color:var(--or);font-weight:800;touch-action:none}
-#dev,#page{background:#120d0c}
+#dev,#page,#staff{background:#120d0c}
+#purse{display:flex;align-items:center;gap:10px}#xp{width:46px;font-size:15px;line-height:1}#xp i{display:block;height:5px;border-radius:3px;background:#000a;margin-top:3px;overflow:hidden}#xp b{display:block;height:100%;background:var(--or);transform-origin:left}
+#toast{width:max-content;max-width:calc(100vw - 32px);margin:0 auto 8px;padding:6px 16px;border-radius:10px;background:var(--ink);color:#120d0c;font-weight:800;text-shadow:none;text-align:center}
+.track{display:block;height:12px;border-radius:6px;background:#3a2c26;overflow:hidden}.track b{display:block;height:100%;border-radius:6px;background:var(--or);transform-origin:left;transition:transform .9s}
+#rank,#skills,#backup,#gain{width:100%;max-width:360px;text-align:left}#rank>div,#gain div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#rank{margin-top:14px}#rank div b{font-weight:800;font-size:30px}#rank p{margin:8px 0 0;color:var(--or);font-weight:800}
+#skills h3,#backup h3{margin:20px 0 4px;font-size:24px;font-weight:800;line-height:1.1}#skills h3 small{font-size:16px;font-weight:600;margin-left:8px}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #3a2c26;line-height:1.2}
+.skill b{font-weight:800;font-size:20px}.skill span{display:block;font-size:17px}.skill i{display:flex;gap:4px;margin-top:6px}.skill i u{width:22px;height:6px;border-radius:3px;background:#3a2c26}.skill i u.f{background:var(--or)}
+.skill button{height:48px;border-radius:12px;background:var(--or);color:#120d0c;font-size:28px;font-weight:800;line-height:1}.skill button:disabled{background:#3a2c26;color:var(--ink);opacity:.55;font-size:16px}
+#backup p{margin:0 0 4px;line-height:1.3}#backup label{display:block;margin:16px 0 4px}#code{width:100%;padding:10px 12px;border:2px solid #5a463c;border-radius:10px;background:#1f1714;color:var(--ink);font:600 16px/1.3 "Barlow Condensed",system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto;resize:none}#bmsg{min-height:24px;margin-top:8px!important;color:var(--or)}
+#gain{margin:4px 0 8px;font-size:18px}#gain .tot{font-weight:800;font-size:22px;margin:4px 0}#gain p{margin:6px 0 0;color:var(--or);font-weight:800}#e4{color:var(--ink);margin-top:0}
 #tools{width:100%;max-width:360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 8px}
 #tools h3{grid-column:1/-1;margin:8px 0 0;font-size:18px;font-weight:800;text-align:left;line-height:1.1}
 #tools button{min-height:48px;padding:6px 10px;border-radius:10px;background:#3a2c26;font-size:18px;line-height:1.1}
@@ -84,10 +94,10 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
 <body>
 <canvas id="c" aria-label="Game view"></canvas>
 <div id="hud" hidden>
-  <div id="tl"><div id="round" aria-label="Round"></div><div id="pts">500</div><div id="perks"></div></div>
+  <div id="tl"><div id="round" aria-label="Round"></div><div id="purse"><div id="pts">500</div><div id="xp"><span id="xl"></span><i><b id="xb"></b></i></div></div><div id="perks"></div></div>
   <div id="tr"><button id="gun" aria-label="Swap weapon"><small id="gn"></small><b id="ga"></b></button>
     <button id="pause" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="2" width="5" height="16"/><rect x="12" y="2" width="5" height="16"/></svg></button></div>
-  <div id="mid"><div id="boss" hidden>The Night Manager<i><b id="bhp"></b></i></div><div id="buffs"></div><div id="call" role="button" aria-live="polite" hidden><b id="who"></b><span id="line"></span></div></div>
+  <div id="mid"><div id="toast" role="status" hidden></div><div id="boss" hidden>The Night Manager<i><b id="bhp"></b></i></div><div id="buffs"></div><div id="call" role="button" aria-live="polite" hidden><b id="who"></b><span id="line"></span></div></div>
   <div id="msg"><h2 id="mh"></h2><p id="mp"></p></div>
   <button id="devb" hidden>Dev</button>
   <button id="use" hidden></button>
@@ -98,7 +108,7 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
 
 <div class="screen" id="menu">
   <h1>Dead <br>Vacancy</h1>
-  <div class="foot"><div id="best"></div><button class="go" id="cont" hidden></button><button class="go" id="play">Play</button><button class="go txt" id="shift" style="margin-bottom:-8px" hidden></button><button class="go txt snd"></button></div>
+  <div class="foot"><div id="best"></div><button class="go" id="cont" hidden></button><button class="go" id="play">Play</button><button class="go alt" id="file"></button><button class="go txt" id="shift" style="margin-bottom:-8px" hidden></button><button class="go txt snd"></button></div>
 </div>
 <div class="screen dim" id="paused" hidden><h2>Paused</h2>
   <ul id="how"><li><b>Move</b> with your left thumb, <b>aim and fire</b> with your right.</li>
@@ -108,12 +118,20 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
   <li><b>Look closely.</b> Someone never checked out.</li>
   <li><b>Swap guns</b> by tapping your ammo counter.</li></ul>
   <p class="sub" id="goal" hidden></p>
-  <button class="go" id="resume">Resume</button><button class="go alt" id="book" hidden></button><button class="go alt" id="quit">Back to menu</button><button class="go txt" id="auto"></button><button class="go txt snd" style="margin-top:0"></button><button class="go txt" id="devset" style="margin-top:0"></button></div>
+  <button class="go" id="resume">Resume</button><button class="go alt" id="book" hidden></button><button class="go alt" id="file2"></button><button class="go alt" id="quit">Back to menu</button><button class="go txt" id="auto"></button><button class="go txt snd" style="margin-top:0"></button><button class="go txt" id="devset" style="margin-top:0"></button></div>
+<div class="screen dim" id="staff" hidden><h2>Staff file</h2>
+  <div id="rank"><div><b id="sl"></b><span id="sx"></span></div><i class="track"><b id="sb"></b></i><p id="sp"></p></div>
+  <div id="skills"></div>
+  <button class="go alt" id="respec">Reset all skills</button><button class="go txt" id="fresh"></button>
+  <div id="backup"><h3>Backup</h3><p>Your level is saved in this browser. Copy the code to keep it safe or move it to another device.</p>
+    <button class="go alt" id="copy">Copy backup code</button><label for="code">Restore from a code</label><textarea id="code" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your code here"></textarea><button class="go alt" id="restore">Restore</button><p id="bmsg" role="status"></p></div>
+  <button class="go" id="staffback">Back</button></div>
 <div class="screen dim" id="dev" hidden><h2>Developer</h2><p class="sub" id="devinfo"></p><div id="tools"></div><button class="go" id="devback">Back to the game</button></div>
 <div class="screen dim" id="page" hidden><div id="leaf"></div><button class="go" id="turn"></button></div>
-<div class="screen" id="end" hidden><div id="art"></div><h2 id="et"></h2><p class="sub" id="e1"></p><p class="sub" id="e2"></p><p class="sub" id="e3"></p><button class="go" id="stay"></button><button class="go alt" id="bye">Back to menu</button></div>
+<div class="screen" id="end" hidden><div id="art"></div><h2 id="et"></h2><p class="sub" id="e1"></p><p class="sub" id="e2"></p><p class="sub" id="e3"></p><p class="sub" id="e4"></p><button class="go" id="stay"></button><button class="go alt" id="bye">Back to menu</button></div>
 <div class="screen dim" id="over" hidden><h2 id="oh" style="color:var(--red)"></h2><p id="ob" class="sub"></p>
   <div id="res"><div><b id="r1"></b>round</div><div><b id="r2"></b>kills</div><div><b id="r3"></b>points earned</div></div>
+  <div id="gain"></div>
   <button class="go" id="again">Play again</button><button class="go alt" id="home">Back to menu</button></div>
 
 <script>
@@ -304,7 +322,7 @@ function drawWindow(w){
 function drawDoor(d){const c=g;c.save();c.translate(d.cx,d.cy);const w=d.h?88:40,h=d.h?42:88;
   if(d.open){box(c,'#4a1c20',-w/2,-h/2,w,h,3);box(c,'#64272c',-w/2+4,-h/2+4,w-8,h-8,2);c.strokeStyle='#b9b5a6';c.lineWidth=4;c.setLineDash([7,3]);c.beginPath();c.moveTo(-w/2,-h/2);c.lineTo(w/2,h/2);c.moveTo(w/2,-h/2);c.lineTo(-w/2,h/2);c.stroke();c.setLineDash([]);box(c,'#e0a83a',-10,-5,20,16,3);c.strokeStyle='#e0a83a';c.beginPath();c.arc(0,-5,6,Math.PI,0);c.stroke();box(c,BLK,-1.5,0,3,6);c.restore();return}
 box(c,'#3b2a20',-w/2,-h/2,w,h);for(let i=0;i<5;i++){c.save();if(d.h)c.translate(0,-15+i*8);else c.translate(0,-34+i*17);c.rotate([-.12,.15,-.05,.2,-.17][i]);box(c,i%2?'#7d5a38':'#94704a',-w/2+1,-5,w-2,10,2);c.restore()}
-  box(c,'#d9c08f',-22,-10,44,19,2);c.fillStyle='#2b211d';c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';c.fillText(d.cost,0,5);c.restore()}
+  box(c,'#d9c08f',-22,-10,44,19,2);c.fillStyle='#2b211d';c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';c.fillText(doorCost(d),0,5);c.restore()}
 
 /* ---------- Characters ---------- */
 const SKIN=['#8d9a78','#a3a184','#7c8c80'],TOPS=['#5a4a55','#8a7a5a','#4c5b66','#74443a','#a39a86'];
@@ -402,17 +420,17 @@ function nextLine(){
 }
 function afterCall(){
   if(quest.step===1){quest.step=2;bellAt=hounds?-1:left;say('Three pages','Find the bellhops in red caps.',3)}
-  else if(quest.step===3){quest.step=4;pay(2000);S.up();say('Take them home','The dolls belong at Ada\'s bed, June\'s washing machine and Wren\'s diner booth.',5)}
+  else if(quest.step===3){quest.step=4;actDone(2);pay(2000);S.up();say('Take them home','The dolls belong at Ada\'s bed, June\'s washing machine and Wren\'s diner booth.',5)}
   else if(quest.step===5){quest.step=6;say('The master key','The Night Manager comes next round.',3.5)}
 }
-function setMax(){P.max=(has('tough')?250:100)+(quest.dolls[2]?50:0)}
+function setMax(){P.max=(has('tough')?250:100)+(quest.dolls[2]?50:0)+5*sk('skin')}
 function defendTick(dt){
   const h=HOMES[defend.i],inside=hyp(P.x-h.x,P.y-h.y)<NEAR;defend.t+=inside?-dt:dt*1.5;
   if((defend.sp-=dt)<=0&&zs.length<18){defend.sp=clamp(2.4-round*.06,1.1,2.4);spawn(true)}
   if(defend.t>46){defend=null;say(h.n+' is alone again','Stay inside the circle next time.',3);return}
   if(defend.t>0)return;
   quest.dolls[defend.i]=1;defend=null;setMax();P.hp=P.max;pay(1000);S.clear();rings.push({x:h.x,y:h.y,r:NEAR,l:.4,c:'#bfe6ff'});for(const z of zs)if(hyp(z.x-h.x,z.y-h.y)<NEAR)hurtZ(z,zHp()*1.5,0,0,'nuke');
-  talk(h.n+' Marlow',h.l,()=>{say('A gift from '+h.n,h.g,3.5);if(!quest.dolls.includes(0))ringSoon(5,6)});
+  talk(h.n+' Marlow',h.l,()=>{say('A gift from '+h.n,h.g,3.5);if(!quest.dolls.includes(0)){actDone(3);ringSoon(5,6)}});
 }
 /* act 5: the furnace hall. stage 1 shield fires, 2 the fight, 3 his offer */
 function startFinal(){
@@ -431,7 +449,7 @@ function finalTick(dt){
   for(const v of vents){const was=v.t;v.t+=dt;if(was<0&&v.t>=0){shake=Math.max(shake,8);S.boom()}if(v.t>0&&P.x>v.x-6&&P.x<v.x+3.25*T+6){hurtP(45);if(state!=='play')return}}vents=vents.filter(v=>v.t<1.4);
 }
 function offer(){
-  const z=final.boss;final.stage=3;vents=[];thrown=[];for(const o of zs)if(o!==z&&!o.dead){o.dead=true;puff(o.x,o.y-20,OR,6,120)}
+  const z=final.boss;final.stage=3;gain(500,'boss');vents=[];thrown=[];for(const o of zs)if(o!==z&&!o.dead){o.dead=true;puff(o.x,o.y-20,OR,6,120)}
   Object.assign(z,{shield:true,wind:0,rush:0,hitW:0,st:'in',burn:0,cold:0,x:px(48),y:px(11)});P.x=px(45);P.y=px(13);P.hp=P.max;P.inv=9;P.rl=0;shake=10;S.clear();
   talk('The Night Manager',['Stop. Please. I have been on shift since 1931.','You are good with difficult guests. Take the desk. Take my cap.','Or burn the book, and we all go home.'],()=>{if(final)say('Your choice','Burn the book, or take his cap.',5)});
 }
@@ -450,6 +468,55 @@ function scene(k){
   else{q+=man(196,'#a5542a',R('#2b3a36',189,143,14,6,3));if(k==='dot')q+='<path d="M222 157h8l7 23h-22z" fill="#c3191b"/>'+R('#241519',220,178,3,10)+R('#241519',228,178,3,10)+'<circle cx="226" cy="150" r="9" fill="#5a2b1c"/><circle cx="226" cy="152" r="6" fill="#e0b088"/>'+R('#120d0c',220,149,12,3.5,1)+R('#e8b43a',239,172,15,12,2)}
   return`<svg viewBox="0 0 360 220" role="img" aria-label="The Lantern Motel ${night?'at night':'at sunrise'}">${q}</svg>`;
 }
+/* ---------- Staff file: levels and skills that stay between runs ---------- */
+const SKILLS=[
+  ['Survivor',['skin','Thick skin',5,n=>`${n*5} more health`],['recover','Quick recovery',5,n=>`Healing starts ${(n*.2).toFixed(1)} seconds sooner`],['last','Last chance',1,()=>'Survive one deadly hit per run',6]],
+  ['Fighter',['hands','Steady hands',5,n=>`${n*2}% more gun damage`],['fingers','Fast fingers',5,n=>`${n*3}% faster reload`],['knife','Sharp knife',4,n=>`${n*15}% more knife damage`],['pockets','Deep pockets',1,()=>'Carry two more grenades',6]],
+  ['Handyman',['boots','Good boots',5,n=>`Move ${n}% faster`],['carp','Carpenter',4,n=>`Repair ${n*10}% faster`],['guest','Regular guest',4,n=>`Start new runs with ${n*100} more points`],['hag','Haggler',1,()=>'Doors cost 20% less',6]]];
+const MAXLV=30,need=l=>500*(l-1)+125*(l-1)*(l-2),levelOf=x=>{let l=1;while(l<MAXLV&&x>=need(l+1))l++;return l},whole=(v,a,b)=>clamp(Math.floor(Number(v))||0,a,b);
+const branchPts=(b,k)=>b.slice(1).reduce((n,q)=>n+(k[q[0]]||0),0),spent=k=>SKILLS.reduce((n,b)=>n+branchPts(b,k),0);
+/* anything read back from storage or a pasted code passes through here */
+function cleanMeta(o){
+  const m={v:1,xp:whole(o?.xp,0,need(MAXLV)),skills:{},acts:{}};for(const b of SKILLS)for(const q of b.slice(1)){const n=whole(o?.skills?.[q[0]],0,q[2]);if(n)m.skills[q[0]]=n}
+  for(const a of[1,2,3,4])if(o?.acts?.[a])m.acts[a]=1;
+  if(spent(m.skills)>levelOf(m.xp)-1||SKILLS.some(b=>b.slice(1).some(q=>q[4]&&m.skills[q[0]]&&branchPts(b,m.skills)-1<q[4])))m.skills={};return m;
+}
+const lvl=()=>levelOf(meta.xp),free=()=>lvl()-1-spent(meta.skills),sk=k=>fresh?0:meta.skills[k]||0,frac=()=>{const l=lvl();return l>=MAXLV?1:(meta.xp-need(l))/(need(l+1)-need(l))};
+const maxNades=()=>4+2*sk('pockets'),doorCost=d=>Math.round(d.cost*(sk('hag')?.8:1));
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,4000)}
+function gain(n,why){
+  if(cheat)return;n=Math.round(n*(hard?1.5:1)*(fresh?1.25:1));const was=lvl();tally[why]=(tally[why]||0)+n;meta.xp=Math.min(need(MAXLV),meta.xp+n);
+  if(lvl()>was){tally.up=(tally.up||0)+lvl()-was;save('meta',meta);toast('Level '+lvl()+'! You have a skill point to spend.');S.up()}
+}
+function actDone(a){if(cheat||meta.acts[a])return;meta.acts[a]=1;gain(750,'story');save('meta',meta)}
+function fileLabel(){const f=free(),t=`Staff file: level ${lvl()}`+(f?`, ${f} point${f>1?'s':''}`:'');$('file').textContent=$('file2').textContent=t}
+function showGain(el){
+  el.textContent='';const row=(a,b,c)=>{const d=document.createElement('div');for(const t of[a,b]){const q=document.createElement('span');q.textContent=t;d.append(q)}if(c)d.className=c;el.append(d)};
+  if(cheat){row('No XP: developer tools were used','');return}
+  let tot=0;for(const[k,n]of[['kills','Kills'],['rounds','Rounds finished'],['boss','Night Manager'],['story','Story']])if(tally[k]){tot+=tally[k];row(n,'+'+tally[k].toLocaleString('en'))}
+  row('Level '+lvl(),tot.toLocaleString('en')+' XP','tot');const t=document.createElement('i'),b=document.createElement('b');t.className='track';b.style.transform='scaleX(0)';t.append(b);el.append(t);setTimeout(()=>b.style.transform=`scaleX(${frac()})`,250);
+  if(tally.up){const q=document.createElement('p');q.textContent=`You gained ${tally.up} level${tally.up>1?'s':''}. Spend your points in the staff file.`;el.append(q)}
+}
+function drawStaff(){
+  const l=lvl(),f=free();$('sl').textContent='Level '+l;$('sx').textContent=l>=MAXLV?'Highest level':`${(meta.xp-need(l)).toLocaleString('en')} of ${(need(l+1)-need(l)).toLocaleString('en')} XP`;$('sb').style.transform=`scaleX(${frac()})`;
+  $('sp').textContent=f?`${f} skill point${f>1?'s':''} to spend`:l>=MAXLV?'All points spent':'Next skill point at level '+(l+1);
+  const el=$('skills');el.textContent='';const mkEl=(p,t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;p.append(e);return e};
+  for(const b of SKILLS){const pts=branchPts(b,meta.skills),h=mkEl(el,'h3',b[0]);mkEl(h,'small',pts+(pts===1?' point':' points'));
+    for(const[id,n,max,d,req]of b.slice(1)){const v=meta.skills[id]||0,lock=req&&!v&&pts<req,row=mkEl(el,'div','','skill'),t=mkEl(row,'div');mkEl(t,'b',n);mkEl(t,'span',lock?`${d(1)}. Needs ${req} points in ${b[0]}.`:v&&v<max?`${d(v)}. Next: ${d(v+1)[0].toLowerCase()+d(v+1).slice(1)}`:d(v||1));const pip=mkEl(t,'i');for(let i=0;i<max;i++)mkEl(pip,'u','',i<v?'f':'');
+      const a=mkEl(row,'button',v>=max?'Max':'+');a.id='sk-'+id;a.setAttribute('aria-label',v>=max?n+' is at its highest rank':'Add a point to '+n);a.disabled=v>=max||!f||!!lock;a.onclick=()=>{if(free()<1||(meta.skills[id]||0)>=max)return;meta.skills[id]=(meta.skills[id]||0)+1;save('meta',meta);S.up();drawStaff()}}}
+  $('respec').disabled=!spent(meta.skills);$('respec').style.opacity=spent(meta.skills)?1:.4;$('fresh').textContent=load('fresh',false)?'Fresh start is on: new runs use no skills, 25% more XP':'Fresh start is off';
+}
+function openStaff(){wakeAudio();armed='';$('bmsg').textContent='';$('code').value='';$('staff').hidden=false;$('staff').scrollTop=0;drawStaff()}
+function closeStaff(){$('staff').hidden=true;$('code').blur();fileLabel();if(state==='paused'){setMax();P.hp=Math.min(P.hp,P.max);hud()}}
+const sum=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const makeCode=()=>{const t=btoa(JSON.stringify({m:meta,b:best,e:Object.keys(ends)}));return'DV1.'+t+'.'+sum(t)};
+function readCode(c){try{const[v,t,h]=c.replace(/\s+/g,'').split('.');if(v!=='DV1'||sum(t)!==h)return null;const o=JSON.parse(atob(t));return{m:cleanMeta(o.m),b:{round:whole(o.b?.round,0,999),kills:whole(o.b?.kills,0,1e6),lv:whole(o.b?.lv,0,MAXLV)},e:['out','desk','dot'].filter(k=>Array.isArray(o.e)&&o.e.includes(k))}}catch{return null}}
+let armed='';
+function restoreCode(){
+  const c=$('code').value,o=readCode(c);if(!o){armed='';$('bmsg').textContent='That code is not complete. Copy it again and paste all of it.';return}
+  if(armed!==c){armed=c;$('bmsg').textContent=`This replaces level ${lvl()} with level ${levelOf(o.m.xp)}. Tap Restore again to confirm.`;return}
+  armed='';meta=o.m;best=o.b;for(const k in ends)delete ends[k];for(const k of o.e)ends[k]=1;save('meta',meta);save('best',best);save('ends',ends);$('code').value='';drawStaff();$('bmsg').textContent=`Restored. You are level ${lvl()}.`;S.perk();
+}
 /* ---------- Developer menu ---------- */
 const devActive=()=>dev.god||dev.ammo||dev.kill||dev.freeze;
 function goRound(n){zs=[];thrown=[];defend=null;endCall();bossDue=false;left=0;round=n;newRound()}
@@ -467,6 +534,7 @@ const TOOLS=[['Cheats'],['Immortality',flip('god'),0,'god'],['Endless ammo',flip
   ['Rounds'],['Skip this round',()=>{goRound(round+1);return true},()=>final],['Skip 5 rounds',()=>{goRound(round+5);return true},()=>final],['Next boss round',()=>{goRound((round/10|0)*10+10);return true},()=>final],['Back to round 1',()=>{goRound(1);return true},()=>final],
   ['Weapons and perks'],[()=>'Gun: '+GUN[gunNow().k].n,()=>{const k=Object.keys(GUN),w=gunNow(),other=P.guns[1-P.gi]?.k;let i=k.indexOf(w.k);do i=(i+1)%k.length;while(k[i]===other);P.guns[P.gi]=newGun(k[i],w.lv||1);P.rl=0}],[()=>'Gun level: '+(gunNow().lv||1),()=>{const w=gunNow();P.guns[P.gi]=newGun(w.k,(w.lv||1)%3+1);P.rl=0}],
   [()=>gunNow().lv>2?'Effect: '+FX[gunNow().fx].n:'Effect: level 3 only',()=>{const w=gunNow();w.fx=FXK[(FXK.indexOf(w.fx)+1)%3]},()=>gunNow().lv<3],['All perks',()=>{P.perks=Object.keys(PERK);setMax();P.hp=P.max},()=>P.perks.length===Object.keys(PERK).length],
+  ['Levels (test only)'],['Add a level',()=>{if(!load('meta-real',null))save('meta-real',meta);meta.xp=Math.min(need(MAXLV),need(Math.min(MAXLV,lvl()+1)));save('meta',meta)},()=>lvl()>=MAXLV],['Bring back my real level',()=>{meta=cleanMeta(load('meta-real',meta));save('meta',meta);save('meta-real',null);setMax();P.hp=Math.min(P.hp,P.max)},()=>!load('meta-real',null)],
   ['Map and enemies'],['Open all doors',openAllDoors,()=>DOORS.every(d=>d.open)],['Turn on power',()=>{power=true;openGate()},()=>power],['Open the portal',openPortal,()=>egg.open&&egg.cool<=0],['Call the Night Manager',()=>{spawnBoss();return true},()=>final||egg.away>0||zs.some(z=>z.k==='boss')],
   ['Kill all zombies',()=>{for(const z of zs)if(z.k!=='boss'&&z.k!=='flame')hurtZ(z,1e9,0,0,'nuke')}],['Drop max ammo',()=>{drops.push({x:P.x+50*(walk(P.x+50,P.y)?1:-1),y:P.y,k:'ammo',l:30});return true}],
   ['Story'],[()=>['Start act 2','Answer first call','Get all pages','Answer second call','Take dolls home','Answer third call','Get master key','Start final fight','','Story finished'][quest.step],()=>nextStory(),()=>final||quest.step>7]];
@@ -477,9 +545,9 @@ function drawTools(){
 }
 function openDev(quick){if(state==='play')pause();if(state!=='paused')return;devQuick=quick;drawTools();$('devback').textContent=quick?'Back to the game':'Back';$('dev').hidden=false;$('dev').scrollTop=0}
 function closeDev(play){$('dev').hidden=true;if(play||devQuick)resume();hud()}
-function record(){const rec=!cheat&&(round>best.round||(round===best.round&&kills>best.kills));if(rec){best={round,kills};save('best',best)}return rec}
+function record(){const rec=!cheat&&(round>best.round||(round===best.round&&kills>best.kills));if(rec){best={round,kills,lv:lvl()};save('best',best)}return rec}
 function ending(k){
-  const e=ENDS[k];endCall();releaseInput();record();state='ending';ends[k]=1;save('ends',ends);quest.step=9;final=null;zs=[];
+  const e=ENDS[k];endCall();releaseInput();if(!ends[k])gain(2500,'story');record();state='ending';ends[k]=1;save('meta',meta);const got=['kills','rounds','boss','story'].reduce((n,q)=>n+(tally[q]||0),0);$('e4').textContent=cheat?'No XP: developer tools were used.':`${got.toLocaleString('en')} XP this run. You are level ${lvl()}.`;save('ends',ends);quest.step=9;final=null;zs=[];
   if(k==='desk'){save('run',null);save('shift',true)}else saveRun();
   $('art').innerHTML=scene(k);$('et').textContent=e[0];$('e1').textContent=e[1];$('e2').textContent=e[2];const n=Object.keys(ends).length;
   $('e3').textContent=`Round ${round}, ${kills} kills. `+(n<3?`Endings found: ${n} of 3.`:'You have found every ending.');$('stay').textContent=k==='desk'?'Start your first shift':'Stay for the high score';
@@ -508,27 +576,32 @@ function turnLeaf(){
 let state='menu',P,zs=[],bs=[],ps=[],drops=[],nades=[],texts=[],rings=[],bolts=[],thrown=[];
 let round=1,left=0,spawnT=0,restT=0,hounds=false,points=0,earned=0,kills=0,dropN=0,repairs=0,insta=0,twice=0,shockT=0,bossDue=false,crate,shake=0,clock=0,msgT=0,useHeld=false,useId=null,useT=0,near=null;
 let vw=1,vh=1,scale=1,dpr=1,cam={x:0,y:0},best=load('best',{round:0,kills:0});
+let meta=load('meta',null),tally={},fresh=false,toastId=0;
+if(meta)meta=cleanMeta(meta);else{ // first visit since levels exist: credit what was already achieved
+  const n=Object.keys(ends).length;meta=cleanMeta({xp:best.kills*10+best.round*50+Math.floor(Math.max(0,best.round-1)/10)*500+n*2500+(n?3000:0),acts:n?{1:1,2:1,3:1,4:1}:{}});save('meta',meta)}
 for(const k in PERK)PERK[k].p2=new Path2D(PERK[k].i.match(/d="([^"]+)"/)[1]);
 const newHero=()=>({x:px(16),y:px(14),a:0,hp:100,max:100,guns:[newGun('pistol')],gi:0,nades:2,perks:[],cd:0,kick:0,hurt:0,safe:0,inv:0,rl:0,stab:0,stabCd:0,down:0,mv:0,t:0});
 const has=k=>P.perks.includes(k);
 function resize(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=vw*dpr;cv.height=vh*dpr;dark.width=Math.ceil(vw/4);dark.height=Math.ceil(vh/4)}
 const zoom=()=>clamp(Math.sqrt(vw*vh)/(state==='menu'?480:610),.7,2);
-function show(id){for(const s of['menu','paused','over','page','end','dev'])$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='over'||id==='end'}
+function show(id){for(const s of['menu','paused','over','page','end','dev','staff'])$(s).hidden=s!==id;$('hud').hidden=id==='menu'||id==='over'||id==='end'}
 function say(h,p='',t=2.5){$('mh').textContent=h;$('mp').textContent=p;$('msg').classList.add('on');msgT=t}
 function resetWorld(){zs=[];bs=[];ps=[];drops=[];nades=[];texts=[];rings=[];bolts=[];thrown=[];open=new Set(['lobby']);power=false;for(const d of DOORS)d.open=false;for(const w of WINS)w.b=6;crate={loc:Math.random()*3|0,phase:'idle',t:0,t2:0,uses:0,gun:'pistol'};insta=twice=0;egg={dolls:[0,0,0],open:false,away:0,cool:0};P=newHero();for(const d of DOORS)d.lock=0;bossDue=false;quest=newQuest();defend=final=null;vents=[];phone={ring:0,wait:0,tick:0};bellAt=-1;endCall();deal(shuffleSetup());releaseInput()}
 function menu(){
-  hard=false;labels();  state='menu';resetWorld();buildGrid();paintGround();P.x=px(16)+20;P.y=px(14)+18;P.a=.3;P.guns=[newGun('pump')];round=1;cam.x=P.x;cam.y=P.y-10;
+  hard=false;fresh=false;save('meta',meta);labels();fileLabel();  state='menu';resetWorld();buildGrid();paintGround();P.x=px(16)+20;P.y=px(14)+18;P.a=.3;P.guns=[newGun('pump')];round=1;cam.x=P.x;cam.y=P.y-10;
   for(let i=0;i<11;i++){const a=i/11*TAU+.3,z=mk('z',P.x+Math.cos(a)*rnd(135,95),P.y+Math.sin(a)*rnd(160,105));z.st='in';zs.push(z)}
   const s=load('run',null);$('cont').hidden=!s;if(s)$('cont').textContent='Continue round '+s.round;$('play').textContent=s?'New game':'Play';$('play').className=s?'go alt':'go';
-  $('shift').hidden=!ends.desk;const ne=Object.keys(ends).length;$('best').textContent=best.round?`Best: round ${best.round}, ${best.kills} kills`+(ne?`. Endings: ${ne} of 3`:''):'One motel. Endless rounds. How long can you last?';show('menu');
+  $('shift').hidden=!ends.desk;const ne=Object.keys(ends).length;$('best').textContent=best.round?`Best: round ${best.round}, ${best.kills} kills`+(best.lv?` at level ${best.lv}`:'')+(ne?`. Endings: ${ne} of 3`:''):'One motel. Endless rounds. How long can you last?';show('menu');
 }
 function start(s){
   wakeAudio();resetWorld();points=500;earned=kills=0;round=1;hc={};
   if(s){try{deal(s.setup||BASE);round=s.round;points=s.points;earned=s.earned;kills=s.kills;power=s.power;s.doors.forEach((o,i)=>{if(o&&DOORS[i]){DOORS[i].open=true;open.add(DOORS[i].a).add(DOORS[i].b)}});s.wins.forEach((b,i)=>{if(WINS[i])WINS[i].b=b});P.perks=s.perks.filter(k=>PERK[k]);P.guns=s.guns.filter(w=>GUN[w.k]);for(const w of P.guns){w.lv=w.lv||(w.up?3:1);w.up=w.lv>1;if(w.lv>2&&!FX[w.fx])w.fx=pickOne(FXK)}if(!P.guns.length)P.guns=[newGun('pistol')];P.nades=s.nades;{quest={...newQuest(),...s.quest};if(s.quest?.bought===undefined)quest.bought=P.perks.length>0;phone.wait=6}if(s.egg){egg.dolls=s.egg.dolls;if((egg.open=!!s.egg.open))open.add('vault')}}catch{save('run',null);return start()}}
-  cheat=!!s?.cheat||devActive();hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
+  tally=s?.tally||{};fresh=s?!!s.fresh:load('fresh',false);cheat=!!s?.cheat||devActive();hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
+  if(!s){points+=100*sk('guest');P.nades+=2*sk('pockets')}
+  if(egg.open)actDone(1);if(quest.step>3)actDone(2);if(quest.step>4)actDone(3);if(quest.step>6)actDone(4);
   buildGrid();paintGround();cam.x=P.x;cam.y=P.y;state='play';show('');newRound();
 }
-function saveRun(){save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open},setup,quest,shift:hard,cheat});}
+function saveRun(){save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open},setup,quest,shift:hard,cheat,tally,fresh});save('meta',meta);}
 function newRound(){
   if(egg.open&&!quest.step)ringSoon(1,8);
   saveRun();
@@ -587,7 +660,7 @@ function hurtZ(z,d,kx=0,ky=0,how='gun'){
   if(z.k==='boss'&&z.phase<3&&z.hp<=z.max*(.75-z.phase*.25)){z.hp=z.max*(.75-z.phase*.25);vanish(z)}
 const m=z.k==='flame'?0:z.k==='boss'?.04:big?.1:1;z.kx+=kx*m;z.ky+=ky*m;
   if(z.hp>0){if(how!=='nuke'&&how!=='burn')pay(10);return}
-  z.dead=true;kills++;if(how!=='nuke')pay(z.k==='flame'?1000:z.k==='boss'?1500:z.k==='brute'?500:how==='knife'?130:60,z.x,z.y-58);
+  z.dead=true;kills++;if(z.k==='boss')gain(500,'boss');else if(z.k!=='flame')gain(10,'kills');if(how!=='nuke')pay(z.k==='flame'?1000:z.k==='boss'?1500:z.k==='brute'?500:how==='knife'?130:60,z.x,z.y-58);
   splat(z.x,z.y,8);puff(z.x,z.y+mid(z),'#8c1412',9,150);if(zs.filter(o=>!o.dead).length%2)S.die();else S.hit();
   if(z.k==='flame'){S.boom();puff(z.x,z.y-40,'#bfe6ff',24,220);say(z.n+' is free','',1.8)}
   else if(z.k==='boss'){if(quest.step===6)drops.push({x:z.x+(tileAt(z.x+34,z.y)===FLOOR?34:-34),y:z.y,k:'key',l:1e9});for(const d of DOORS)d.lock=0;buildGrid();shake=16;S.boom();puff(z.x,z.y-50,'#e0a83a',30,260);drops.push({x:z.x,y:z.y,k:'perk',l:60});thrown=[];say('Checked out',quest.step===6?'He dropped the master key and a free perk.':'The Night Manager dropped a free perk.',3.5)}
@@ -598,9 +671,10 @@ const m=z.k==='flame'?0:z.k==='boss'?.04:big?.1:1;z.kx+=kx*m;z.ky+=ky*m;
 function hurtP(d){
   if(dev.god||P.inv>0||P.down>0||state!=='play')return;P.hp-=d;P.hurt=.4;P.safe=0;shake=Math.max(shake,8);S.hurt();puff(P.x,P.y-25,'#8c1412',8,130);
   if(P.hp>0)return;P.hp=0;
+  if(sk('last')&&!quest.saved){quest.saved=true;P.hp=Math.round(P.max*.4);P.inv=2.5;S.perk();rings.push({x:P.x,y:P.y,r:120,l:.35,c:INK});for(const z of zs)if(z.k!=='boss'&&hyp(z.x-P.x,z.y-P.y)<120){z.kx=(z.x-P.x)*7;z.ky=(z.y-P.y)*7}say('Last chance','That one should have killed you.',2.5);return}
   if(has('revive')){P.down=3;P.perks=[];setMax();P.rl=0;say('Down!','Second Breath is bringing you back.',3);S.boom();return}
   state='over';endCall();if(!final)save('run',null);S.boom();S.round();const rec=record();
-  $('oh').textContent='You lasted '+(round===1?'1 round':round+' rounds');$('ob').textContent=cheat?'Developer tools were used, so this run does not count as a best.':rec?'That is your new best.':`Your best is round ${best.round}, with ${best.kills} kills.`;if(final)$('ob').textContent='The book is still open. Choose Back to menu, then Continue, to face him again.';$('r1').textContent=round;$('r2').textContent=kills;$('r3').textContent=earned.toLocaleString('en');
+  save('meta',meta);showGain($('gain'));$('oh').textContent='You lasted '+(round===1?'1 round':round+' rounds');$('ob').textContent=cheat?'Developer tools were used, so this run does not count as a best.':rec?'That is your new best.':`Your best is round ${best.round}, with ${best.kills} kills.`;if(final)$('ob').textContent='The book is still open. Choose Back to menu, then Continue, to face him again.';$('r1').textContent=round;$('r2').textContent=kills;$('r3').textContent=earned.toLocaleString('en');
   releaseInput();$('hud').hidden=true;setTimeout(()=>{if(state==='over')show('over')},1300);
 }
 /* forge effects; bosses shrug most of it off */
@@ -613,11 +687,11 @@ function blast(x,y,r,d,col='#ffb04a',fx){
   rings.push({x,y,r,l:.3,c:col});shake=Math.max(shake,r>70?10:4);if(r>70)S.boom();else snd('noise',1500,80,.2,.2);puff(x,y,col,r>70?16:7,220);
   for(const z of zs){const dx=z.x-x,dy=z.y-y,q=hyp(dx,dy)||1;if(q<r+KR[z.k]){hurtZ(z,(fx&&z.weak===fx?3:1)*d*(1-.5*Math.min(1,q/r)),dx/q*200,dy/q*200);proc(z,fx,d*.4)}}
 }
-function reload(){const w=gunNow();if(state!=='play'||P.rl>0||P.down>0||w.mag>=magOf(w)||w.res<=0)return;P.rl=P.rlM=GUN[w.k].rl*(has('hands')?.5:1);S.reload()}
+function reload(){const w=gunNow();if(state!=='play'||P.rl>0||P.down>0||w.mag>=magOf(w)||w.res<=0)return;P.rl=P.rlM=GUN[w.k].rl*(has('hands')?.5:1)*(1-.03*sk('fingers'));S.reload()}
 function swap(){if(state!=='play'||P.guns.length<2)return;P.gi=1-P.gi;P.rl=0;P.cd=.25;S.reload()}
 function knife(){
   if(state!=='play'||P.stabCd>0||P.down>0)return;P.stab=.25;P.stabCd=.65;S.knife();let b=null,bd=66;for(const z of zs){if(z.st!=='in')continue;const d=hyp(z.x-P.x,z.y-P.y)-KR[z.k];if(d<bd&&!z.dead){bd=d;b=z}}
-  if(b){P.a=Math.atan2(b.y-P.y,b.x-P.x);if(bd>12){P.x+=Math.cos(P.a)*12;P.y+=Math.sin(P.a)*12;collide(P,11)}hurtZ(b,160,Math.cos(P.a)*160,Math.sin(P.a)*160,'knife');S.hit()}
+  if(b){P.a=Math.atan2(b.y-P.y,b.x-P.x);if(bd>12){P.x+=Math.cos(P.a)*12;P.y+=Math.sin(P.a)*12;collide(P,11)}hurtZ(b,160*(1+.15*sk('knife')),Math.cos(P.a)*160,Math.sin(P.a)*160,'knife');S.hit()}
 }
 function throwNade(){
   if(state!=='play'||P.nades<1||P.down>0)return;if(!dev.ammo)P.nades--;const z=target(280);let a=P.a,d=150;if(z&&!aiming()){a=Math.atan2(z.y-P.y,z.x-P.x);d=clamp(hyp(z.x-P.x,z.y-P.y),50,240)}
@@ -630,7 +704,7 @@ function spend(n){if(points<n){S.no();return false}points-=n;S.buy();return true
 function findUse(){
   const d=(o,r=66)=>hyp(o.x-P.x,o.y-P.y)<r;
   for(const q of DOORS)if(q.lock>0&&hyp(q.cx-P.x,q.cy-P.y)<74)return{t:'Locked by the manager'};
-  for(const q of DOORS)if(!q.open&&hyp(q.cx-P.x,q.cy-P.y)<74)return{t:'Clear debris',c:q.cost,f(){q.open=true;open.add(q.a).add(q.b);for(let i=0;i<14;i++)puff(q.cx+rnd(30,-30),q.cy+rnd(30,-30),'#94704a',1,150);S.wood();S.wood();buildGrid();paintGround()}};
+  for(const q of DOORS)if(!q.open&&hyp(q.cx-P.x,q.cy-P.y)<74)return{t:'Clear debris',c:doorCost(q),f(){q.open=true;open.add(q.a).add(q.b);for(let i=0;i<14;i++)puff(q.cx+rnd(30,-30),q.cy+rnd(30,-30),'#94704a',1,150);S.wood();S.wood();buildGrid();paintGround()}};
   if(final){if(final.stage>2&&!call){if(d(ABOOK,64))return{t:'Burn the guest book',c:0,f(){ending(quest.bought?'out':'dot')}};if(d(final.boss,64))return{t:'Take the cap and the desk',c:0,f(){ending('desk')}}}return null}
   if(quest.step===7&&egg.away>0&&d(LECT,50))return{t:'Open the big book: final fight',c:0,f:startFinal};
   if(quest.step===4&&!defend&&!call)for(let i=0;i<3;i++)if(!quest.dolls[i]&&d(HOMES[i],74))return{t:HOMES[i].t,c:0,f(){defend={i,t:45,sp:1};S.round();say('Protect '+HOMES[i].n,'Stay inside the circle.',2.5)}};
@@ -648,7 +722,7 @@ function findUse(){
   return null;
 }
 function openGate(){
-  if(egg.open||!power||egg.dolls.includes(0))return false;egg.open=true;open.add('vault');paintGround();shake=14;S.power();S.round();rings.push({x:GATE.x,y:GATE.y,r:200,l:.5,c:RED});say('Vacancy','Something has opened in the lobby.',4.5);return true;
+  if(egg.open||!power||egg.dolls.includes(0))return false;egg.open=true;open.add('vault');paintGround();shake=14;S.power();S.round();rings.push({x:GATE.x,y:GATE.y,r:200,l:.5,c:RED});actDone(1);say('Vacancy','Something has opened in the lobby.',4.5);return true;
 }
 function warp(go){ // 30 seconds in the vault, then it throws you back out
   const o=go?EXIT:GATE;const vip=quest.step>3;egg.away=go?(vip?45:30):0;if(!go){egg.cool=vip?30:60;if(!quest.step)ringSoon(1,7)}P.x=o.x;P.y=o.y;P.inv=2;cam.x=o.x;cam.y=o.y-14;shake=10;S.power();puff(o.x,o.y-20,OR,24,220);flowKey=-1;
@@ -658,16 +732,17 @@ function useDown(){
   if(state!=='play'||P.down>0)return;useHeld=true;useT=.12;const u=near;if(!u||u.hold)return;if(!u.f){S.no();return}if(u.c&&!spend(u.c))return;u.f();if(state==='play')near=findUse();
 }
 function grab(k){
-  if(k==='key'){quest.step=7;quest.pages=4;S.up();state='read';releaseInput();openLeaf(3,()=>{state='play';talk('Dot, somewhere close',['So now you know. I\'m in the book too, sugar. Always was.','Bring your best guns to Room 13 and open the big book. It won\'t be a quiet checkout.'],()=>say('The final checkout','Go to Room 13 when you are ready.',4))});return}
+  if(k==='key'){quest.step=7;actDone(4);quest.pages=4;S.up();state='read';releaseInput();openLeaf(3,()=>{state='play';talk('Dot, somewhere close',['So now you know. I\'m in the book too, sugar. Always was.','Bring your best guns to Room 13 and open the big book. It won\'t be a quiet checkout.'],()=>say('The final checkout','Go to Room 13 when you are ready.',4))});return}
   if(k==='page'){if(quest.step!==2)return;quest.pages++;S.up();state='read';releaseInput();openLeaf(quest.pages-1,()=>{state='play';if(quest.pages>2){ringSoon(3);say('All three pages','Dot will want to hear about this.',3)}else say(quest.pages+' of 3 pages','The next bellhop comes with a later round.',3)});return}
   S.up();const n={ammo:'Max ammo',insta:'Insta-kill',twice:'Double points',nuke:'Nuke',wood:'Carpenter',perk:'Free perk'}[k];say(n,'',1.6);
   if(k==='perk'){const o=Object.keys(PERK).filter(q=>!has(q));if(o.length){const q=pickOne(o);P.perks.push(q);setMax();if(q==='tough')P.hp=P.max;S.perk();say(PERK[q].n,PERK[q].d,2.5)}else{pay(2500,P.x,P.y-70);say('2,500 points','You already have every perk.')}}
-  if(k==='ammo'){for(const w of P.guns)w.res=resOf(w);P.nades=4}if(k==='insta')insta=30;if(k==='twice')twice=30;
+  if(k==='ammo'){for(const w of P.guns)w.res=resOf(w);P.nades=maxNades()}if(k==='insta')insta=30;if(k==='twice')twice=30;
   if(k==='nuke'){S.boom();shake=16;rings.push({x:P.x,y:P.y,r:520,l:.5,c:INK});for(const z of zs)hurtZ(z,z.k==='brute'||z.k==='boss'?zHp()*3:1e9,0,0,'nuke');pay(400,P.x,P.y-70)}
   if(k==='wood'){for(const w of WINS)w.b=6;S.wood();pay(200,P.x,P.y-70)}
 }
 let hc={};const put=(k,v,f)=>{if(hc[k]!==v){hc[k]=v;f(v)}};
 function hud(){
+  put('xl','Lv '+lvl(),v=>$('xl').textContent=v);put('xb',Math.round(frac()*50)/50,v=>$('xb').style.transform=`scaleX(${v})`);
   put('dv',dev.on,v=>$('devb').hidden=!v);
   const w=gunNow(),G=GUN[w.k];put('p',points,v=>$('pts').textContent=v.toLocaleString('en'));put('g',w.lv>2?G.up+' · '+FX[w.fx].n:w.up?G.up+' · Lv 2':G.n,v=>{$('gn').textContent=v;$('gn').style.color=w.lv>2?FX[w.fx].c:w.up?'#ffd36b':''});
   put('a',P.rl>0?'Reloading':w.mag+' / '+w.res,v=>$('ga').textContent=v);put('lo',w.mag<=magOf(w)*.25,v=>$('gun').classList.toggle('low',v));
@@ -691,10 +766,10 @@ for(const t of['pointerup','pointercancel','lostpointercapture'])cv.addEventList
 // iOS: stop the selection loupe, pinch and rubber-banding
 cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.screen'))e.preventDefault()},{passive:false});
-for(const t of['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>e.preventDefault());
+for(const t of['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>{if(e.target?.id!=='code')e.preventDefault()});
 document.addEventListener('pointerup',()=>{if(ac&&ac.state!=='running')wakeAudio()});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(state==='play'&&(k===' '||k.startsWith('arrow')))e.preventDefault();if(e.repeat)return;keys.add(k);
-  if(k==='r')reload();if(k==='q')swap();if(k==='g')throwNade();if(k==='v'||(k===' '&&state==='play'))knife();if(k==='e'||k==='f')useDown();if(k==='p'||k==='escape')state==='play'?pause():state==='paused'&&$('page').hidden&&$('dev').hidden&&resume()});
+  if(k==='r')reload();if(k==='q')swap();if(k==='g')throwNade();if(k==='v'||(k===' '&&state==='play'))knife();if(k==='e'||k==='f')useDown();if(k==='p'||k==='escape')state==='play'?pause():state==='paused'&&$('page').hidden&&$('dev').hidden&&$('staff').hidden&&resume()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);if(k==='e'||k==='f')useHeld=false});addEventListener('blur',()=>{keys.clear();useHeld=false});
 function moveVec(){
   let x=0,y=0;if(mvS.id!==null){x=(mvS.cx-mvS.x)/R;y=(mvS.cy-mvS.y)/R;if(hyp(x,y)<.14)x=y=0}
@@ -702,20 +777,22 @@ function moveVec(){
 }
 const press=(id,f)=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('touchstart',e=>e.preventDefault(),{passive:false})};
 press('knife',knife);press('nade',throwNade);press('load',reload);press('gun',swap);press('use',useDown);$('use').addEventListener('pointerdown',e=>useId=e.pointerId);for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===useId){useHeld=false;useId=null}});
-function pause(){if(state!=='play')return;state='paused';releaseInput();$('devset').textContent=dev.on?'Developer menu is on':'Developer menu is off';$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
+function pause(){if(state!=='play')return;state='paused';releaseInput();$('devset').textContent=dev.on?'Developer menu is on':'Developer menu is off';fileLabel();$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
 function resume(){wakeAudio();state='play';$('paused').hidden=true}
+$('file').onclick=$('file2').onclick=openStaff;$('staffback').onclick=closeStaff;$('restore').onclick=restoreCode;$('respec').onclick=()=>{meta.skills={};save('meta',meta);S.reload();drawStaff()};$('fresh').onclick=()=>{save('fresh',!load('fresh',false));drawStaff()};
+$('copy').onclick=async()=>{const c=makeCode();try{await navigator.clipboard.writeText(c);$('bmsg').textContent='Copied. Paste it somewhere safe, such as Notes.'}catch{$('code').value=c;$('code').focus();$('code').select();$('bmsg').textContent='Your code is in the box. Copy it from there.'}};
 press('devb',()=>openDev(true));$('devback').onclick=()=>closeDev();$('devset').onclick=()=>{dev.on=!dev.on;save('dev',dev.on);if(!dev.on)dev.god=dev.ammo=dev.kill=dev.freeze=false;$('devset').textContent=dev.on?'Developer menu is on':'Developer menu is off';hud()};$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('play').onclick=$('again').onclick=()=>start();$('cont').onclick=()=>start(load('run',null));
 $('bye').onclick=menu;$('shift').onclick=()=>{save('shift',!load('shift',false));labels()};
 const labels=()=>{$('shift').textContent=load('shift',false)?'Manager\'s shift is on: harder, double points':'Manager\'s shift is off';document.querySelectorAll('.snd').forEach(b=>b.textContent=muted?'Sound is off':'Sound is on');$('auto').textContent=autoFire?'Auto-fire is on':'Auto-fire is off'};
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{muted=!muted;save('mute',muted);wakeAudio();labels();S.buy()});$('auto').onclick=()=>{autoFire=!autoFire;save('auto',autoFire);labels()};labels();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save('meta',meta);pause()}});addEventListener('resize',resize);
 
 /* ---------- Update ---------- */
 function shoot(){
   const p=P,w=gunNow(),G=GUN[w.k];if(p.cd>0||p.rl>0||p.stab>0)return;
   if(w.mag<=0){if(w.res>0)reload();else{p.cd=.4;S.dry();if(p.guns.length>1&&p.guns[1-p.gi].mag+p.guns[1-p.gi].res>0)swap()}return}
   if(!dev.ammo)w.mag--;p.cd=1/(G.rate*(has('twice')?1.33:1));p.kick=1;S[G.snd||'shot']();const n=G.num||1,sp=G.sp||700;
-  for(let i=0;i<n;i++){const a=p.a+(n>1?(i/(n-1)-.5)*G.spread*2:rnd(G.spread,-G.spread));bs.push({x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:G.range*1.15/sp,d:G.dmg*(w.up?2.6:1)*(quest.dolls[0]?1.15:1),n:(G.pierce||0)+(w.up?1:0),G,fx:w.fx,hit:[]})}
+  for(let i=0;i<n;i++){const a=p.a+(n>1?(i/(n-1)-.5)*G.spread*2:rnd(G.spread,-G.spread));bs.push({x:p.x,y:p.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:G.range*1.15/sp,d:G.dmg*(w.up?2.6:1)*(quest.dolls[0]?1.15:1)*(1+.02*sk('hands')),n:(G.pierce||0)+(w.up?1:0),G,fx:w.fx,hit:[]})}
   if(w.mag<=0&&w.res>0)reload();
 }
 function impact(b,z){
@@ -724,23 +801,23 @@ function impact(b,z){
 }
 function update(dt){
   const p=P;p.t+=dt;p.cd-=dt;p.kick=Math.max(0,p.kick-dt*9);p.hurt-=dt;p.inv-=dt;p.stab-=dt;p.stabCd-=dt;p.safe+=dt;insta-=dt;twice-=dt;
-  if(p.safe>(quest.dolls[1]?2:4)&&p.hp<p.max&&p.down<=0)p.hp=Math.min(p.max,p.hp+p.max*.45*dt);
+  if(p.safe>(quest.dolls[1]?2:4)-.2*sk('recover')&&p.hp<p.max&&p.down<=0)p.hp=Math.min(p.max,p.hp+p.max*.45*dt);
   if(p.down>0){if((p.down-=dt)<=0){p.hp=p.max;p.inv=2;p.safe=0;blast(p.x,p.y,190,zHp()*2,'#59b7d9')}p.mv=0}
   else{
     if(p.rl>0&&(p.rl-=dt)<=0){const w=gunNow(),n=Math.min(magOf(w)-w.mag,w.res);w.mag+=n;w.res-=n}
-    const m=moveVec();p.mv=hyp(m.x,m.y);const sp=has('legs')?165:132;p.x+=m.x*sp*dt;p.y+=m.y*sp*dt;collide(p,11);
+    const m=moveVec();p.mv=hyp(m.x,m.y);const sp=(has('legs')?165:132)*(1+.01*sk('boots'));p.x+=m.x*sp*dt;p.y+=m.y*sp*dt;collide(p,11);
     if(aiming()){p.a=aim.mouse?Math.atan2((aim.cy-vh/2)/scale+cam.y-(p.y-24),(aim.cx-vw/2)/scale+cam.x-p.x):Math.atan2(aim.cy-aim.y,aim.cx-aim.x);
       // gentle aim assist for thumbs
       if(!aim.mouse){let b=null,bd=.24;for(const z of zs){if(hid(z)||z.shield)continue;const a=Math.atan2(z.y-p.y,z.x-p.x),q=Math.abs(Math.atan2(Math.sin(a-p.a),Math.cos(a-p.a)));if(q<bd&&hyp(z.x-p.x,z.y-p.y)<GUN[gunNow().k].range&&sees(p.x,p.y,z.x,z.y)){bd=q;b=a}}if(b!==null)p.a=b}shoot()}
     else{const z=autoFire&&target(Math.min(GUN[gunNow().k].range,380));if(z){p.a=Math.atan2(z.y-p.y,z.x-p.x);shoot()}else if(p.mv>.1)p.a=Math.atan2(m.y,m.x)}
-    if(useHeld&&near&&near.hold&&(useT-=dt)<=0){useT=.5;near.hold.b++;S.board();if(repairs++<50)pay(10,near.hold.x,near.hold.y-20)}
+    if(useHeld&&near&&near.hold&&(useT-=dt)<=0){useT=.5*(1-.1*sk('carp'));near.hold.b++;S.board();if(repairs++<50)pay(10,near.hold.x,near.hold.y-20)}
   }
   if(egg.away>0&&(egg.away-=dt)<=0)warp(false);if(egg.cool>0)egg.cool-=dt;
   storyTick(dt);reflow();if(defend)defendTick(dt);if(final){finalTick(dt);if(state!=='play')return}
   // rounds
   for(const d of DOORS)if(d.lock>0&&(d.lock-=dt)<=0){d.lock=0;buildGrid()}
   spawnT-=dt;if(bossDue&&spawnT<=0&&!final)spawnBoss();if(left>0&&spawnT<=0&&zs.length<(hounds?6:26)){if(spawn())left--;spawnT=hounds?rnd(1.6,.7):Math.max(.25,2.1*Math.pow(.92,round))*rnd(1.3,.7)}
-  if(!left&&!zs.length&&!bossDue&&!defend&&!final){if(!restT){restT=7;S.clear();$('round').animate?.([{color:INK},{color:RED},{color:INK}],{duration:1600,iterations:3})}if((restT-=dt)<=0){round++;P.nades=Math.min(4,P.nades+2);newRound()}}
+  if(!left&&!zs.length&&!bossDue&&!defend&&!final){if(!restT){restT=7;S.clear();$('round').animate?.([{color:INK},{color:RED},{color:INK}],{duration:1600,iterations:3})}if((restT-=dt)<=0){round++;gain(50,'rounds');P.nades=Math.min(maxNades(),P.nades+2);newRound()}}
   // crate
   if(crate.phase==='roll'){crate.t2+=dt;crate.t-=dt;if((crate.tk=(crate.tk||0)-dt)<=0){crate.tk=.06+.22*(1-crate.t/2.8);crate.gun=pickOne(CRATE);S.tick()}
     if(crate.t<=0){const own=p.guns.map(w=>w.k);crate.gun=pickOne(CRATE.filter(k=>!own.includes(k)));crate.phase='offer';crate.t=crate.uses>3&&Math.random()<.3?2.5:9;crate.moving=crate.t<3;if(crate.moving){points+=950;S.round();say('The crate is moving','Your points were returned.')}else S.up()}}
@@ -876,7 +953,7 @@ function frame(now){
 resize();menu();requestAnimationFrame(frame);
 // chalk and signs use web fonts, so repaint once they arrive
 document.fonts?.load('20px "Rubik Dirt"').then(()=>{if(state==='menu')paintGround()}).catch(()=>{});
-window.deadVacancy={get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,dev,cheat,best,quest,phone,call,PHONE,bellAt}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf}; // for automated tests
+window.deadVacancy={get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,fresh,meta,tally,maxNades:maxNades(),lvl:lvl(),free:free(),dev,cheat,best,quest,phone,call,PHONE,bellAt}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf}; // for automated tests
 // offline support when hosted on its own site; ignored inside embedded viewers
 if('serviceWorker'in navigator&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

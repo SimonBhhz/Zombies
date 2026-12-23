@@ -1,6 +1,6 @@
 # Levelling plan: "The staff file"
 
-Progress that stays between runs. Nothing here is built yet. Numbers are starting values to tune after playing.
+Progress that stays between runs. Steps 1 and 2 (levels and skills) are in the game; the rest is planned. Numbers are starting values to tune after playing.
 
 ## Ground rules
 
@@ -19,7 +19,7 @@ Progress that stays between runs. Nothing here is built yet. Numbers are startin
 | Finish a story act (first time) | 750 |
 | Reach an ending (first time each) | 2,500 |
 
-The manager's shift gives 50% more XP. XP is banked after every round, so closing the app loses at most one round. Runs that use developer tools earn none.
+The manager's shift gives 50% more XP. XP counts at once and is saved after every round, on death, in the menu and when the app goes to the background. Runs that use developer tools earn none.
 
 Level 2 costs 500 XP, and each level after that costs 250 more than the last.
 
@@ -92,7 +92,7 @@ New guns join the mystery crate. New perks join the machines.
 - **Staff file:** three pages for Skills, Guns and Unlocks.
 - **During a run:** a small line when you level up or a gun ranks up. Nothing pauses the action.
 - **After a run:** XP earned, line by line, with the bar filling up.
-- **Developer menu:** add XP, add mastery, unlock everything, reset. Used only for testing.
+- **Developer menu:** add levels for testing, then bring the real level back with one tap.
 
 ## 6. Saving
 
@@ -103,14 +103,14 @@ New guns join the mystery crate. New perks join the machines.
 
 ## 7. Keeping it fair
 
-- Best scores stay on one list, with your character level shown beside each.
+- The best score shows the character level it was reached at.
 - A "Fresh start" switch turns all permanent bonuses off for a run and gives 25% more XP.
 - Night Manager health does not rise with your level. If strong characters beat him too fast, tune the skills, not the boss.
 
 ## 8. Build order
 
-1. **Foundation:** XP, levels, saving, backup code, XP bar and after-run summary.
-2. **Skills:** the skill page and its bonuses.
+1. Done. **Foundation:** XP, levels, saving, backup code, XP bar and after-run summary.
+2. Done. **Skills:** the skill page and its bonuses.
 3. **Mastery:** kill counting per gun, ranks and attachments.
 4. **Unlocks, first half:** two guns, two perks, the perk loadout and starter choice.
 5. **Unlocks, second half:** the other guns and perks, poison, new contract.

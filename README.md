@@ -17,6 +17,10 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
 
+## Levels and skills
+
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend in the staff file, reached from the main or pause menu. A backup code moves progress to another browser. See LEVELING.md.
+
 ## Developer menu
 
 Pause the game and tap "Developer menu is off" to switch it on. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.
