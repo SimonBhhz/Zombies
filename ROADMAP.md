@@ -18,9 +18,8 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 - Throwables (S): a wind-up radio that lures zombies, and fire bottles.
 - Buildables (M): find parts for a shield, a turret and a crafted wonder weapon.
 
-## 4. A longer secret
+## 4. More secrets
 
-- Main quest (L): the dolls become step one of a story with an ending in Room 13. See STORY.md.
 - Hidden song (S): find three radios to start a music track.
 
 ## 5. Bigger world
@@ -31,8 +30,8 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 
 ## Suggested order
 
-Story act 3, traps, special rounds, then the final fight and endings.
+Traps, special rounds, challenges, then a second map.
 
 ## Done
 
-The Night Manager, forge effects, random map setup, three weapon levels and story act 2.
+The Night Manager, forge effects, random map setup, three weapon levels and the whole story with three endings (see STORY.md).

@@ -1,6 +1,6 @@
 # Story plan: "Checkout time"
 
-Contains every spoiler. Items marked (in game) already exist; the rest is planned.
+Contains every spoiler. The whole story is now in the game.
 
 ## Premise
 
@@ -21,37 +21,32 @@ No cutscenes. The story comes from one-line phone calls, chalk on walls, torn gu
 
 ## Quest steps
 
-| Act | What the player does | What it reveals |
+| Act | What the player does | What it reveals or gives |
 | --- | --- | --- |
-| 1. Vacancy | Collect three dolls, turn on the power, enter the portal (in game) | Room 13 exists, and the forge is really his furnace |
-| 2. Wake-up call | After the first portal trip the lobby phone rings; answer it, or it rings again later. Dot asks for three torn guest-book pages, each carried by a bellhop, at most one a round. Reward: 2,000 points and a longer-lasting portal (in game) | The sisters' names, and yours |
-| 3. Room service | Carry each doll to its owner's place (a bed, a washer, a diner booth) and defend it for 45 seconds | How each sister died; each one gives a small permanent bonus for the run |
-| 4. Master key | Beat the Night Manager while holding all three pages. He drops the master key instead of a perk | He is a guest too: his name is on page one |
-| 5. Checkout | Use the key on the furnace. The portal shuts behind you and the final fight starts in Room 13 | Dot was calling from inside the book |
+| 1. Vacancy | Collect three dolls, turn on the power, enter the portal | Room 13 and the forge |
+| 2. Wake-up call | Answer the lobby phone, then take three pages from the bellhops, at most one a round. Answer the second call | The sisters' names and yours; 2,000 points and a longer portal |
+| 3. Room service | Take each doll home (Ada's bed, June's washing machine, Wren's booth) and stay in the circle for 45 seconds. Outside it the timer runs back up | Ada: 15% more gun damage. June: healing starts twice as soon. Wren: 50 more health |
+| 4. Master key | Answer Dot's call and beat the Night Manager the next round | Page one: Arthur Vesper was the first guest, and Dot is in the book too |
+| 5. Checkout | Go through the portal and open the big book in Room 13 | The final fight |
 
 ## Final fight
 
-1. He is shielded while three names burn. Fire, frost and shock each put out one flame, so the reforge matters.
-2. He chains off part of the room and calls hounds.
-3. At low health he offers you the job. The orange button gives two choices.
+1. Three burning names shield him. Any weapon puts them out; the matching effect (Ada shock, June frost, Wren fire) does triple damage.
+2. The fight: his usual attacks, plus floor vents that glow before they erupt, zombies and hounds. Max ammo appears regularly.
+3. At 10% health he stops and offers you his job.
+
+Dying here does not erase the run. Continue puts the player back before the fight.
 
 ## Endings
 
-- **Check out:** burn the guest book. The sun comes up, the zombies lie down, and the run ends as a win with its own results screen.
-- **Take the desk:** you become the Night Manager. Your next runs start with his cap, a harder motel and double points.
-- **Secret third ending:** finish without buying a perk. Dot walks out with you.
+- **Checked out:** burn the guest book.
+- **Welcome to the team:** take his cap. Unlocks the manager's shift: 50% more zombie health, faster zombies, double points and his cap. It can be switched off in the menu.
+- **Two for checkout (secret):** burn the book without having bought a perk in that run. Free perks do not count. Dot leaves with you.
 
-## Build order
+After burning the book the player can stay for the high score.
 
-1. Done: guest-book pages, the phone, and a quest tracker saved with the run
-2. Doll defence events (medium)
-3. Master key and the final fight (large)
-4. Endings and the "manager" mode (medium)
-5. Extra chalk, notes and room changes (small)
+## Ideas for later
 
-Each step is playable alone, so the story can ship one act at a time. Steps should be reachable by round 15 to 20, about 30 to 40 minutes of play; that is an estimate to check in testing.
-
-## Open choices
-
-- After "Check out", end the run or let the player carry on for a high score?
-- Phone calls are text for now. Add recorded voices later?
+- Recorded voices for the calls
+- More chalk, notes and room changes
+- A second motel, run by whoever took the desk

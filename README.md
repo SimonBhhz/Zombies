@@ -21,4 +21,4 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 Three porcelain dolls are hidden in room corners, in three different rooms each run. Take all three with the power on, and a portal opens on the lobby floor. It leads to Room 13 and the forge, which has two upgrades per gun. Level 2 costs 5,000 points and gives more ammo and damage. Level 3 costs 7,500 and adds fire, frost or shock. Swapping the effect costs 2,500. You get 30 seconds there; then the portal recharges for 60.
 
-After your first portal trip the lobby phone starts to ring. That begins act 2 of the story; see STORY.md.
+After your first portal trip the lobby phone starts to ring. That begins the rest of the story, which has three endings; see STORY.md.
