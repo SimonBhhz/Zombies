@@ -1,6 +1,6 @@
 # Levelling plan: "The staff file"
 
-Progress that stays between runs. Steps 1 to 3 (levels, skills and weapon mastery) are in the game; the rest is planned. Numbers are starting values to tune after playing.
+Progress that stays between runs. Everything in this plan is in the game. Numbers are starting values to tune after playing.
 
 ## Ground rules
 
@@ -73,19 +73,19 @@ New guns join the mystery crate. New perks join the machines.
 | Level | Unlock | What it does |
 | --- | --- | --- |
 | 3 | Gun: Nail gun | Pins a zombie in place for a second |
-| 5 | Perk: Room Key | Hold a third gun until you go down |
-| 7 | Starter choice | Begin a run with any gun at mastery 5, with half its ammo |
-| 9 | Gun: Crossbow | Silent, and the bolt explodes after a moment |
+| 5 | Perk: Room Key | Carry a third gun until you go down |
+| 7 | Starter choice | Begin a run with a gun of mastery rank 5 or higher beside your pistol, with half its spare ammo |
+| 9 | Gun: Crossbow | The bolt explodes after a moment |
 | 11 | Perk: Static | Reloading shocks zombies next to you |
 | 13 | Gun: Twin pistols | Two targets at once |
-| 15 | Perk: Tip Jar | 10% more points from kills |
+| 15 | Perk: Tip Jar | 25% more points from kills |
 | 17 | Forge effect: Poison | Damage that spreads when a zombie dies |
 | 20 | Gun: Fire hose | Pushes a crowd back |
-| 23 | Perk: Quiet Hours | Standing still for 2 seconds makes zombies slower to find you |
+| 23 | Perk: Quiet Hours | Zombies slow down while you stand still |
 | 26 | Gun: The Bell | A second wonder weapon that rings in a wide wave |
 | 30 | New contract | See below |
 
-**Perk loadout:** there are five machines on the map, so once you own more than five perks you choose which ones appear. Second Breath always stays in the lobby.
+**Perk loadout:** there are five machines on the map, so once you own more than five perks you choose which ones appear on the Level page. Second Breath always stays in the lobby.
 
 **New contract:** at level 30 you may start again at level 1. You keep mastery, story endings and one unlocked gun or perk, and get a new coat colour and 10% more XP. Up to five times.
 
@@ -116,7 +116,7 @@ New guns join the mystery crate. New perks join the machines.
 1. Done. **Foundation:** XP, levels, saving, backup code, XP bar and after-run summary.
 2. Done. **Skills:** the skill page and its bonuses.
 3. Done. **Mastery:** kill counting per gun, ranks and attachments.
-4. **Unlocks, first half:** two guns, two perks, the perk loadout and starter choice.
-5. **Unlocks, second half:** the other guns and perks, poison, new contract.
+4. Done. **Unlocks, first half:** two guns, two perks, the perk loadout and starter choice.
+5. Done. **Unlocks, second half:** the other guns and perks, poison, new contract.
 
 Each step is playable by itself. Test the balance after steps 2 and 3, before adding more.

@@ -50,3 +50,7 @@ After burning the book the player can stay for the high score.
 - Recorded voices for the calls
 - More chalk, notes and room changes
 - A second motel, run by whoever took the desk
+
+## When calls happen
+
+The phone rings only in the break after a round. The next round waits until the call ends. If you miss the call, the round starts and Dot tries again after it. During any story dialogue zombies stand still, nobody takes damage, and the text can be skipped.
