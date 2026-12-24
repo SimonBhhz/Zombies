@@ -19,7 +19,7 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. Levels also unlock five guns, four perks, a poison effect and, at level 30, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Developer menu
 

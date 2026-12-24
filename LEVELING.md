@@ -7,9 +7,9 @@ Progress that stays between runs. Everything in this plan is in the game. Number
 - You always gain something, even from a bad run.
 - Every gun and perk in the game today stays available from the start. Levels only add to them.
 - Permanent bonuses stay small (about 25% at most), so rounds remain dangerous.
-- Forge levels 1 to 3 still reset each run. The permanent gun levels are called **mastery** to keep the two apart.
+- Forge levels 1 to 4 still reset each run. The permanent gun levels are called **mastery** to keep the two apart.
 
-## 1. Character level (1 to 30)
+## 1. Character level (1 to 50)
 
 | You do this | XP |
 | --- | --- |
@@ -29,14 +29,18 @@ Level 2 costs 500 XP, and each level after that costs 250 more than the last.
 | 10 | 13,500 | 4 |
 | 20 | 52,250 | 16 |
 | 30 | 116,000 | 35 |
+| 40 | 193,500 | 59 |
+| 50 | 271,000 | 82 |
+
+From level 30 on, every level costs the same 7,750 XP.
 
 Story XP makes the early levels faster than this.
 
 ## 2. Skills
 
-One point per level, 29 in total, and 44 ranks to choose from, so you cannot have everything. Points can be reset for free in the menu.
+One point per level, 49 in total, and 77 ranks to choose from, so you cannot have everything. Points can be reset for free in the menu.
 
-The skills form a tree. Your level is the trunk, and each category is a branch. The first skill of a branch is always open, 2 points in it open the two forks, and 6 points in the branch open its special skill.
+The skills form a tree. Your level is the trunk, and each category is a branch. The first skill of a branch is always open, 2 points in it open the two forks, and 6 points in the branch open its special skill. Above that, 10 points open a second fork and 16 open the top skill. Each step counts only the points below it.
 
 | Branch | Skill | Per rank | Ranks |
 | --- | --- | --- | --- |
@@ -44,27 +48,46 @@ The skills form a tree. Your level is the trunk, and each category is a branch. 
 | Survivor | Quick recovery | Healing starts 0.2 seconds sooner | 5 |
 | Survivor | Bandages | Heal 10% faster | 4 |
 | Survivor | Last chance (needs 6 points in Survivor) | Survive one deadly hit per run | 1 |
+| Survivor | Grit (needs 10) | Take 4% less damage | 5 |
+| Survivor | First aid (needs 10) | Each knife kill heals 4 health | 5 |
+| Survivor | Adrenaline (needs 16) | Move 25% faster below a third of your health | 1 |
 | Fighter | Steady hands | 2% more gun damage | 5 |
 | Fighter | Fast fingers | 3% faster reload | 5 |
 | Fighter | Sharp knife | 15% more knife damage | 4 |
 | Fighter | Deep pockets (needs 6 points in Fighter) | Carry two more grenades | 1 |
+| Fighter | Headshot (needs 10) | 2% chance that a shot does triple damage | 5 |
+| Fighter | Big bang (needs 10) | Grenades do 15% more damage | 5 |
+| Fighter | Last word (needs 16) | 25% more gun damage to enemies below a third of their health | 1 |
 | Handyman | Good boots | 1% faster | 5 |
 | Handyman | Carpenter | Repair 10% faster | 4 |
 | Handyman | Regular guest | Start with 100 more points | 4 |
 | Handyman | Haggler (needs 6 points in Handyman) | Doors cost 20% less | 1 |
+| Handyman | Lucky finds (needs 10) | Power-ups drop 10% more often | 5 |
+| Handyman | Bulk discount (needs 10) | Perks cost 4% less | 5 |
+| Handyman | Thick planks (needs 16) | Zombies need twice as long to tear down boards | 1 |
 
-## 3. Weapon mastery (rank 1 to 10 for each gun)
+## 3. Weapon mastery (rank 1 to 30 for each gun)
 
-Kills with a gun raise its rank. Kills needed in total: 25, 75, 150, 250, 400, 600, 850, 1,150, 1,500.
+Kills with a gun raise its rank. Kills needed in total: 25, 75, 150, 250, 400, 600, 850, 1,150, 1,500. Rank 11 needs 400 more, and each rank after that 25 more than the last, up to 14,250 kills for rank 30.
 
 | Rank | Reward for that gun |
 | --- | --- |
 | 2, 4, 6, 8 | 3% more damage each |
 | 3 | 10% more spare ammo |
-| 5 | Choose one attachment: bigger magazine, longer range or faster reload |
-| 7 | Choose which effect forge level 3 gives, on the mastery page |
+| 5 | Choose one attachment: bigger magazine, longer range, faster reload, light trigger or lucky shots |
+| 7 | Choose which effect forge level 4 gives, on the mastery page |
 | 9 | A second attachment |
-| 10 | Gold finish, and the first forge upgrade costs 1,000 less |
+| 10 | Gold finish, and forge level 2 costs 1,000 less |
+| 12, 14, 16, 18, 22, 24, 26, 28 | 2% more damage each |
+| 11, 21, 29 | 10% more spare ammo each |
+| 13, 23 | 5% faster reload each |
+| 15, 25 | A third and a fourth attachment |
+| 17 | Forge level 3 costs 1,500 less |
+| 19, 27 | Fires 5% faster |
+| 20 | Ruby finish, and forge level 4 costs 1,500 less |
+| 30 | Diamond finish, and its effect triggers 50% more often |
+
+**Forge levels (reset each run):** 1 normal, 2 more damage and ammo (5,000 points), 3 more of both again (6,000), 4 adds an effect (7,500).
 
 ## 4. Unlocks
 
@@ -83,11 +106,16 @@ New guns join the mystery crate. New perks join the machines.
 | 20 | Gun: Fire hose | Pushes a crowd back |
 | 23 | Perk: Quiet Hours | Zombies slow down while you stand still |
 | 26 | Gun: The Bell | A second wonder weapon that rings in a wide wave |
-| 30 | New contract | See below |
+| 30 | Welcome drink | Begin new games with Second Breath |
+| 34 | Perk: Night Cap | Heals 4 health with every kill |
+| 38 | Gun: Saw launcher | Blades bounce off walls |
+| 42 | Loyalty card | The mystery crate costs 700 instead of 950 |
+| 46 | Vault pass | Stay in Room 13 for 15 seconds longer |
+| 50 | New contract | See below |
 
 **Perk loadout:** there are five machines on the map, so once you own more than five perks you choose which ones appear on the Level page. Second Breath always stays in the lobby.
 
-**New contract:** at level 30 you may start again at level 1. You keep mastery, story endings and one unlocked gun or perk, and get a new coat colour and 10% more XP. Up to five times.
+**New contract:** at level 50 you may start again at level 1. You keep mastery, story endings and one unlocked gun or perk, and get a new coat colour and 10% more XP. Up to five times.
 
 ## 5. Screens
 
