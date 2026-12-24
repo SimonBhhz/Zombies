@@ -1,6 +1,6 @@
 # Levelling plan: "The staff file"
 
-Progress that stays between runs. Steps 1 and 2 (levels and skills) are in the game; the rest is planned. Numbers are starting values to tune after playing.
+Progress that stays between runs. Steps 1 to 3 (levels, skills and weapon mastery) are in the game; the rest is planned. Numbers are starting values to tune after playing.
 
 ## Ground rules
 
@@ -62,7 +62,7 @@ Kills with a gun raise its rank. Kills needed in total: 25, 75, 150, 250, 400, 6
 | 2, 4, 6, 8 | 3% more damage each |
 | 3 | 10% more spare ammo |
 | 5 | Choose one attachment: bigger magazine, longer range or faster reload |
-| 7 | Choose the effect at the forge instead of getting a random one |
+| 7 | Choose which effect forge level 3 gives, on the mastery page |
 | 9 | A second attachment |
 | 10 | Gold finish, and the first forge upgrade costs 1,000 less |
 
@@ -91,8 +91,9 @@ New guns join the mystery crate. New perks join the machines.
 
 ## 5. Screens
 
-- **Main menu:** your level, an XP bar, and a "Staff file" button.
-- **Staff file:** the skill tree, with pages for Guns and Unlocks to come.
+- **Main menu:** Play, plus one page each for Level, Skill tree and Weapon mastery. These cannot be opened during a run.
+- **Settings:** switches and controls, from the main menu or the pause menu.
+- **Pause menu:** Resume, Settings and Back to menu.
 - **During a run:** a small line when you level up or a gun ranks up. Nothing pauses the action.
 - **After a run:** XP earned, line by line, with the bar filling up.
 - **Developer menu:** add levels for testing, then bring the real level back with one tap.
@@ -114,7 +115,7 @@ New guns join the mystery crate. New perks join the machines.
 
 1. Done. **Foundation:** XP, levels, saving, backup code, XP bar and after-run summary.
 2. Done. **Skills:** the skill page and its bonuses.
-3. **Mastery:** kill counting per gun, ranks and attachments.
+3. Done. **Mastery:** kill counting per gun, ranks and attachments.
 4. **Unlocks, first half:** two guns, two perks, the perk loadout and starter choice.
 5. **Unlocks, second half:** the other guns and perks, poison, new contract.
 

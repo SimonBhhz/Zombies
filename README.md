@@ -19,11 +19,11 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) in the staff file, reached from the main or pause menu. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Developer menu
 
-Pause the game and tap "Developer menu is off" to switch it on. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.
+Open Settings and switch on Developer menu. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.
 
 ## Spoiler: the secret
 
