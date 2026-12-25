@@ -1146,7 +1146,7 @@ function shoot(){
 function stun(z,t){if(z.dead||z.k==='boss'||z.k==='brute'||z.k==='flame'||(z.pinC||0)>clock)return;z.pin=t;z.pinC=clock+t+1.5}
 function impact(b,z){
   const G=b.G;if(G.fuse){fuses.push({x:b.x,y:b.y,z,l:.6,k:b.k,r:G.fuse,d:b.d*2,fx:b.fx});return}if(G.splash)blast(b.x,b.y,G.splash,b.d,G.col,b.fx);
-  if(G.chain&&z){let c=z,hit=[z];S.ray();for(let i=0;i<G.chain;i++){let n=null,nd=150;for(const o of zs){if(o.dead||hid(o)||hit.includes(o))continue;const d=hyp(o.x-c.x,o.y-c.y);if(d<nd){nd=d;n=o}}if(!n)break;bolts.push({a:[c.x,c.y-25],b:[n.x,n.y-25],l:.22,c:G.col});hit.push(n);hurtZ(n,b.d*.8);proc(n,b.fx==='shock'?0:b.fx,b.d);c=n}}
+  if(G.chain&&z){let c=z,hit=[z];S.zap(z);for(let i=0;i<G.chain;i++){let n=null,nd=150;for(const o of zs){if(o.dead||hid(o)||hit.includes(o))continue;const d=hyp(o.x-c.x,o.y-c.y);if(d<nd){nd=d;n=o}}if(!n)break;bolts.push({a:[c.x,c.y-25],b:[n.x,n.y-25],l:.22,c:G.col});hit.push(n);hurtZ(n,b.d*.8);proc(n,b.fx==='shock'?0:b.fx,b.d);c=n}}
 }
 function update(dt){
   const p=P;p.t+=dt;p.cd-=dt;p.kick=Math.max(0,p.kick-dt*9);p.hurt-=dt;p.inv-=dt;p.stab-=dt;p.stabCd-=dt;p.safe+=dt;if(!call){insta-=dt;twice-=dt}
