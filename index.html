@@ -493,7 +493,7 @@ function defendTick(dt){
 }
 /* act 5: the furnace hall. stage 1 shield fires, 2 the fight, 3 his offer */
 function startFinal(){
-  saveRun();egg.away=0;egg.cool=0;defend=null;zs=[];bs=[];nades=[];thrown=[];drops=[];left=0;bossDue=false;restT=0;P.x=px(45);P.y=px(16);P.hp=P.max;P.inv=2;flowKey=-1;reflow();cam.x=P.x;cam.y=P.y;shake=16;S.power();S.round();
+  egg.away=0;egg.cool=0;saveRun();defend=null;zs=[];bs=[];nades=[];thrown=[];drops=[];left=0;bossDue=false;restT=0;P.x=px(45);P.y=px(16);P.hp=P.max;P.inv=2;flowKey=-1;reflow();cam.x=P.x;cam.y=P.y;shake=16;S.power();S.round();
   const z=mk('boss',px(45),px(9));z.hp=z.max=zHp()*62;Object.assign(z,{lockT:9,chT:5,keyT:7,wind:0,rush:0,phase:0,again:0,shield:true});zs.push(z);
   [['Ada',41,9,'shock'],['June',49,9,'frost'],['Wren',45,12,'fire']].forEach(([n,x,y,weak])=>{const f=mk('flame',px(x),px(y));Object.assign(f,{n,weak});zs.push(f)});
   final={stage:1,boss:z,sp:7,vt:9,am:30,burst:0};
@@ -735,17 +735,27 @@ function menu(){
 }
 function start(s){
   wakeAudio();fresh=s?!!s.fresh:load('fresh',false);resetWorld();points=500;earned=kills=0;round=1;hc={};
-  if(s){try{deal(s.setup||BASE);round=s.round;points=s.points;earned=s.earned;kills=s.kills;power=s.power;s.doors.forEach((o,i)=>{if(o&&DOORS[i]){DOORS[i].open=true;open.add(DOORS[i].a).add(DOORS[i].b)}});s.wins.forEach((b,i)=>{if(WINS[i])WINS[i].b=b});P.perks=s.perks.filter(k=>PERK[k]);P.guns=s.guns.filter(w=>GUN[w.k]);for(const w of P.guns){w.lv=clamp(w.lv||(w.up?3:1),1,4);if(!s.gl&&w.lv===3)w.lv=4;w.up=w.lv>1;if(w.lv<4)delete w.fx;else if(!FX[w.fx])w.fx=pickOne(fxOpen())}if(!P.guns.length)P.guns=[newGun('pistol')];P.nades=s.nades;{quest={...newQuest(),...s.quest};if(s.quest?.bought===undefined)quest.bought=P.perks.length>0;phone.wait=6}if(s.egg){egg.dolls=s.egg.dolls;if((egg.open=!!s.egg.open))open.add('vault')}}catch{save('run',null);return start()}}
+  if(s){try{deal(s.setup||BASE);round=s.round;points=s.points;earned=s.earned;kills=s.kills;power=s.power;s.doors.forEach((o,i)=>{if(o&&DOORS[i]){DOORS[i].open=true;open.add(DOORS[i].a).add(DOORS[i].b)}});s.wins.forEach((b,i)=>{if(WINS[i])WINS[i].b=b});P.perks=s.perks.filter(k=>PERK[k]);P.guns=s.guns.filter(w=>GUN[w.k]);for(const w of P.guns){w.lv=clamp(w.lv||(w.up?3:1),1,4);if(!s.gl&&w.lv===3)w.lv=4;w.up=w.lv>1;if(w.lv<4)delete w.fx;else if(!FX[w.fx])w.fx=pickOne(fxOpen())}if(!P.guns.length)P.guns=[newGun('pistol')];P.gi=P.guns[s.gi]?s.gi:0;P.nades=s.nades;{quest={...newQuest(),...s.quest};if(s.quest?.bought===undefined)quest.bought=P.perks.length>0;if(quest.step===4&&!quest.dolls.includes(0))quest.step=5;if(quest.step===2&&quest.pages>2)quest.step=3}if(s.egg){egg.dolls=s.egg.dolls;if((egg.open=!!s.egg.open))open.add('vault')}}catch{save('run',null);return start()}}
   tally=s?.tally||{};cheat=!!s?.cheat||devActive();hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
   if(!s){points+=100*sk('guest');P.nades+=2*sk('pockets');const k=starter();if(k&&k!=='pistol'){const w=newGun(k);w.res=Math.round(w.res/2);P.guns.push(w);P.gi=1}if(owned('drink')&&!fresh)P.perks.push('revive')}
   if(egg.open)actDone(1);if(quest.step>3)actDone(2);if(quest.step>4)actDone(3);if(quest.step>6)actDone(4);
-  buildGrid();paintGround();cam.x=P.x;cam.y=P.y;state='play';show('');newRound();
+  buildGrid();paintGround();cam.x=P.x;cam.y=P.y;state='play';show('');newRound();if(s)resumeRound(s);
 }
-function saveRun(){save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open},setup,quest,shift:hard,cheat,tally,fresh,gl:4});save('meta',meta);}
+function saveRun(){ // the whole run, also in the middle of a round; the final fight always restarts from its door
+  save('meta',meta);if(final)return;const alive=zs.filter(z=>!z.dead&&z.k!=='boss'&&z.k!=='flame'),boss=zs.some(z=>z.k==='boss'&&!z.dead),away=['vault','furnace',null].includes(roomOf(P.x,P.y));
+  save('run',{round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,gi:P.gi,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open,cool:egg.away>0?30:egg.cool},setup,quest,shift:hard,cheat,tally,fresh,gl:4,
+    left:left+alive.length,hounds,bossDue:bossDue||boss,bell:bellAt>=0||alive.some(z=>z.bell),missed:!!phone.missed,dropN,repairs,insta,twice,crate,drops:drops.map(({x,y,k,l})=>({x,y,k,l:Math.min(l,1e9)})),pos:away?null:[P.x,P.y]});
+}
+/* put a run back into the round it was left in */
+function resumeRound(s){
+  if(!Number.isFinite(s.left))return; // saved by an older version: play the round from its start
+  left=Math.max(0,s.left);hounds=!!s.hounds;bossDue=!!s.bossDue;bellAt=s.bell&&quest.step===2?left:-1;phone.missed=!!s.missed;dropN=s.dropN||0;repairs=s.repairs||0;insta=s.insta||0;twice=s.twice||0;egg.cool=s.egg?.cool||0;
+  if(s.crate&&BOX[s.crate.loc]&&GUN[s.crate.gun])crate=s.crate;drops=(s.drops||[]).filter(d=>d&&Number.isFinite(d.x)&&Number.isFinite(d.y)&&d.k);if(s.pos){[P.x,P.y]=s.pos;collide(P,11);cam.x=P.x;cam.y=P.y;flowKey=-1}P.inv=2;saveRun();
+}
 function newRound(){
   if(egg.open&&!quest.step)ringSoon(1,8);
-  saveRun();phone={ring:0,wait:1.5,tick:0};
-  hounds=round%6===5&&quest.step!==6;bossDue=round%10===0||(quest.step===6&&!drops.some(d=>d.k==='key'));for(const d of DOORS)if(d.lock){d.lock=0;buildGrid()}left=hounds?Math.min(6+round,18):Math.min(Math.round(5+round*2.6+round*round*.12),110);spawnT=round===1?4:2;restT=0;bellAt=quest.step===2&&!hounds?Math.ceil(left*.6):-1;dropN=repairs=0;S.round();
+  phone={ring:0,wait:1.5,tick:0};
+  hounds=round%6===5&&quest.step!==6;bossDue=round%10===0||(quest.step===6&&!drops.some(d=>d.k==='key'));for(const d of DOORS)if(d.lock){d.lock=0;buildGrid()}left=hounds?Math.min(6+round,18):Math.min(Math.round(5+round*2.6+round*round*.12),110);spawnT=round===1?4:2;restT=0;bellAt=quest.step===2&&!hounds?Math.ceil(left*.6):-1;dropN=repairs=0;saveRun();S.round();
   if(bossDue)say('Round '+round,quest.step===6?'The Night Manager wants his pages back. Take his key.':'The Night Manager is doing his rounds. Watch for his charge.',4);
   else if(hounds)say('Hounds','They come from anywhere. Keep your back to a wall.');
   else if(round===1)say('Round 1','Left thumb moves, right thumb aims and fires. Hold the windows and earn points.',6);
@@ -877,7 +887,7 @@ function warp(go){ // 30 seconds in the vault, then it throws you back out
   if(go)say('Room 13','The forge is yours, but not for long.',2.5);else blast(o.x,o.y,170,zHp()*.6,RED);
 }
 function useDown(){
-  if(state!=='play'||P.down>0)return;useHeld=true;useT=.12;const u=near;if(!u||u.hold)return;if(!u.f){S.no();return}if(u.c&&!spend(u.c))return;u.f();if(state==='play')near=findUse();
+  if(state!=='play'||P.down>0)return;useHeld=true;useT=.12;const u=near;if(!u||u.hold)return;if(!u.f){S.no();return}if(u.c&&!spend(u.c))return;u.f();if(state==='play'){near=findUse();saveRun()}
 }
 function grab(k){
   if(k==='key'){quest.step=7;actDone(4);quest.pages=4;S.up();state='read';releaseInput();openLeaf(3,()=>{state='play';talk('Dot, somewhere close',['So now you know. I\'m in the book too, sugar. Always was.','Bring your best guns to Room 13 and open the big book. It won\'t be a quiet checkout.'],()=>say('The final checkout','Go to Room 13 when you are ready.',4))});return}
@@ -925,7 +935,7 @@ function moveVec(){
 }
 const press=(id,f)=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('touchstart',e=>e.preventDefault(),{passive:false})};
 press('knife',knife);press('nade',throwNade);press('load',reload);press('gun',swap);press('use',useDown);$('use').addEventListener('pointerdown',e=>useId=e.pointerId);for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId===useId){useHeld=false;useId=null}});
-function pause(){if(state!=='play')return;state='paused';releaseInput();$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
+function pause(){if(state!=='play')return;state='paused';releaseInput();saveRun();$('goal').hidden=!quest.step;$('goal').textContent=quest.step?'Story: '+goal():'';$('book').hidden=!quest.pages;$('book').textContent=`Read the guest book (${quest.pages})`;$('paused').hidden=false}
 function resume(){wakeAudio();state='play';$('paused').hidden=true}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('.back').forEach(b=>b.onclick=closePage);$('tospend').onclick=()=>openPage('skills');$('restore').onclick=restoreCode;$('respec').onclick=()=>{meta.skills={};save('meta',meta);S.reload();drawSkills()};
 $('copy').onclick=async()=>{const c=makeCode();try{await navigator.clipboard.writeText(c);$('bmsg').textContent='Copied. Paste it somewhere safe, such as Notes.'}catch{$('code').value=c;$('code').focus();$('code').select();$('bmsg').textContent='Your code is in the box. Copy it from there.'}};
