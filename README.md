@@ -26,7 +26,7 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 Electric traps need the power and an open doorway.
 
-**On screen:** the next story step appears for a few seconds when it changes and at the start of each round. Arrows at the edge point to bosses, spitters and the last zombies of a round. Your guns are pictured in the top corner.
+**On screen:** the next story step appears for a few seconds when it changes and at the start of each round. Arrows at the edge point to bosses, spitters and the last zombies of a round. A damaged window always comes before a switch or shop that is further away. Your guns are pictured in the top corner.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
 
@@ -41,7 +41,7 @@ Progress is stored on the device, separately for each place the game runs. Use t
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. From 8 points in a branch you also choose one of two paths there. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. From 8 points in a branch you also choose one of two paths there. After a run, the level bar fills up and shows what each new level unlocked, then the same for every gun you used. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Second map: Last Stop
 
