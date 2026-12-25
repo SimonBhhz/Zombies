@@ -63,8 +63,8 @@ The furnace tunnel was a railway line. Guests who were burned out of the book go
 2. **Three parts for the green carriage,** in any order. Each comes with old tickets to read.
    - Fuse: feel around at the four glimmering spots in the flooded tunnel. Wrong spots wake zombies.
    - Headlamp: carry the iron suitcase from the shops to the rails and let the 12:12 break it open.
-   - Brake handle: beat the Track Walker. He is blind and walks to the last sound he heard. Grenades distract him for three seconds, and a passing train takes 40% of his health.
-3. **The motor.** Fit the parts at the front of the carriage and hold the circle for 45 seconds. The passengers appear.
+   - Brake handle: beat the Track Walker. He is blind and walks to the last sound he heard. He charges at the spot of a loud noise, more often below half health. Grenades distract him for three seconds, and a passing train takes 30% of his health.
+3. **The motor.** Fit the parts at the front of the carriage and defend the train for 45 seconds. Ten seconds outside it stalls the motor. The passengers appear.
 4. **The signal key.** After Dot's second announcement the Conductor comes in the next round and drops it.
 5. **Depart.** The final fight runs through the 12:12, on a map of its own.
 

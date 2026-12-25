@@ -462,7 +462,7 @@ function trainTick(dt){
   if(!t.on&&t.warn<=0){if((t.wait-=dt)<=0){t.warn=3.4;t.n++;t.dir=Math.random()<.5?1:-1;S.horn({x:p.x+t.dir*-300,y:p.y});if(t.n===1&&!zs.some(z=>z.k==='boss'))say('Stand clear','The 12:12 does not stop here. Get off the tracks!',3)}return}
   if(t.warn>0){if((t.warn-=dt)>0)return;t.on=true;t.x=t.dir>0?TRK.x0-TRK.len:TRK.x1;S.train({x:p.x,y:TRK.y1})}
   t.x+=t.dir*TRK.sp*dt;if(quest.suit===2&&hitByTrain(quest.sx,RAIL)){quest.suit=3;puff(quest.sx,RAIL-10,'#8b8781',18,260);S.debris();say('It is open','The headlamp survived. The suitcase did not.',3)}if(Math.abs(p.y-TRK.y1)<420&&hyp(0,p.x-clamp(p.x,t.x,t.x+TRK.len))<400)shake=Math.max(shake,5);
-  for(const z of zs)if(!z.dead&&!hid(z)&&z.trn!==t.n&&hitByTrain(z.x,z.y,8)){z.trn=t.n;if(z.k==='boss'){hurtZ(z,z.max*.06,0,0,'train');stun(z,1.2)}else if(z.k==='walker')hurtZ(z,z.max*.4,0,240,'train');else hurtZ(z,1e9,t.dir*500,0,'train');puff(z.x,z.y-24,'#8c1412',14,320)}
+  for(const z of zs)if(!z.dead&&!hid(z)&&z.trn!==t.n&&hitByTrain(z.x,z.y,8)){z.trn=t.n;if(z.k==='boss'){hurtZ(z,z.max*.06,0,0,'train');stun(z,1.2)}else if(z.k==='walker')hurtZ(z,z.max*.3,0,240,'train');else hurtZ(z,1e9,t.dir*500,0,'train');puff(z.x,z.y-24,'#8c1412',14,320)}
   if(p.down<=0&&hitByTrain(p.x,p.y,8)){if(!p.onTrk)p.y=p.y>(TRK.y0+TRK.y1)/2?TRK.y1+1:TRK.y0-1;else{hurtP(150);p.y=TRK.y1+14;collide(p,11)}} // walking into its side only pushes you back
   if(t.dir>0?t.x>TRK.x1:t.x<TRK.x0-TRK.len){t.on=false;t.wait=rnd(52,30);
     const b=zs.find(z=>z.k==='boss'&&!z.dead);if(b)for(let i=0;i<3+Math.min(3,round/10|0);i++){const q=spotNear(3,9);if(q){const o=mk('z',...q);zs.push(o);puff(o.x,o.y-20,'#cfd8dc',12,150)}}}
@@ -761,9 +761,9 @@ function afterCall(){
 }
 function setMax(){P.max=(has('tough')?250:100)+(quest.dolls[2]?50:0)+5*sk('skin')}
 function defendTick(dt){
-  const h=homeOf(defend.i),inside=hyp(P.x-h.x,P.y-h.y)<NEAR;defend.t+=inside?-dt:dt*1.5;
+  const h=homeOf(defend.i),inside=defend.i===3?roomOf(P.x,P.y)==='train':hyp(P.x-h.x,P.y-h.y)<NEAR;defend.t=Math.min(45,defend.t+(inside?-dt:dt*1.5));defend.out=inside?0:(defend.out||0)+dt; // ten seconds to get back in
   if((defend.sp-=dt)<=0&&zs.length<18){defend.sp=clamp(2.4-round*.06,1.1,2.4);spawn(true)}
-  if(defend.t>46){const defend_i=defend.i;defend=null;say(defend_i===3?'The motor stalled':h.n+' is alone again','Stay inside the circle next time.',3);return}
+  if(defend.out>10){const defend_i=defend.i;defend=null;say(defend_i===3?'The motor stalled':h.n+' is alone again',defend_i===3?'Stay inside the train next time.':'Stay inside the circle next time.',3);return}
   if(defend.t>0)return;
   const di=defend.i;if(di<3)quest.dolls[di]=1;defend=null;setMax();P.hp=P.max;pay(1000);S.clear();rings.push({x:h.x,y:h.y,r:NEAR,l:.4,c:'#bfe6ff'});for(const z of zs)hurtZ(z,z.k==='boss'||z.k==='brute'||z.k==='walker'?zHp()*1.5:1e9,0,0,'nuke'); // quiet, so she can be heard
   if(di===3)return motorRuns();
@@ -814,7 +814,7 @@ const TICKETS=[
   [['Harold Pym','From: room 3. To: head office. Third class, one way.','Reason for travel: asked for extra towels.'],['House rule 1','Passengers may not ask when we arrive.','We do not arrive.']],
   [['The Conductor','Boarded in 1931. Name withheld.','Asked to see the driver. There is no driver.'],['Lost property','One iron suitcase. Do not open.','It was packed from the inside.']],
   [['Walter Finch, track walker','Sent into the tunnel in 1952 to look for a noise.','Still looking.'],['You','From: room 12. To: head office. Seat 12, reserved.','We noticed you are travelling without a ticket.']]];
-const CAB={x:px(32.3),y:px(9)-4},MOTOR={n:'The motor',x:px(26),y:px(10)},SUIT={x:px(33),y:px(28)},FUSES=[[2,5],[5,8],[1,10],[5,10]].map(([x,y])=>({x:px(x),y:px(y)}));
+const CAB={x:px(32.3),y:px(9)-4},MOTOR={n:'The motor',x:px(29.5),y:px(10)},SUIT={x:px(33),y:px(28)},FUSES=[[2,5],[5,8],[1,10],[5,10]].map(([x,y])=>({x:px(x),y:px(y)}));
 const RAIL=(TRK.y0+TRK.y1)/2,BRAKE={x:px(46.5),y:px(14)+12},SEAT={x:px(49.4),y:px(17)+8},CARS=['Luggage car','Dining car','Sleeping car','The engine'],CARHP=[20,24,24,44],ends2=load('ends-station',{});
 const onLast=()=>MAP.id==='station',homeOf=i=>i===3?MOTOR:HOMES[i],annDue=()=>onLast()&&(quest.st===1||quest.st===3),partsLeft=()=>quest.parts.filter(q=>!q).length;
 const goal2=()=>['Turn on the power on platform 2. You get there through the green carriage or the flooded tunnel.','Dot has news for you when the round is over.',
@@ -839,7 +839,7 @@ function stationUse(d){
     if(q.suit===0&&d(SUIT,54))return{t:'Take the iron suitcase',c:0,f(){q.suit=1;S.swap();say('Heavy','Put it on the rails and let the 12:12 open it.',3.5)}};
     if(q.suit===1&&onTrack(P,6))return{t:'Put the suitcase on the rails',c:0,f(){q.suit=2;q.sx=P.x;S.debris();train.wait=Math.min(train.wait,9);say('Now step back','The next train is on its way.',3)}};
     if(q.suit===3&&!q.parts[1]&&hyp(P.x-q.sx,P.y-RAIL)<60)return{t:'Take the headlamp',c:0,f(){gotPart(1)}};
-    if(!partsLeft()&&d(CAB,64))return{t:'Fit the parts and start the motor',c:0,f(){defend={i:3,t:45,sp:1};S.power();S.round();say('Let it warm up','Stay inside the circle.',3)}}}
+    if(!partsLeft()&&d(CAB,64))return{t:'Fit the parts and start the motor',c:0,f(){defend={i:3,t:45,sp:1};S.power();S.round();say('Let it warm up','Stay inside the train.',3)}}}
   if(q.st===5&&d(CAB,64))return{t:'Depart: final fight',c:0,f:startLine};return null;
 }
 const cabNote=()=>quest.st<2?'The front of the train is missing parts':quest.st===2?`The train needs ${many(partsLeft(),'more part')}`:quest.st<5?'The signal is red':'The motor is resting';
@@ -850,7 +850,7 @@ function motorRuns(){
 let walkDue=false,walkT=8;const flowW=new Int16Array(GW*GH);let keyW=-1;
 function noise(x,y,l){for(const z of zs)if(z.k==='walker'&&hyp(z.x-x,z.y-y)<l&&(l>=z.loud||clock>z.deaf)){z.nx=x;z.ny=y;z.loud=l;z.deaf=clock+(l>1000?3:.5);z.listen=0}}
 function spawnWalker(){
-  const x=P.x<px(26)?px(48):px(3),z=mk('walker',x,RAIL);Object.assign(z,{loud:0,deaf:0,listen:0,nx:P.x,ny:P.y});zs.push(z);walkDue=false;shake=8;S.bounce(z);S.roar(z);say('The Track Walker',quest.st===2&&!quest.parts[2]?'He is blind and follows every shot. He has the brake handle.':'He is blind and follows every shot.',4);
+  const x=P.x<px(26)?px(48):px(3),z=mk('walker',x,RAIL);Object.assign(z,{loud:0,deaf:0,listen:0,wind:0,rush:0,chT:4,ra:0,nx:P.x,ny:P.y});zs.push(z);walkDue=false;shake=8;S.bounce(z);S.roar(z);say('The Track Walker',quest.st===2&&!quest.parts[2]?'He is blind and follows every shot. He has the brake handle.':'He is blind and follows every shot.',4);
 }
 function walkerTick(dt){if(walkDue&&onLast()&&open.has('plat1')&&(walkT-=dt)<=0)spawnWalker()}
 function walkerStep(z,d,dt){
@@ -860,7 +860,13 @@ function walkerStep(z,d,dt){
   if(z.nx!==undefined){let tx=z.nx,ty=z.ny;if(hyp(tx-z.x,ty-z.y)<24){z.nx=undefined;z.listen=1.4;z.loud=0}
     else{if(!straight(z.x,z.y,tx,ty,r*.8)){const s=(ty/T|0)*GW+(tx/T|0);if(s!==keyW){keyW=s;field(flowW,s)}const c=(z.y/T|0)*GW+(z.x/T|0);let bn=-1,bv=flowW[c];for(const q of[1,-1,GW,-GW])if(grid[c+q]===FLOOR&&flowW[c+q]<bv){bv=flowW[c+q];bn=c+q}if(bn>=0){tx=(bn%GW+.5)*T;ty=((bn/GW|0)+.5)*T}else z.nx=undefined}
       dx=tx-z.x;dy=ty-z.y;const l=hyp(dx,dy)||1;dx/=l;dy/=l;sp=z.loud>0?z.sp*2:z.sp}}
-  if(z.hitW>0){sp*=.2;if((z.hitW-=dt)<=0&&d<r+36&&p.down<=0){hurtP(HIT.walker);if(state!=='play')return}}
+  // he charges at the place of the last loud noise, more often once he is hurt
+  z.chT-=dt;
+  if(z.wind>0){sp=0;if((z.wind-=dt)<=0){z.rush=.75;S.roar(z)}}
+  else if(z.rush>0){z.rush-=dt;sp=400;dx=Math.cos(z.ra);dy=Math.sin(z.ra);if(z.rush<=0){z.nx=undefined;z.listen=.5}if(d<r+20&&p.down<=0){z.rush=0;z.hitC=1.4;hurtP(HIT.walker);if(state!=='play')return}}
+  else if(z.chT<=0&&z.hitW<=0&&z.nx!==undefined&&z.loud>800){const q=hyp(z.nx-z.x,z.ny-z.y);if(q>80&&q<320&&straight(z.x,z.y,z.nx,z.ny,16)){z.wind=.6;z.ra=Math.atan2(z.ny-z.y,z.nx-z.x);z.chT=z.hp<z.max/2?2.8:4.5;S.snarl(z)}}
+  if(z.wind>0||z.rush>0);
+  else if(z.hitW>0){sp*=.2;if((z.hitW-=dt)<=0&&d<r+36&&p.down<=0){hurtP(HIT.walker);if(state!=='play')return}}
   else if(d<r+24&&p.down<=0){sp=0;if(z.hitC<=0){z.hitW=.45;z.hitC=1.5;S.snarl(z)}}
   if(Math.abs(dx)>.2)z.face=dx<0?-1:1;if(d<r+30)z.face=p.x<z.x?-1:1;if(z.cold>0)sp*=.6;if(wading(z))sp*=WADE;
   z.x+=(dx*sp+z.kx)*dt;z.y+=(dy*sp+z.ky)*dt;const f=Math.exp(-9*dt);z.kx*=f;z.ky*=f;collide(z,r*.85);
@@ -1204,8 +1210,8 @@ function roundMark(){
 }
 const zHp=()=>Math.round((round<10?50+round*100:950*Math.pow(1.1,round-9))*(hard?1.5:1));
 function mk(k,x,y){
-  const r=Math.random(),run=clamp((round-2)*.13,0,.95),sp=k==='boss'?80:k==='walker'?56:k==='hound'?rnd(185,160):k==='brute'?62:r<run*.55&&round>5?rnd(128,112):r<run?rnd(98,84):rnd(52,36);
-  const h=k==='flame'?zHp()*20:k==='boss'?zHp()*(MAP.story?30:20):k==='walker'?zHp()*9+600:k==='hound'?zHp()*.6:k==='brute'?zHp()*6+600:zHp();return{k,x,y,hp:h,max:h,sp:hard?sp*1.12:sp,v:Math.random()*60|0,t:rnd(9),face:x>P.x?-1:1,flash:0,hitW:0,hitC:0,st:'in',tm:0,kx:0,ky:0,gr:rnd(9,2)};
+  const r=Math.random(),run=clamp((round-2)*.13,0,.95),sp=k==='boss'?80:k==='walker'?62:k==='hound'?rnd(185,160):k==='brute'?62:r<run*.55&&round>5?rnd(128,112):r<run?rnd(98,84):rnd(52,36);
+  const h=k==='flame'?zHp()*20:k==='boss'?zHp()*(MAP.story?30:20):k==='walker'?zHp()*16+800:k==='hound'?zHp()*.6:k==='brute'?zHp()*6+600:zHp();return{k,x,y,hp:h,max:h,sp:hard?sp*1.12:sp,v:Math.random()*60|0,t:rnd(9),face:x>P.x?-1:1,flash:0,hitW:0,hitC:0,st:'in',tm:0,kx:0,ky:0,gr:rnd(9,2)};
 }
 function spotNear(a,b){reflow();const c=[];for(let i=0;i<flow.length;i++)if(flow[i]>=a&&flow[i]<=b)c.push(i);if(!c.length)return null;const i=pickOne(c);return[(i%GW+.5)*T,((i/GW|0)+.5)*T]}
 /* at 75, 50 and 25% health he slips away, calls the staff, then steps out somewhere close, angrier */
@@ -1241,7 +1247,7 @@ function hurtZ(z,d,kx=0,ky=0,how='gun'){
   if(z.dead||z.st==='gone'||call)return;if(z.shield){z.flash=.03;return}const big=z.k==='brute'||z.k==='boss'||z.k==='flame'||z.k==='walker';if(insta>0&&!big)d=1e9;
   if(shooter&&z.hp<z.max/3&&sk('exec'))d*=1.25;
   if(z.k==='boss'&&how!=='train')d=Math.min(d,z.max*.0125); // no single hit may skip the fight
-  if(z.core)d=Math.min(d,z.max*z.cap);
+  if(z.core)d=Math.min(d,z.max*z.cap);if(z.k==='walker'&&how!=='train')d=Math.min(d,z.max*.02);
   if(dev.kill)d=1e9;
   z.hp-=d;z.flash=.06;
   if(final&&!final.line&&z.k==='boss'&&z.hp<=z.max*.1){z.hp=z.max*.1;offer();return}
@@ -1348,7 +1354,7 @@ function hud(){
   put('a',P.rl>0?'Reloading':w.mag+' / '+w.res,v=>$('ga').textContent=v);put('lo',w.mag<=magOf(w)*.25,v=>$('gun').classList.toggle('low',v));
   put('n',P.nades,v=>{$('nn').textContent=v;$('nade').classList.toggle('off',!v)});
   put('k',P.perks.join(),()=>$('perks').innerHTML=P.perks.map(k=>`<i style="background:${PERK[k].c}"><svg viewBox="0 0 40 40" fill="currentColor">${PERK[k].i}</svg></i>`).join(''));
-  put('b',(insta>0?'Insta-kill '+Math.ceil(insta)+'|':'')+(twice>0?'Double points '+Math.ceil(twice)+'|':'')+(egg.away>0?'Portal closes '+Math.ceil(egg.away)+'|':'')+(train.warn>0?'Train coming|':train.on?'Train passing|':'')+(final?.push<0?'Hold on|':'')+(quest.st===2&&quest.suit===1&&onLast()?'Carrying the suitcase|':'')+(check?'Ticket check '+Math.ceil(check.t)+'|':'')+(defend?homeOf(defend.i).n+' '+Math.ceil(Math.max(0,defend.t))+'|':''),v=>$('buffs').innerHTML=v.split('|').filter(Boolean).map(s=>`<span>${s}</span>`).join(''));
+  put('b',(insta>0?'Insta-kill '+Math.ceil(insta)+'|':'')+(twice>0?'Double points '+Math.ceil(twice)+'|':'')+(egg.away>0?'Portal closes '+Math.ceil(egg.away)+'|':'')+(train.warn>0?'Train coming|':train.on?'Train passing|':'')+(final?.push<0?'Hold on|':'')+(quest.st===2&&quest.suit===1&&onLast()?'Carrying the suitcase|':'')+(check?'Ticket check '+Math.ceil(check.t)+'|':'')+(defend?(defend.out>0?(defend.i===3?'Back to the train ':'Back to the circle ')+Math.ceil(10-defend.out):homeOf(defend.i).n+' '+Math.ceil(Math.max(0,defend.t)))+'|':''),v=>$('buffs').innerHTML=v.split('|').filter(Boolean).map(s=>`<span>${s}</span>`).join(''));
   const bo=final?.line?{hp:Math.max(0,final.hp),max:1}:zs.find(z=>z.k==='boss');put('bo',!!bo,v=>$('boss').hidden=!v);if(bo)put('bh',Math.round(bo.hp/bo.max*100)/100,v=>$('bhp').style.transform=`scaleX(${v})`);
   near=P.down>0?null:findUse();put('u',near?near.t+(near.c?` (${near.c})`:''):'',v=>{$('use').hidden=!v;$('use').textContent=v});put('un',!!near&&(near.c>points||(!near.f&&!near.hold)),v=>$('use').classList.toggle('no',v));
 }
@@ -1505,7 +1511,7 @@ function lighting(ox,oy){
   for(const p of SPOTS)if((p.k==='perk'&&(power||p.p==='revive'))||p.k==='power'||(p.k==='forge'&&power))spot(p.x,p.y-24,85,.85);
   if(final?.line){for(const z of zs)if(z.core)spot(z.x,z.y-34,z.big?210:130,.9);for(const v of vents)if(v.t>0)spot(v.x+70,px(16),170,.7);if(final.stage>2)spot(px(48),px(15),200,.9)}
   else if(final){spot(px(45),px(7),330,.85);for(const z of zs)if(z.k==='flame')spot(z.x,z.y-30,120,.9);for(const v of vents)if(v.t>0)for(let i=0;i<4;i++)spot(v.x+70,(8+i*3+OFF)*T-60,150,.8)}
-  if(defend)spot(homeOf(defend.i).x,homeOf(defend.i).y,230,.75);
+  if(defend?.i===3)for(let i=0;i<5;i++)spot(px(13.5+i*4.5),px(10),190,.6);else if(defend)spot(homeOf(defend.i).x,homeOf(defend.i).y,230,.75);
   if(check)spot(check.x,check.y,120,.9);if(onLast()){const q=quest;if(q.st===2){if(!q.parts[0])FUSES.forEach((o,i)=>{if(!q.looked.includes(i))spot(o.x,o.y,50,.6)});if(q.suit===0)spot(SUIT.x,SUIT.y-14,80,.8);if(q.suit>1&&!q.parts[1])spot(q.sx,RAIL-10,90,.9)}if(q.st>1)spot(CAB.x,CAB.y-24,90,.8)}for(const z of zs)if(z.k==='walker')spot(z.x,z.y-30,110,.8);
   if(MAP.id==='station'&&(train.warn>0||train.on)){const y=(TRK.y0+TRK.y1)/2,d=train.dir,q=train.on?0:clamp(1-train.warn/3.4,0,1),hx=train.on?(d>0?train.x+TRK.len:train.x):d>0?TRK.x0:TRK.x1;for(let i=0;i<5;i++)spot(hx+d*i*150,y,190,(train.on?.95:q*.9)*(1-i*.16));if(train.on)for(let i=0;i<5;i++)spot(train.x+i*264,y-10,210,.85)}
   spot(BOX[crate.loc].x,BOX[crate.loc].y-20,110,.9);for(const r of rings)spot(r.x,r.y,r.r*1.8,Math.min(1,r.l*4));if(P.kick>.5)spot(P.x+Math.cos(P.a)*40,P.y-22+Math.sin(P.a)*40,120,.7);for(const d of drops)spot(d.x,d.y-14,75,.9);
@@ -1521,14 +1527,14 @@ function draw(){
   const world=()=>c.setTransform(s,0,0,s,cv.width/2-(cam.x+ox)*s,cv.height/2-(cam.y+oy)*s);world();
   const x0=clamp(cam.x+ox-vw/scale/2-1,0,W),y0=clamp(cam.y+oy-vh/scale/2-1,0,H),x1=clamp(x0+vw/scale+4,0,W),y1=clamp(y0+vh/scale+4,0,H);if(x1>x0&&y1>y0)c.drawImage(ground,x0*GS,y0*GS,(x1-x0)*GS,(y1-y0)*GS,x0,y0,x1-x0,y1-y0);
   for(const z of zs)if(z.st!=='in'&&z.st!=='climb'&&z.st!=='gone'&&onScreen(z,80))drawZombie(z);
-  for(const z of zs)if(z.wind>0){const a=Math.atan2(P.y-z.y,P.x-z.x);c.strokeStyle='#e0302a99';c.lineWidth=40;c.lineCap='round';c.beginPath();c.moveTo(z.x,z.y);c.lineTo(z.x+Math.cos(a)*200,z.y+Math.sin(a)*200);c.stroke();c.lineCap='butt'}
+  for(const z of zs)if(z.wind>0){const a=z.k==='walker'?z.ra:Math.atan2(P.y-z.y,P.x-z.x);c.strokeStyle='#e0302a99';c.lineWidth=40;c.lineCap='round';c.beginPath();c.moveTo(z.x,z.y);c.lineTo(z.x+Math.cos(a)*200,z.y+Math.sin(a)*200);c.stroke();c.lineCap='butt'}
   if(train.warn>0||train.on){c.globalAlpha=.35+.3*Math.sin(clock*14);c.fillStyle='#ff3b2a';c.fillRect(TRK.x0,TRK.y1,TRK.x1-TRK.x0,14);c.globalAlpha=.1+.06*Math.sin(clock*14);c.fillRect(TRK.x0,TRK.y0,TRK.x1-TRK.x0,TRK.y1-TRK.y0);c.globalAlpha=1}
   if(check){const k=check,q=hyp(P.x-k.x,P.y-k.y)<62;c.fillStyle=q?'#7fc25a33':'#ffd36b22';c.strokeStyle=q?'#9ff06f':'#ffd36b';c.lineWidth=4;c.beginPath();c.arc(k.x,k.y,62,0,TAU);c.fill();c.stroke();c.lineWidth=9;c.beginPath();c.arc(k.x,k.y,52,-Math.PI/2,-Math.PI/2+TAU*k.t/k.m);c.stroke()}
   for(const w of WINS)if(onScreen(w,60))drawWindow(w);for(const d of DOORS)if((!d.open||d.lock>0)&&onScreen({x:d.cx,y:d.cy},90))drawDoor(d);
   const list=[];for(const o of PROPS)if(onScreen(o,110))list.push([o.y,drawProp,o]);for(const o of SPOTS)if(o.k!=='wall'&&onScreen(o,90))list.push([o.k==='power'?0:o.y,drawSpot,o]);for(const z of zs)if((z.st==='in'||z.st==='climb')&&onScreen(z,90))list.push([z.y,drawZombie,z]);
   if(egg.open){if(onScreen(GATE,60))drawPortal(GATE,egg.cool<=0);if(egg.away>0)drawPortal(EXIT,true)}DOLLS.forEach((o,i)=>{if(!egg.dolls[i]&&onScreen(o,30))list.push([o.y,drawDoll,o])});
   if(MAP.story&&open.has('lobby'))list.push([PHONE.y+17,drawPhone]);
-  if(defend){const h=homeOf(defend.i);c.fillStyle='#9fd6f51c';c.strokeStyle='#bfe6ff99';c.lineWidth=3;c.setLineDash([12,9]);c.lineDashOffset=-clock*20;c.beginPath();c.arc(h.x,h.y,NEAR,0,TAU);c.fill();c.stroke();c.setLineDash([])}
+  if(defend){const h=homeOf(defend.i);c.fillStyle='#9fd6f51c';c.strokeStyle='#bfe6ff99';c.lineWidth=3;c.setLineDash([12,9]);c.lineDashOffset=-clock*20;c.beginPath();if(defend.i===3){const[x,y,w,q]=ROOMS.train;c.rect((x+OFF)*T+3,(y+OFF)*T+3,w*T-6,q*T-6)}else c.arc(h.x,h.y,NEAR,0,TAU);c.fill();c.stroke();c.setLineDash([])}
   HOMES.forEach((h,i)=>{if((quest.dolls[i]||defend?.i===i)&&onScreen(h,60))list.push([h.y+2,()=>{drawDoll({x:h.x+8,y:h.y-22});if(!quest.dolls[i])drawGhost(h.x-34,h.y+10+Math.sin(clock*2)*4)}])});
   if(quest.step===7&&egg.away>0)list.push([LECT.y,drawLectern,LECT]);if(final&&!final.line&&final.stage>2)list.push([ABOOK.y,drawLectern,ABOOK]);
   for(const o of[P,...zs])if(wading(o)&&(o===P||o.st==='in')&&onScreen(o,30)){c.strokeStyle='#a9d0d2';c.lineWidth=2;for(let i=0;i<2;i++){const q=(clock*.8+i/2+(o.v||0)*.1)%1;c.globalAlpha=(1-q)*.7;c.beginPath();c.ellipse(o.x,o.y,10+q*16,4+q*7,0,0,TAU);c.stroke()}c.globalAlpha=1}
