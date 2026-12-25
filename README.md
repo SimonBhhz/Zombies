@@ -1,6 +1,6 @@
 # Dead Vacancy
 
-A 2D round-based zombie survival game for phones, set in a roadside motel. Plain HTML, canvas and JavaScript: no build step, no dependencies. All art and sound is original and generated in code.
+A 2D round-based zombie survival game for phones, set in a roadside motel. Plain HTML, canvas and JavaScript: no build step, no dependencies. All art and sound is original and generated in code. Sounds are modelled from pressure waves, struck resonances and a simulated throat, computed once at startup, then played with distance, direction and room echo.
 
 Everything is in `index.html`. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
