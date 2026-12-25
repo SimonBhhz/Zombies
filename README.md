@@ -30,6 +30,15 @@ Progress is stored on the device, separately for each place the game runs. Use t
 
 Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
 
+## Second map: Last Stop
+
+An abandoned subway station from 1974. It opens after any motel ending, or while the developer menu is switched on. Play then asks which map to start. Each map has its own best score; levels, skills and mastery count on both.
+
+- The 12:12 crosses the track regularly. The edge flashes and a horn sounds about three seconds before. It kills every zombie on the track and nearly every player.
+- The Conductor comes every tenth round. He marks a spot: stand on it before the time runs out, or he takes one of your perks. While he is alive, passing trains drop off more zombies.
+- The power switch is on platform 2 and the forge stands in the workshop, without a portal.
+- The flooded tunnel slows everyone down.
+
 ## Developer menu
 
 Open Settings and switch on Developer menu. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.

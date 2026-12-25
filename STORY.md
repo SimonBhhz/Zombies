@@ -54,3 +54,9 @@ After burning the book the player can stay for the high score.
 ## When calls happen
 
 The phone rings only in the break after a round. The next round waits until the call ends. If you miss the call, the round starts and Dot tries again after it. During any story dialogue zombies stand still, nobody takes damage, and the text can be skipped.
+
+## Last Stop (second map)
+
+The furnace tunnel was a railway line. Guests who were burned out of the book got a ticket here, and the trains take them to the head office. Dot speaks through the loudspeakers.
+
+Built: her opening announcement, the trains, the Conductor. Planned: repair the stranded train to follow the names to the end of the line, meet the Track Walker, fight the 12:12 and find an ending.

@@ -24,14 +24,14 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 
 ## 5. Bigger world
 
-- Second map (L): a roadside diner and gas station, or a flooded water park.
+- Last Stop, next steps (L): the Track Walker, a blind mini-boss that hunts by sound; the station's story; the final fight against the 12:12, carriage by carriage; its ending.
 - Two-player co-op (L): needs an online server, so it should come last.
 - Leaderboard (M): also needs a server.
 
 ## Suggested order
 
-Traps, special rounds, challenges, then a second map.
+Finish Last Stop, then traps, special rounds and challenges.
 
 ## Done
 
-The Night Manager, forge effects, random map setup, three weapon levels and the whole story with three endings (see STORY.md).
+The Night Manager, forge effects, random map setup, three weapon levels and the whole story with three endings (see STORY.md). The second map Last Stop is playable, with trains and the Conductor.
