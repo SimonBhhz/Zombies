@@ -32,7 +32,7 @@ Kills, rounds, the Night Manager and the story give XP that stays between runs. 
 
 ## Second map: Last Stop
 
-An abandoned subway station from 1974. It opens after any motel ending, or while the developer menu is switched on. Play then asks which map to start. Each map has its own best score; levels, skills and mastery count on both.
+An abandoned subway station from 1974. It opens after any motel ending, or while the developer menu is switched on. Swipe left or right on the main menu to choose the map. Each map has its own best score; levels, skills and mastery count on both.
 
 - The 12:12 crosses the track regularly. The edge flashes and a horn sounds about three seconds before. It kills every zombie on the track and nearly every player.
 - The Conductor comes every tenth round. He marks a spot: stand on it before the time runs out, or he takes one of your perks. While he is alive, passing trains drop off more zombies.

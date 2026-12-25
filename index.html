@@ -71,7 +71,6 @@ h1,h2{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;line-height:.95
 .set{width:100%;min-height:58px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;border-bottom:1px solid #3a2c26;font-size:17px;line-height:1.2}.set b{display:block;font-size:21px;font-weight:800}
 .set>i{flex:none;width:54px;height:32px;padding:4px;border-radius:16px;background:#4a3a33;transition:background .15s}.set>i::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .15s}.set[aria-checked=true]>i{background:var(--or)}.set[aria-checked=true]>i::after{transform:translateX(22px)}
 .sec dl{margin:0}.sec dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #3a2c26}.sec dt{font-weight:800}.sec dd{margin:0;text-align:right}
-#maplist{width:100%;max-width:360px;display:grid;gap:14px}.mapcard{padding:0 0 12px;border-radius:14px;overflow:hidden;background:#3a2c26;text-align:left;display:grid;line-height:1.25}.mapcard svg{width:100%;display:block;margin-bottom:10px}.mapcard b{font-size:26px;font-weight:800}.mapcard b,.mapcard span,.mapcard small{padding:0 14px}.mapcard small{font-size:16px;color:var(--or);margin-top:4px}.mapcard:active{transform:translateY(2px)}@media(orientation:landscape){#maplist{max-width:680px;grid-template-columns:1fr 1fr}}
 #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:11px}#tiles button{min-height:76px;padding:8px 6px;border-radius:12px;background:#3a2c26;line-height:1.05;display:flex;flex-direction:column;justify-content:space-between;align-items:center}#tiles b{font-size:19px;font-weight:800}#tiles span{font-size:16px}#tiles .new{color:var(--or);font-weight:800}#tiles button:active{transform:translateY(2px)}
 #paused{justify-content:center}#paused .go.txt{margin-top:8px}
 #big{font-family:"Rubik Dirt",Impact,sans-serif;font-size:120px;line-height:.95;color:var(--or);margin:4px 0 14px}#lx{margin-top:8px!important}
@@ -105,7 +104,8 @@ h1,h2{font-family:"Rubik Dirt",Impact,sans-serif;font-weight:400;line-height:.95
 #menu{background:linear-gradient(#120d0ce8,#120d0c00 45%,#120d0c00 60%,#120d0cf2 88%)}
 #menu h1{font-size:clamp(58px,19vw,96px);margin-top:min(4vh,36px);color:var(--or)}
 #menu .foot{margin-top:auto;width:100%;max-width:340px}
-@media(max-height:480px){#menu h1{font-size:50px;margin:0}#menu h1 br{display:none}}
+#menu{touch-action:pan-y}#mapbox{background:#1a1311e0;border-radius:14px;padding:6px 6px 10px;margin-bottom:11px}#mapbox #best{margin:0;padding:0 8px}#pick{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}#pick button{background:none;width:52px;height:52px;padding:11px;color:var(--ink);flex:none}#pick button:disabled{visibility:hidden}#pick svg{width:30px;height:30px;display:block}#pick b{display:block;font-size:28px;font-weight:800;line-height:1.1;text-align:center}#dots{display:flex;gap:8px;justify-content:center;margin-top:6px}#dots i{width:8px;height:8px;border-radius:4px;background:#f6e7cf55}#dots i.on{background:var(--or)}#play:disabled{opacity:.5}
+@media(max-height:600px) and (orientation:portrait){#mapbox{padding:0 6px 6px}#menu .foot .go{margin-top:0;margin-bottom:8px}#tiles{margin-top:0}}@media(max-height:480px){#menu .foot{max-width:560px;display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#mapbox,#tiles,#menu .txt,#cont[hidden]+#play{grid-column:1/-1}#menu .foot .go{margin-top:0}#mapbox{padding:2px 6px 8px;margin-bottom:9px}#tiles{margin-top:9px}#tiles button{min-height:58px}#menu h1{font-size:50px;margin:0}#menu h1 br{display:none}}
 .go{display:block;width:100%;max-width:340px;min-height:56px;padding:10px 20px;margin:11px auto 0;border-radius:12px;font-weight:800;font-size:24px;background:var(--or);color:#120d0c}
 .go.alt{background:var(--ink)}.go.txt{background:none;color:var(--ink);font-weight:600;font-size:18px;min-height:44px;margin-top:4px}
 .go:active{transform:translateY(2px)}
@@ -133,7 +133,7 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
 
 <div class="screen" id="menu">
   <h1>Dead <br>Vacancy</h1>
-  <div class="foot"><div id="best"></div><button class="go" id="cont" hidden></button><button class="go" id="play">Play</button><div id="tiles"><button data-page="level"><b>Level</b><span id="t1"></span></button><button data-page="skills"><b>Skill tree</b><span id="t2"></span></button><button data-page="mastery"><b>Weapon mastery</b><span id="t3"></span></button></div><button class="go txt" data-page="settings">Settings</button></div>
+  <div class="foot"><div id="mapbox"><div id="pick"><button id="mapp" aria-label="Previous map"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8L13 20l12 12"/></svg></button><div aria-live="polite"><b id="mapname"></b><i id="dots" aria-hidden="true"></i></div><button id="mapn" aria-label="Next map"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8l12 12-12 12"/></svg></button></div><div id="best"></div></div><button class="go" id="cont" hidden></button><button class="go" id="play">Play</button><div id="tiles"><button data-page="level"><b>Level</b><span id="t1"></span></button><button data-page="skills"><b>Skill tree</b><span id="t2"></span></button><button data-page="mastery"><b>Weapon mastery</b><span id="t3"></span></button></div><button class="go txt" data-page="settings">Settings</button></div>
 </div>
 <div class="screen dim" id="paused" hidden><h2>Paused</h2>
   <p class="sub" id="goal" hidden></p>
@@ -143,7 +143,6 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
   <div class="sec"><h3>New games</h3><button class="set" id="shift" role="switch"><span><b>Manager's shift</b>Tougher zombies, double points, 50% more XP</span><i></i></button><button class="set" id="fresh" role="switch"><span><b>Fresh start</b>No skills or mastery bonuses, 25% more XP</span><i></i></button></div>
   <div class="sec"><h3>Controls</h3><dl><div><dt>Left thumb</dt><dd>Move</dd></div><div><dt>Right thumb</dt><dd>Aim and fire</dd></div><div><dt>Ammo counter</dt><dd>Tap to swap guns</dd></div><div><dt>Round arrow</dt><dd>Reload</dd></div><div><dt>Grenade</dt><dd>Throw at the nearest zombie</dd></div><div><dt>Knife</dt><dd>A knife kill pays the most points</dd></div><div><dt>Large button</dt><dd>Buy, open or hold to repair</dd></div></dl></div>
   <div class="sec"><h3>How to play</h3><p>Hits, kills and repairs earn points. Spend them on doors, chalk wall guns and the mystery crate. Find the power to switch on the perk machines. Look closely, because someone never checked out.</p></div></div>
-<div class="screen pg" id="maps" hidden><header class="bar"><button class="back" aria-label="Back"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8L13 20l12 12"/></svg></button><h2>Choose a map</h2></header><div id="maplist"></div><p class="sub" id="mapnote"></p></div>
 <div class="screen pg" id="level" hidden><header class="bar"><button class="back" aria-label="Back"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8L13 20l12 12"/></svg></button><h2>Level</h2></header>
   <div id="big"></div><div class="sec" style="margin-top:0"><i class="track"><b id="lb"></b></i><p id="lx" style="text-align:center"></p></div><button class="go" id="tospend" hidden></button>
   <div class="sec" id="contract" hidden></div>
@@ -430,7 +429,7 @@ const doorOf=([x,y,h,cost,a,b])=>({x,y,h,cost,a,b,open:false,cx:(px(x)+px(x+h))/
 const perkAt=([p,x,y])=>({k:'perk',p,x:px(x),y:px(y)+14,tx:x,ty:y}),gunAt=([gun,x,y])=>({k:'wall',gun,cost:PRICE[gun],x:px(x),y:px(y)+18}),boxAt=([x,y])=>({x:px(x)+T/2,y:px(y)+14,tx:x,ty:y});
 const MAPS={
   motel:{n:'The Lantern Motel',story:true,best:'best',start:[16,14],boss:'The Night Manager',powerAt:'in the boiler room',cor:[9,10,11,20,21,22].flatMap(y=>[[16,y],[17,y]]),rooms:{...ROOMS},doors:DOORS.slice(),wins:WINS.slice(),props:PROPS.slice(),spots:SPOTS.slice(),box:BOX.slice(),hide:HIDE.slice(),
-    doing:'The Night Manager is doing his rounds. Watch for his charge.',away:['Room service','He is calling the staff.'],dead:['Checked out','The Night Manager dropped a free perk.'],ride:'One motel. Endless rounds. How long can you last?'},
+    doing:'The Night Manager is doing his rounds. Watch for his charge.',away:['Room service','He is calling the staff.'],dead:['Checked out','The Night Manager dropped a free perk.'],ride:'Endless rounds. How long can you last?'},
   station:{n:'Last Stop',best:'best-station',start:[21,27],boss:'The Conductor',powerAt:'on platform 2',cor:[20,21,22].flatMap(y=>[9,10,21,22,35,36].map(x=>[x,y])),
     rooms:{lobby:[15,23,14,7,'tile'],staff:[4,23,10,7,'wood'],shops:[30,23,11,7,'check'],plat1:[7,16,36,4,'plat'],tracks:[1,13,50,3,'rail'],train:[12,9,22,3,'car'],plat2:[8,4,30,4,'plat'],flood:[0,3,7,9,'water'],work:[39,3,11,9,'steel']},
     doors:[[21,21,1,750,'lobby','plat1'],[14,26,0,750,'lobby','staff'],[29,26,0,1000,'lobby','shops'],[9,21,1,1000,'staff','plat1'],[35,21,1,1000,'shops','plat1'],[16,12,1,1000,'plat1','train'],[24,8,1,1000,'train','plat2'],[3,12,1,1000,'plat1','flood'],[7,5,0,1250,'flood','plat2'],[38,5,0,1250,'plat2','work'],[45,12,1,1500,'plat1','work']].map(doorOf),
@@ -997,23 +996,17 @@ const el=(p,t,x,c)=>{const e=document.createElement(t);if(x!==undefined&&x!=='')
 function menuLabels(){
   const f=free(),top=Math.max(...Object.keys(GUN).map(gunRank)),on=[ends.desk&&load('shift',false)&&"Manager's shift",load('fresh',false)&&'Fresh start'].filter(Boolean),ne=Object.keys(MAP.story?ends:ends2).length;
   $('t1').textContent=lvl()+(meta.con?`, contract ${meta.con+1}`:'');$('t2').textContent=f?many(f,'point'):'No points';$('t2').className=f?'new':'';$('t3').textContent='Top rank '+top;
-  $('best').textContent=(best.round?(MAP.story?'':'Last Stop. ')+`Best: round ${best.round}, ${best.kills} kills`+(best.lv?` at level ${best.lv}`:'')+(ne?`. Endings: ${ne} of ${MAP.story?3:2}`:''):MAP.ride)+(on.length?`${best.round?'.':''} New games: ${on.join(' and ')}.`:'');
+  const i=TOUR.indexOf(MAP.id),lock=i>0&&!mapsOpen(),run=!!load('run',null);$('mapname').textContent=MAP.n;$('mapp').disabled=i<1;$('mapn').disabled=i>=TOUR.length-1;$('dots').innerHTML=TOUR.map((_,n)=>`<i${n===i?' class="on"':''}></i>`).join('');
+  $('play').disabled=lock;$('play').textContent=lock?'Locked':run?'New game':'Play';$('play').className=run?'go alt':'go';
+  $('best').textContent=lock?'Reach any ending at the motel to open this map.':(best.round?`Best: round ${best.round}, ${best.kills} kills`+(best.lv?` at level ${best.lv}`:'')+(ne?`. Endings: ${ne} of ${MAP.story?3:2}`:''):MAP.ride)+(on.length?`${best.round?'.':''} New games: ${on.join(' and ')}.`:'');
 }
 /* Level, Skill tree and Weapon mastery open from the main menu only; Settings also opens from pause */
-const PAGES=['settings','level','skills','mastery','maps'];let curPage=null;
+const PAGES=['settings','level','skills','mastery'];let curPage=null;
 function openPage(id){
   if(state!=='menu'&&!(id==='settings'&&state==='paused'))return;wakeAudio();if(curPage)$(curPage).hidden=true;curPage=id;armed='';picks=null;signing=false;$('bmsg').textContent='';$('code').value='';
-  ({settings:labels,level:drawLevel,skills:drawSkills,mastery:drawGuns,maps:drawMaps})[id]();$(id).hidden=false;$(id).scrollTop=0;if(id==='skills')$(id).scrollTop=Math.max(0,$('sk-'+sel).getBoundingClientRect().top-innerHeight*.4); // the tree grows upwards, so start where you left off
+  ({settings:labels,level:drawLevel,skills:drawSkills,mastery:drawGuns})[id]();$(id).hidden=false;$(id).scrollTop=0;if(id==='skills')$(id).scrollTop=Math.max(0,$('sk-'+sel).getBoundingClientRect().top-innerHeight*.4); // the tree grows upwards, so start where you left off
 }
 function closePage(){if(!curPage)return;$(curPage).hidden=true;$('code').blur();curPage=null;menuLabels()}
-const stationArt=()=>{const R=(f,x,y,w,h,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`;let q=R('#1c2322',0,0,360,150)+R('#4d625a',0,16,360,58)+R('#2b3835',0,70,360,8);for(let i=0;i<5;i++)q+=R('#6f8a80',22+i*76,10,13,104,2)+R('#ffe2a0',42+i*76,6,34,4,2);
-  q+=R('#0c0908',300,34,60,82,26)+R('#231c1a',0,112,360,10)+R('#a9a29a',0,122,360,3)+R('#d9a441',0,132,360,4)+R('#837a6e',0,136,360,14)+R('#59504a',150,36,190,14,6)+R('#7a1f1c',146,44,200,64,8)+R('#d8c9a4',146,80,200,6);for(let i=0;i<5;i++)q+=R('#ffe2a0',164+i*35,54,24,20,3);
-  return`<svg viewBox="0 0 360 150" aria-hidden="true">${q}<circle cx="153" cy="94" r="6" fill="#fff3d0"/><path d="M150 94L30 74V122z" fill="#fff3d0" opacity=".22"/>${R('#efe3c6',60,40,72,20,3)}<text x="96" y="55" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" fill="#7a1f1c">Last Stop</text></svg>`};
-function drawMaps(){
-  const l=$('maplist');l.textContent='';for(const[k,d]of[['motel','Story, three endings and the Night Manager.'],['station','A live railway track, two endings and the Conductor.']]){
-    const b=el(l,'button','','mapcard'),q=load(MAPS[k].best,null);b.id='map-'+k;b.insertAdjacentHTML('beforeend',k==='motel'?scene('desk').replace('viewBox="0 0 360 220"','viewBox="0 35 360 150"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"'):stationArt());el(b,'b',MAPS[k].n);el(b,'span',d);el(b,'small',q?.round?`Best: round ${q.round}, ${q.kills} kills`:'Not played yet');b.onclick=()=>start(null,k)}
-  $('mapnote').textContent=load('run',null)?'Starting a new game replaces your saved run.':'';
-}
 function drawLevel(){
   const l=lvl(),f=free(),max=l>=MAXLV;$('big').textContent=l;$('lb').style.transform=`scaleX(${frac()})`;$('lx').textContent=max?'Highest level':`${(meta.xp-need(l)).toLocaleString('en')} of ${(need(l+1)-need(l)).toLocaleString('en')} XP to level ${l+1}`;
   const lab=meta.con?` You are on contract ${meta.con+1}.`:'';$('lx').textContent+=lab&&'.'+lab;drawUnlocks(l);
@@ -1128,7 +1121,7 @@ function ending(k){
   const st=!!ENDS2[k],e=(st?ENDS2:ENDS)[k],found=st?ends2:ends,all=st?2:3;endCall();releaseInput();if(!found[k])gain(2500,'story');if(st)actDone(7);record();state='ending';found[k]=1;save('meta',meta);const got=['kills','rounds','boss','story'].reduce((n,q)=>n+(tally[q]||0),0);$('e4').textContent=cheat?'No XP: developer tools were used.':`${got.toLocaleString('en')} XP this run. You are level ${lvl()}.`;save('ends',ends);save('ends-station',ends2);if(st){leaveLine();quest.st=9}else quest.step=9;final=null;zs=[];
   if(k==='desk'){save('run',null);save('shift',true)}else saveRun();
   $('art').innerHTML=st?lineScene(k):scene(k);$('et').textContent=e[0];$('e1').textContent=e[1];$('e2').textContent=e[2];const n=Object.keys(found).length;
-  $('e3').textContent=`Round ${round}, ${kills} kills. `+(n<all?`Endings found: ${n} of ${all}.`:`You have found every ending ${st?'here':'at the motel'}.`)+(!st&&n===1&&!load('map',0)?' A second map is open: Last Stop.':'');$('stay').textContent=k==='desk'?'Start your first shift':'Stay for the high score';
+  $('e3').textContent=`Round ${round}, ${kills} kills. `+(n<all?`Endings found: ${n} of ${all}.`:`You have found every ending ${st?'here':'at the motel'}.`)+(!st&&n===1&&!load('map',0)?' A second map is open: Last Stop. Swipe on the main menu to find it.':'');$('stay').textContent=k==='desk'?'Start your first shift':'Stay for the high score';
   $('stay').onclick=()=>{if(k==='desk')return start();wakeAudio();zs=[];bs=[];drops=[];thrown=[];nades=[];vents=[];P.x=px(MAP.start[0]);P.y=px(MAP.start[1]);P.hp=P.max;P.inv=2;cam.x=P.x;cam.y=P.y;flowKey=-1;round++;state='play';show('');newRound()};
   show('end');$('end').scrollTop=0;S.ending(k==='drive'?'desk':k);
 }
@@ -1168,14 +1161,33 @@ function show(id){for(const s of['menu','paused','over','page','end','dev',...PA
 function say(h,p='',t=2.5){$('mh').textContent=h;$('mp').textContent=p;$('msg').classList.add('on');msgT=t}
 function resetWorld(){zs=[];bs=[];ps=[];drops=[];nades=[];texts=[];rings=[];bolts=[];thrown=[];fuses=[];waves=[];open=new Set(['lobby']);power=false;for(const d of DOORS)d.open=false;for(const w of WINS)w.b=6;crate={loc:Math.random()*3|0,phase:'idle',t:0,t2:0,uses:0,gun:'pistol'};insta=twice=0;egg={dolls:[0,0,0],open:false,away:0,cool:0};P=newHero();for(const d of DOORS)d.lock=0;bossDue=false;quest=newQuest();defend=final=null;vents=[];phone={ring:0,wait:0,tick:0};bellAt=-1;walkDue=false;endCall();deal(shuffleSetup());if(!MAP.story)egg.dolls=[1,1,1];train={wait:rnd(30,18),warn:0,on:false,x:0,dir:1,n:0};check=null;releaseInput()}
 function menu(){
-  hard=false;fresh=false;save('meta',meta);state='menu';{const v=load('run',null);loadMap(v?v.map||'motel':mapsOpen()?load('map','motel'):'motel')}resetWorld();buildGrid();paintGround();P.x=px(MAP.start[0])+20;P.y=px(MAP.start[1])+18;P.a=.3;P.guns=[newGun('pump')];round=1;cam.x=P.x;cam.y=P.y-10;
-  for(let i=0;i<11;i++){const a=i/11*TAU+.3,z=mk('z',P.x+Math.cos(a)*rnd(135,95),P.y+Math.sin(a)*rnd(160,105));z.st='in';zs.push(z)}
-  const s=load('run',null);$('cont').hidden=!s;if(s)$('cont').textContent='Continue round '+s.round;if(s&&mapsOpen())$('cont').textContent+=' at '+(s.map==='station'?'Last Stop':'the motel');$('play').textContent=s?'New game':'Play';$('play').className=s?'go alt':'go';
+  hard=false;fresh=false;save('meta',meta);state='menu';{const v=load('run',null);stage(v?v.map||'motel':mapsOpen()?load('map','motel'):'motel')}
+  const s=load('run',null);$('cont').hidden=!s;if(s)$('cont').textContent='Continue round '+s.round+(mapsOpen()||s.map==='station'?' at '+(s.map==='station'?'Last Stop':'the motel'):'');
   menuLabels();show('menu');
 }
-const mapsOpen=()=>Object.keys(ends).length>0||dev.on; // any motel ending opens the second map
+/* the chosen map stands live behind the menu */
+function stage(id){
+  loadMap(id);slide(0);resetWorld();buildGrid();paintGround();P.x=px(MAP.start[0])+20;P.y=px(MAP.start[1])+18;P.a=.3;P.guns=[newGun('pump')];round=1;cam.x=P.x;cam.y=P.y-10;
+  for(let i=0;i<11;i++){const a=i/11*TAU+.3,z=mk('z',P.x+Math.cos(a)*rnd(135,95),P.y+Math.sin(a)*rnd(160,105));z.st='in';zs.push(z)}
+}
+/* swipe left or right on the main menu to change the map */
+const TOUR=['motel','station'],slide=(x,t=0)=>{cv.style.transition=t?`transform ${t}ms ease-out`:'';cv.style.transform=x?`translateX(${x}px)`:''};let swipe=null,sliding=false,swiped=0;
+function pickMap(d){
+  const to=TOUR[TOUR.indexOf(MAP.id)+d];if(sliding||state!=='menu'||curPage)return;if(!to){slide(0,calm?0:160);return}
+  const go=()=>{stage(to);if(to==='motel'||mapsOpen())save('map',to);menuLabels()};S.ui();if(calm)return go();
+  sliding=true;slide(-d*vw,170);setTimeout(()=>{sliding=false;if(state!=='menu'){slide(0);return}go();slide(d*vw);cv.offsetWidth;slide(0,230)},180);
+}
+$('mapp').onclick=()=>pickMap(-1);$('mapn').onclick=()=>pickMap(1);
+$('menu').addEventListener('pointerdown',e=>{if(!swipe&&!sliding)swipe={id:e.pointerId,x:e.clientX,y:e.clientY,on:false}});
+$('menu').addEventListener('pointermove',e=>{
+  const q=swipe;if(!q||q.id!==e.pointerId)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;if(!q.on){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){swipe=null;return}if(Math.abs(dx)<10)return;q.on=true;try{$('menu').setPointerCapture(e.pointerId)}catch{}}
+  q.dx=dx;if(!calm)slide(TOUR[TOUR.indexOf(MAP.id)-Math.sign(dx)]?dx:dx*.25);
+});
+for(const t of['pointerup','pointercancel'])$('menu').addEventListener(t,e=>{const q=swipe;if(!q||q.id!==e.pointerId)return;swipe=null;if(!q.on)return;swiped=performance.now();if(t==='pointerup'&&Math.abs(q.dx)>45)pickMap(-Math.sign(q.dx));else slide(0,calm?0:160)});
+$('menu').addEventListener('click',e=>{if(performance.now()-swiped<350){swiped=0;e.stopPropagation();e.preventDefault()}},true); // a swipe that starts on a button does not press it
+const mapsOpen=()=>Object.keys(ends).length>0||Object.keys(ends2).length>0||dev.on; // any motel ending opens the second map
 function start(s,map){
-  wakeAudio();loadMap(s?s.map||'motel':map||(MAP.id==='line'?'station':MAP.id));if(!s)save('map',MAP.id);fresh=s?!!s.fresh:load('fresh',false);resetWorld();points=500;earned=kills=0;round=1;hc={};
+  wakeAudio();slide(0);loadMap(s?s.map||'motel':map||(MAP.id==='line'?'station':MAP.id));if(!s)save('map',MAP.id);fresh=s?!!s.fresh:load('fresh',false);resetWorld();points=500;earned=kills=0;round=1;hc={};
   if(s){try{deal(s.setup||BASE);round=s.round;points=s.points;earned=s.earned;kills=s.kills;power=s.power;s.doors.forEach((o,i)=>{if(o&&DOORS[i]){DOORS[i].open=true;open.add(DOORS[i].a).add(DOORS[i].b)}});s.wins.forEach((b,i)=>{if(WINS[i])WINS[i].b=b});P.perks=s.perks.filter(k=>PERK[k]);P.guns=s.guns.filter(w=>GUN[w.k]);for(const w of P.guns){w.lv=clamp(w.lv||(w.up?3:1),1,4);if(!s.gl&&w.lv===3)w.lv=4;w.up=w.lv>1;if(w.lv<4)delete w.fx;else if(!FX[w.fx])w.fx=pickOne(fxOpen())}if(!P.guns.length)P.guns=[newGun('pistol')];P.gi=P.guns[s.gi]?s.gi:0;P.nades=s.nades;{quest={...newQuest(),...s.quest};if(s.quest?.bought===undefined)quest.bought=P.perks.length>0;if(quest.step===4&&!quest.dolls.includes(0))quest.step=5;if(quest.step===2&&quest.pages>2)quest.step=3}if(s.egg){egg.dolls=s.egg.dolls;if((egg.open=!!s.egg.open))open.add('vault')}}catch{save('run',null);return start(null,MAP.id)}}
   if(!MAP.story){egg={dolls:[1,1,1],open:false,away:0,cool:0};quest={...newQuest(),...s?.quest,step:0,dolls:[0,0,0]};if(quest.st<1&&power)quest.st=1}
   tally=s?.tally||{};cheat=!!s?.cheat||devActive();hard=s?!!s.shift:!!ends.desk&&load('shift',false);setMax();P.hp=P.max;
@@ -1374,7 +1386,7 @@ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.screen'))e.preventDefault()},{passive:false});
 for(const t of['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>{if(e.target?.id!=='code')e.preventDefault()});
 document.addEventListener('pointerup',()=>{if(ac?ac.state!=='running':state==='menu')wakeAudio()}); // browsers allow sound only after a touch
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(state==='play'&&(k===' '||k.startsWith('arrow')))e.preventDefault();if(e.repeat)return;keys.add(k);if(k==='enter'&&state==='play'){e.preventDefault();nextLine()}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(state==='play'&&(k===' '||k.startsWith('arrow')))e.preventDefault();if(e.repeat)return;keys.add(k);if(state==='menu'&&!curPage&&k.startsWith('arrow')){if(k==='arrowleft')pickMap(-1);if(k==='arrowright')pickMap(1)}if(k==='enter'&&state==='play'){e.preventDefault();nextLine()}
   if(k==='r')reload();if(k==='q')swap();if(k==='g')throwNade();if(k==='v'||(k===' '&&state==='play'))knife();if(k==='e'||k==='f')useDown();if(k==='p'||k==='escape')curPage?k==='escape'&&closePage():state==='play'?pause():state==='paused'&&$('page').hidden&&$('dev').hidden&&resume()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);if(k==='e'||k==='f')useHeld=false});addEventListener('blur',()=>{keys.clear();useHeld=false});
 function moveVec(){
@@ -1387,7 +1399,7 @@ function pause(){if(state!=='play')return;state='paused';releaseInput();saveRun(
 function resume(){wakeAudio();state='play';$('paused').hidden=true}
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));document.querySelectorAll('.back').forEach(b=>b.onclick=closePage);$('tospend').onclick=()=>openPage('skills');$('restore').onclick=restoreCode;$('respec').onclick=()=>{meta.skills={};save('meta',meta);S.ui();drawSkills()};
 $('copy').onclick=async()=>{const c=makeCode();try{await navigator.clipboard.writeText(c);$('bmsg').textContent='Copied. Paste it somewhere safe, such as Notes.'}catch{$('code').value=c;$('code').focus();$('code').select();$('bmsg').textContent='Your code is in the box. Copy it from there.'}};
-press('devb',()=>openDev(true));$('devback').onclick=()=>closeDev();$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('skip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipCall()});$('skip').onclick=skipCall;$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('again').onclick=()=>start();$('play').onclick=()=>mapsOpen()?openPage('maps'):start(null,'motel');$('cont').onclick=()=>start(load('run',null));
+press('devb',()=>openDev(true));$('devback').onclick=()=>closeDev();$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('skip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipCall()});$('skip').onclick=skipCall;$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('again').onclick=()=>start();$('play').onclick=()=>start(null,MAP.id);$('cont').onclick=()=>start(load('run',null));
 $('bye').onclick=menu;
 const SETS={snd:[()=>!muted,()=>{muted=!muted;save('mute',muted);wakeAudio();S.ui()}],music:[()=>musicOn,()=>{musicOn=!musicOn;save('music',musicOn);wakeAudio();music()}],auto:[()=>autoFire,()=>{autoFire=!autoFire;save('auto',autoFire)}],devset:[()=>dev.on,()=>{dev.on=!dev.on;save('dev',dev.on);if(!dev.on)dev.god=dev.ammo=dev.kill=dev.freeze=false;hud()}],
   shift:[()=>load('shift',false),()=>save('shift',!load('shift',false))],fresh:[()=>load('fresh',false),()=>save('fresh',!load('fresh',false))]};
