@@ -506,6 +506,8 @@ function stationSigns(c,t){
 /* the stranded carriage, seen from the live track */
 function carriageSide(c,x,X,Y){box(c,'#294a45',X,Y-4,T,48);box(c,'#d8c9a4',X,Y+26,T,5);box(c,'#152624',X+7,Y+4,30,18,3);if(x%3===0)box(c,'#e0a83a55',X+9,Y+6,26,14,2);box(c,'#120d0c',X,Y+40,T,4)}
 let open=new Set(['lobby']),power=false;
+/* how much floor a piece of furniture really covers: [gap at its left and right, depth]; its foot is 38 px into the tile */
+const FOOT={bench:[3,16],seats:[3,22],pillar:[7,20],turn:[12,24],tree:[14,14],plant:[9,18],booth:[3,24],sofa:[3,26],news:[3,26],cart:[3,20]},solid=new Map();
 function buildGrid(){
   grid.fill(0);const f=(x,y,v)=>grid[at(x,y)]=v;
   for(const k in ROOMS){const[x,y,w,h]=ROOMS[k];for(let j=0;j<h;j++)for(let i=0;i<w;i++)f(x+i,y+j,FLOOR)}
@@ -518,11 +520,20 @@ function buildGrid(){
   for(const s of SPOTS)if(s.tx!==undefined)for(let i=0;i<(s.n||1);i++)f(s.tx+i,s.ty,LOW);
   for(const b of BOX)for(let i=0;i<2;i++)f(b.tx+i,b.ty,LOW);
   flowKey=keyW=-1;
+  // open sides follow the drawing; a side against a wall or other furniture stays closed, so nobody slips in behind
+  solid.clear();for(const p of PROPS){const[e,d]=FOOT[p.k]||[3,30];for(let i=0;i<p.n;i++){const c=at(p.tx+i,p.ty),x=(c%GW)*T,y=(c/GW|0)*T,o=q=>grid[c+q]===FLOOR;solid.set(c,[x+(!i&&o(-1)?e:0),y+(o(-GW)?36-d:0),x+T-(i===p.n-1&&o(1)?e:0),y+(o(GW)?36:T)])}}
 }
 /* distance-to-player field that every zombie walks down */
 const flow=new Int16Array(GW*GH),fq=new Int32Array(GW*GH);let flowKey=-1;
+/* someone squeezed against furniture stands on its tile: paths must lead to the open floor on that same side */
+function floorAt(x,y){
+  const tx=x/T|0,ty=y/T|0,c=ty*GW+tx;if(grid[c]!==LOW)return c;const l=x-tx*T,t=y-ty*T;
+  let b=c,d=1e9;for(const[q,e]of[[-1,l],[1,T-l],[-GW,t],[GW,T-t]])if(grid[c+q]===FLOOR&&e<d){d=e;b=c+q}return b;
+}
+/* no furniture on the straight line */
+function clearTo(x,y,x2,y2){const n=Math.ceil(hyp(x2-x,y2-y)/6);for(let i=1;i<n;i++){const a=x+(x2-x)*i/n,b=y+(y2-y)*i/n,q=solid.get((b/T|0)*GW+(a/T|0));if(q&&a>q[0]&&a<q[2]&&b>q[1]&&b<q[3])return false}return true}
 function reflow(){
-  const o=egg.away>0?GATE:P,s=(o.y/T|0)*GW+(o.x/T|0);if(s===flowKey)return;flowKey=s;field(flow,s);
+  const o=egg.away>0?GATE:P,s=floorAt(o.x,o.y);if(s===flowKey)return;flowKey=s;field(flow,s);
 }
 function field(to,s){
   to.fill(9999);to[s]=0;let a=0,b=0;fq[b++]=s;
@@ -534,9 +545,9 @@ const stops=(x,y)=>{const t=tileAt(x,y);return t===0||t===WALL||t===DOOR};
 function sees(x,y,x2,y2){const n=Math.ceil(hyp(x2-x,y2-y)/12);for(let i=1;i<n;i++){const t=tileAt(x+(x2-x)*i/n,y+(y2-y)*i/n);if(t===WALL||t===DOOR)return false}return true}
 function collide(o,r){
   const x0=(o.x-r)/T|0,x1=(o.x+r)/T|0,y0=(o.y-r)/T|0,y1=(o.y+r)/T|0;
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y*GW+x]===FLOOR)continue;
-    const cx=clamp(o.x,x*T,x*T+T),cy=clamp(o.y,y*T,y*T+T),dx=o.x-cx,dy=o.y-cy,d=hyp(dx,dy);if(d>=r)continue;
-    if(d>0){o.x=cx+dx/d*r;o.y=cy+dy/d*r}else{const l=o.x-x*T,t=o.y-y*T,m=Math.min(l,T-l,t,T-t);if(m===l)o.x=x*T-r;else if(m===T-l)o.x=x*T+T+r;else if(m===t)o.y=y*T-r;else o.y=y*T+T+r}}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=y*GW+x;if(grid[c]===FLOOR)continue;
+    const b=grid[c]===LOW&&solid.get(c),l=b?b[0]:x*T,t=b?b[1]:y*T,e=b?b[2]:x*T+T,f=b?b[3]:y*T+T,cx=clamp(o.x,l,e),cy=clamp(o.y,t,f),dx=o.x-cx,dy=o.y-cy,d=hyp(dx,dy);if(d>=r)continue;
+    if(d>0){o.x=cx+dx/d*r;o.y=cy+dy/d*r}else{const m=Math.min(o.x-l,e-o.x,o.y-t,f-o.y);if(m===o.x-l)o.x=l-r;else if(m===e-o.x)o.x=e+r;else if(m===o.y-t)o.y=t-r;else o.y=f+r}}
 }
 
 /* ---------- Static art, painted once ---------- */
@@ -926,7 +937,7 @@ function walkerStep(z,d,dt){
   if(z.nx===undefined&&(z.listen-=dt)<=0){const q=spotNear(3,12);if(q){[z.nx,z.ny]=q;z.loud=0;z.deaf=0}}
   let dx=0,dy=0,sp=0;
   if(z.nx!==undefined){let tx=z.nx,ty=z.ny;if(hyp(tx-z.x,ty-z.y)<24){z.nx=undefined;z.listen=1.4;z.loud=0}
-    else{if(!straight(z.x,z.y,tx,ty,r*.8)){const s=(ty/T|0)*GW+(tx/T|0);if(s!==keyW){keyW=s;field(flowW,s)}const c=(z.y/T|0)*GW+(z.x/T|0);let bn=-1,bv=flowW[c];for(const q of[1,-1,GW,-GW])if(grid[c+q]===FLOOR&&flowW[c+q]<bv){bv=flowW[c+q];bn=c+q}if(bn>=0){tx=(bn%GW+.5)*T;ty=((bn/GW|0)+.5)*T}else z.nx=undefined}
+    else{if(!straight(z.x,z.y,tx,ty,r*.8)){const s=floorAt(tx,ty);if(s!==keyW){keyW=s;field(flowW,s)}const c=(z.y/T|0)*GW+(z.x/T|0);let bn=-1,bv=flowW[c];for(const q of[1,-1,GW,-GW])if(grid[c+q]===FLOOR&&flowW[c+q]<bv){bv=flowW[c+q];bn=c+q}if(bn>=0){tx=(bn%GW+.5)*T;ty=((bn/GW|0)+.5)*T}else z.nx=undefined}
       dx=tx-z.x;dy=ty-z.y;const l=hyp(dx,dy)||1;dx/=l;dy/=l;sp=z.loud>0?z.sp*2:z.sp}}
   // he charges at the place of the last loud noise, more often once he is hurt
   z.chT-=dt;
@@ -1545,7 +1556,7 @@ function update(dt){
       else{z.tm-=dt*(z.sp>80?1.5:1);const q=1-Math.max(0,z.tm);z.x=z.fx+(w.x+w.dx*T*.95-z.fx)*q;z.y=z.fy+(w.y+w.dy*T*.95-z.fy)*q;if(z.tm<=0)z.st='in'}
     }else{
       let tx=p.x,ty=p.y;
-      if(d>60&&!(d<300&&straight(z.x,z.y,p.x,p.y,r*.8))){ // walk down the distance field
+      if((d>60||!clearTo(z.x,z.y,p.x,p.y))&&!(d<300&&straight(z.x,z.y,p.x,p.y,r*.8))){ // walk down the distance field
         const cx=z.x/T|0,cy=z.y/T|0,c=cy*GW+cx;let bn=-1,bv=flow[c]===9999?9999:flow[c];for(const q of[1,-1,GW,-GW]){if(grid[c+q]===FLOOR&&flow[c+q]<bv){bv=flow[c+q];bn=c+q}}
         if(bn>=0){tx=(bn%GW+.5)*T;ty=((bn/GW|0)+.5)*T;const off=(z.v%5-2)*3;if(Math.abs(tx-z.x)>Math.abs(ty-z.y))ty+=off;else tx+=off}}
       let dx=tx-z.x,dy=ty-z.y;const l=hyp(dx,dy)||1;dx/=l;dy/=l;if(Math.abs(p.x-z.x)>6)z.face=p.x<z.x?-1:1;
@@ -1684,7 +1695,7 @@ function frame(now){
 resize();menu();requestAnimationFrame(frame);
 // chalk and signs use web fonts, so repaint once they arrive
 document.fonts?.load('20px "Rubik Dirt"').then(()=>{if(state==='menu')paintGround()}).catch(()=>{});
-window.deadVacancy={spawn,pool,kind,gunShape,mk,spawnWalker,startLine,enterCar,noise,MAPS,loadMap,TRK,checkTickets,trainTick,start,get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,fresh,meta,tally,maxNades:maxNades(),lvl:lvl(),free:free(),dev,cheat,best,quest,phone,call,PHONE,bellAt,restT,fuses,waves,setup,aim,bs,thrown,pools,train,check,MAP,ends2,walkDue,LAST:{CAB,MOTOR,SUIT,FUSES,RAIL,BRAKE,SEAT},PROPS,ROOMS,LAMPS,grid,GW,OFF}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf,giveGun,sfx,S,SFX,bank,get song(){return song_},get ac(){return ac},newGun,need,MNEED,GIFT,magOf,resOf,crateCost,PERK,GUN,UNLOCKS,proc,stun,owned,crateGuns,blast,pay}; // for automated tests
+window.deadVacancy={collide,solid,update,spawn,pool,kind,gunShape,mk,spawnWalker,startLine,enterCar,noise,MAPS,loadMap,TRK,checkTickets,trainTick,start,get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,fresh,meta,tally,maxNades:maxNades(),lvl:lvl(),free:free(),dev,cheat,best,quest,phone,call,PHONE,bellAt,restT,fuses,waves,setup,aim,bs,thrown,pools,train,check,MAP,ends2,walkDue,LAST:{CAB,MOTOR,SUIT,FUSES,RAIL,BRAKE,SEAT},PROPS,ROOMS,LAMPS,grid,GW,OFF}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf,giveGun,sfx,S,SFX,bank,get song(){return song_},get ac(){return ac},newGun,need,MNEED,GIFT,magOf,resOf,crateCost,PERK,GUN,UNLOCKS,proc,stun,owned,crateGuns,blast,pay}; // for automated tests
 // offline support when hosted on its own site; ignored inside embedded viewers
 if('serviceWorker'in navigator&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
