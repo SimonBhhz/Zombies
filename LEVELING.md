@@ -16,6 +16,7 @@ Progress that stays between runs. Everything in this plan is in the game. Number
 | Kill a zombie | 10 |
 | Finish a round | 50 |
 | Beat the Night Manager | 500 |
+| Finish a challenge | 600 to 1,500, half when repeated |
 | Finish a story act (first time) | 750 |
 | Reach an ending (first time each) | 2,500 |
 
@@ -132,7 +133,7 @@ New guns join the mystery crate. New perks join the machines.
 
 ## 5. Screens
 
-- **Main menu:** Play, plus one page each for Level, Skill tree and Weapon mastery. These cannot be opened during a run.
+- **Main menu:** Play, plus one page each for Level, Skill tree, Weapon mastery and Challenges. These cannot be opened during a run.
 - **Settings:** switches and controls, from the main menu or the pause menu.
 - **Pause menu:** Resume, Settings and Back to menu.
 - **During a run:** a small line when you level up or a gun ranks up. Nothing pauses the action.

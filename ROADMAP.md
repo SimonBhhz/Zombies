@@ -10,6 +10,9 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 - Traps: price (1,000), running time (20 seconds) and damage to the player.
 - Skill paths: does one of each pair always win?
 - The Track Walker, spitters and the 12:12.
+- Challenges: how hard they are and what they pay (600 to 1,500 XP).
+- Radio, fire bottles, shield (400 damage), turret (45 seconds) and the two crafted guns.
+- Boss songs: loud enough, but never over the shots?
 - Speed of the level and weapon animation after a run.
 - Smoothness and battery use in late rounds.
 
@@ -19,25 +22,7 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 - Adjustable controls: button size, left-handed layout, aim help on or off.
 - Vibration is not planned: iPhone browsers offer no dependable way to do it.
 
-## Step 3: Challenges (M)
-
-- Three goals to choose from before each run, such as "no perks until round 8" or "50 knife kills".
-- They pay XP. Ten finished challenges open a new coat.
-- A page on the main menu shows which ones are done.
-
-## Step 4: Throwables (S)
-
-- Wind-up radio: lures zombies for a few seconds.
-- Fire bottle: leaves a burning patch.
-- Both come from the mystery crate and take the grenade slot.
-
-## Step 5: Things to build (M)
-
-- Three parts are hidden in a different place each run and are put together at a workbench.
-- Start with a shield for the back, then a small turret.
-- Last, one crafted special weapon per map.
-
-## Step 6: Third map (L)
+## Step 3: Third map (L)
 
 - New place, boss, trap and story, with two endings that close the story of all three maps.
 - Agree on setting, story and boss first, then build in this order: map, boss, story, final fight.
@@ -49,4 +34,4 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 
 ## Done
 
-Two maps with bosses, full stories and five endings; levels, skill tree, skill paths and weapon mastery (see LEVELING.md); forge levels and effects; traps; special rounds; crawlers, sprinters and spitters; edge arrows, goal line and gun pictures; progress animation after a run; developer menu; backup code; home screen app files.
+Two maps with bosses, full stories and five endings; levels, skill tree, skill paths and weapon mastery (see LEVELING.md); forge levels and effects; traps; special rounds; crawlers, sprinters and spitters; edge arrows, goal line and gun pictures; progress animation after a run; challenges; radios and fire bottles; workbench with shield, turret and two crafted guns; two boss songs; developer menu; backup code; home screen app files.

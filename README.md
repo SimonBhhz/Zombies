@@ -1,6 +1,6 @@
 # Dead Vacancy
 
-A 2D round-based zombie survival game for phones, set in a roadside motel. Plain HTML, canvas and JavaScript: no build step, no dependencies. All art and sound is original and generated in code. The menu plays "No Vacancy", an original slow guitar piece (Settings, Menu music). Sounds are modelled from pressure waves, struck resonances and a simulated throat, computed once at startup, then played with distance, direction and room echo.
+A 2D round-based zombie survival game for phones, set in a roadside motel. Plain HTML, canvas and JavaScript: no build step, no dependencies. All art and sound is original and generated in code. The menu plays "No Vacancy", a slow guitar piece. The boss of each map has a song of his own: "Checkout Time" (Night Manager) and "The 12:12 Does Not Stop" (Conductor and train fight). Settings, Music turns all three off. Sounds are modelled from pressure waves, struck resonances and a simulated throat, computed once at startup, then played with distance, direction and room echo.
 
 Everything is in `index.html`. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
@@ -26,6 +26,19 @@ Earn points from hits, kills and window repairs. Spend them on doors, wall guns,
 
 Electric traps need the power and an open doorway.
 
+**Throwables** come from the mystery crate and use the grenade button until they run out. A max ammo refills them and each round adds one.
+
+- Wind-up radio: zombies gather round it for about seven seconds, then it bursts. Bosses ignore it.
+- Fire bottle: leaves a patch that burns zombies for eight seconds. It does not hurt you.
+
+**Workbench:** it stands in the garage (motel) and the staff room (Last Stop). Three glinting parts are hidden in different rooms, in new places each run. Bring them to the bench to build, in this order:
+
+1. A shield that covers your back until it has taken 400 damage. Repairs cost 500 points.
+2. A turret that runs for 45 seconds. Another one costs 1,500. Its kills pay no points.
+3. The gun of that map: the vacuum cleaner (motel) pulls a crowd in and grinds it up; the third rail (Last Stop) shoots through everything in line.
+
+**Challenges:** before each run you can pick one of three goals, such as 50 knife kills or round 8 without a perk. It pays 600 to 1,500 XP, half of that when repeated. Ten different ones open the Night porter coat. The Challenges page in the main menu lists all 16.
+
 **On screen:** the next story step appears for a few seconds when it changes and at the start of each round. Arrows at the edge point to bosses, spitters and the last zombies of a round. A damaged window always comes before a switch or shop that is further away. Your guns are pictured in the top corner.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
@@ -41,7 +54,7 @@ Progress is stored on the device, separately for each place the game runs. Use t
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. From 8 points in a branch you also choose one of two paths there. After a run, the level bar fills up and shows what each new level unlocked, then the same for every gun you used. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. From 8 points in a branch you also choose one of two paths there. After a run, the level bar fills up and shows what each new level unlocked, then the same for every gun you used. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree, Weapon mastery and Challenges pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Second map: Last Stop
 
