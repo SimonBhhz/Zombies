@@ -13,9 +13,18 @@ Everything is in `index.html`. To run it locally: `python3 -m http.server`, then
 | Reload, swap, grenade | Round buttons; tap the ammo counter to swap | R, Q, G |
 | Pause | Pause button | P |
 
-Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The Night Manager comes every tenth round: he charges, throws keys, chains doors shut, and slips away three times to call more zombies. Beating him drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round.
+Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Hounds come every sixth round, starting with round 5. The Night Manager comes every tenth round: he charges, throws keys, chains doors shut, and slips away three times to call more zombies. Beating him drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round and whenever you pause, leave or buy something.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
+
+## Install on an iPhone
+
+1. In the repository's Settings, open Pages, choose "Deploy from a branch", pick the branch and the `/ (root)` folder, and save.
+2. After a minute or two, open the address shown there in Safari.
+3. Tap Share, then "Add to Home Screen".
+4. Open the game once from the home screen while online. After that it also starts offline.
+
+Progress is stored on the device, separately for each place the game runs. Use the backup code to move levels, skills and mastery.
 
 ## Levels and skills
 
