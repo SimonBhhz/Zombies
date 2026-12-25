@@ -10,11 +10,9 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 ## 2. Tougher enemies
 
 - Crawlers and spitters (M): crawlers leave gas, spitters attack from range.
-- Special rounds (S): fog, blackout, and a round where every zombie sprints.
 
 ## 3. New toys
 
-- Traps (M): pay to switch on an electric doorway or a runaway laundry machine.
 - Throwables (S): a wind-up radio that lures zombies, and fire bottles.
 - Buildables (M): find parts for a shield, a turret and a crafted wonder weapon.
 
@@ -30,8 +28,8 @@ Effort: S is one small change, M is several connected changes, L needs a new sys
 
 ## Suggested order
 
-Traps, special rounds, challenges, then a third map.
+Challenges, then a third map.
 
 ## Done
 
-The Night Manager, forge effects, random map setup, three weapon levels and the whole story with three endings (see STORY.md). The second map Last Stop with trains, the Conductor, the Track Walker, its story, the final fight on the 12:12 and two endings.
+Traps, special rounds, skill paths, edge arrows, the Night Manager, forge effects, random map setup, three weapon levels and the whole story with three endings (see STORY.md). The second map Last Stop with trains, the Conductor, the Track Walker, its story, the final fight on the 12:12 and two endings.

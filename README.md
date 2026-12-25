@@ -13,7 +13,20 @@ Everything is in `index.html`. To run it locally: `python3 -m http.server`, then
 | Reload, swap, grenade | Round buttons; tap the ammo counter to swap | R, Q, G |
 | Pause | Pause button | P |
 
-Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Crawlers join in round 4 and slip through half-boarded windows, sprinters in round 6 run fast until they are out of breath, and spitters in round 8 keep their distance and spit acid that leaves a puddle. Hounds come every sixth round, starting with round 5. The Night Manager comes every tenth round: he charges, throws keys, chains doors shut, and slips away three times to call more zombies. Beating him drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round and whenever you pause, leave or buy something.
+Earn points from hits, kills and window repairs. Spend them on doors, wall guns, the mystery crate, and perks. Zombie health rises every round: 150 in round 1, 100 more each round to round 9, then 10% a round. The power switch is in the boiler room. Crawlers join in round 4 and slip through half-boarded windows, sprinters in round 6 run fast until they are out of breath, and spitters in round 8 keep their distance and spit acid that leaves a puddle. Hounds come every sixth round, starting with round 5. Every sixth round from round 8, except boss rounds, has a twist: fog (you see and hit only what is close), a blackout (only your torch) or rush hour (sprinters only). The last zombie of such a round leaves a max ammo. The Night Manager comes every tenth round: he charges, throws keys, chains doors shut, and slips away three times to call more zombies. Beating him drops a free perk. Perk machines, wall guns and dolls move each run; Second Breath and the two starter guns stay in the lobby. The run is saved at the start of each round and whenever you pause, leave or buy something.
+
+**Traps** cost 1,000 points. Zombies they kill pay nothing, and the current also hurts you.
+
+| Map | Trap | Switch |
+| --- | --- | --- |
+| Motel | Electric doorway to the guest rooms, 20 seconds | Lobby |
+| Motel | Electric doorway to the diner, 20 seconds | Storeroom |
+| Last Stop | Electric turnstiles, 20 seconds | Ticket hall |
+| Last Stop | Signal lever that calls the 12:12 | Platform 1 |
+
+Electric traps need the power and an open doorway.
+
+**On screen:** the next story step appears for a few seconds when it changes and at the start of each round. Arrows at the edge point to bosses, spitters and the last zombies of a round. Your guns are pictured in the top corner.
 
 `manifest.webmanifest`, `sw.js` and the icons let it install to the home screen and work offline when hosted on any HTTPS site, such as GitHub Pages.
 
@@ -28,7 +41,7 @@ Progress is stored on the device, separately for each place the game runs. Use t
 
 ## Levels and skills
 
-Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
+Kills, rounds, the Night Manager and the story give XP that stays between runs. Each level gives a skill point to spend on a skill tree with three branches (Survivor, Fighter, Handyman) on the Skill tree page. From 8 points in a branch you also choose one of two paths there. Kills with a gun raise its weapon mastery rank, which adds damage, ammo and attachments. The Level, Skill tree and Weapon mastery pages open from the main menu only. There are 50 levels and 30 mastery ranks. Levels also unlock six guns, five perks, a poison effect and, at level 50, a new contract that starts you over with a lasting bonus. A backup code moves progress to another browser. See LEVELING.md.
 
 ## Second map: Last Stop
 

@@ -6,7 +6,7 @@ Progress that stays between runs. Everything in this plan is in the game. Number
 
 - You always gain something, even from a bad run.
 - Every gun and perk in the game today stays available from the start. Levels only add to them.
-- Permanent bonuses stay small (about 25% at most), so rounds remain dangerous.
+- Permanent bonuses stay small (about 25% at most), so rounds remain dangerous. Paths are stronger, but each one also takes something away.
 - Forge levels 1 to 4 still reset each run. The permanent gun levels are called **mastery** to keep the two apart.
 
 ## 1. Character level (1 to 50)
@@ -65,6 +65,19 @@ The skills form a tree. Your level is the trunk, and each category is a branch. 
 | Handyman | Lucky finds (needs 10) | Power-ups drop 10% more often | 5 |
 | Handyman | Bulk discount (needs 10) | Perks cost 4% less | 5 |
 | Handyman | Thick planks (needs 16) | Zombies need twice as long to tear down boards | 1 |
+
+### Paths: one or the other
+
+With 8 points in a branch you can pick one of its two paths, at the bottom of the Skill tree page. A path costs no points and can be switched for free between games. It stops working if a reset takes the branch below 8 points, and comes back when you reach 8 again.
+
+| Branch | Path | Gives | Takes |
+| --- | --- | --- | --- |
+| Survivor | Iron wall | 60 more health | 10% slower |
+| Survivor | Slippery | 15% faster | 30 less health |
+| Fighter | Heavy rounds | 30% more gun damage | Reloading takes 30% longer |
+| Fighter | Close quarters | Triple knife damage and more reach | 15% less gun damage |
+| Handyman | Electrician | Traps cost half and run 30 seconds | Doors cost 20% more |
+| Handyman | Scavenger | Power-ups drop twice as often | 15% fewer points for kills |
 
 ## 3. Weapon mastery (rank 1 to 30 for each gun)
 
