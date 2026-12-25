@@ -38,6 +38,7 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - The Conductor comes every tenth round. He marks a spot: stand on it before the time runs out, or he takes one of your perks. While he is alive, passing trains drop off more zombies.
 - The power switch is on platform 2 and the forge stands in the workshop, without a portal.
 - The flooded tunnel slows everyone down.
+- Switching on the power starts the station's story, with a final fight and two endings; see STORY.md.
 
 ## Developer menu
 

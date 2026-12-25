@@ -57,6 +57,31 @@ The phone rings only in the break after a round. The next round waits until the 
 
 ## Last Stop (second map)
 
-The furnace tunnel was a railway line. Guests who were burned out of the book got a ticket here, and the trains take them to the head office. Dot speaks through the loudspeakers.
+The furnace tunnel was a railway line. Guests who were burned out of the book got a ticket here, supposedly to the head office. There is no head office: the line is a loop, and the 12:12 burns names to keep going. Dot speaks through the loudspeakers, only in the break between rounds.
 
-Built: her opening announcement, the trains, the Conductor. Planned: repair the stranded train to follow the names to the end of the line, meet the Track Walker, fight the 12:12 and find an ending.
+1. **Power.** Switch it on at platform 2. Dot's first announcement follows after the round.
+2. **Three parts for the green carriage,** in any order. Each comes with old tickets to read.
+   - Fuse: feel around at the four glimmering spots in the flooded tunnel. Wrong spots wake zombies.
+   - Headlamp: carry the iron suitcase from the shops to the rails and let the 12:12 break it open.
+   - Brake handle: beat the Track Walker. He is blind and walks to the last sound he heard. Grenades distract him for three seconds, and a passing train takes 40% of his health.
+3. **The motor.** Fit the parts at the front of the carriage and hold the circle for 45 seconds. The passengers appear.
+4. **The signal key.** After Dot's second announcement the Conductor comes in the next round and drops it.
+5. **Depart.** The final fight runs through the 12:12, on a map of its own.
+
+### The 12:12
+
+| Carriage | Goal | Danger |
+| --- | --- | --- |
+| Luggage car | Two red lamps | The train brakes and throws everyone forward |
+| Dining car | Two red lamps | Steam |
+| Sleeping car | The Conductor | Ticket checks |
+| The engine | The fire, only while its door is open | Braking, steam and flying embers |
+
+Dying here does not erase the run. Continue puts the player back at the station.
+
+### Endings
+
+- **End of the line:** pull the emergency brake.
+- **Right on time:** take the driver's seat.
+
+After either ending the player can stay for the high score.
