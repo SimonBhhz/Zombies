@@ -815,7 +815,7 @@ const TICKETS=[
   [['The Conductor','Boarded in 1931. Name withheld.','Asked to see the driver. There is no driver.'],['Lost property','One iron suitcase. Do not open.','It was packed from the inside.']],
   [['Walter Finch, track walker','Sent into the tunnel in 1952 to look for a noise.','Still looking.'],['You','From: room 12. To: head office. Seat 12, reserved.','We noticed you are travelling without a ticket.']]];
 const CAB={x:px(32.3),y:px(9)-4},MOTOR={n:'The motor',x:px(29.5),y:px(10)},SUIT={x:px(33),y:px(28)},FUSES=[[2,5],[5,8],[1,10],[5,10]].map(([x,y])=>({x:px(x),y:px(y)}));
-const RAIL=(TRK.y0+TRK.y1)/2,BRAKE={x:px(46.5),y:px(14)+12},SEAT={x:px(49.4),y:px(17)+8},CARS=['Luggage car','Dining car','Sleeping car','The engine'],CARHP=[20,24,24,44],ends2=load('ends-station',{});
+const RAIL=(TRK.y0+TRK.y1)/2,BRAKE={x:px(46.5),y:px(14)+12},SEAT={x:px(49.4),y:px(17)+8},CARS=['Luggage car','Dining car','Sleeping car','The engine'],CARHP=[20,24,24,22],ends2=load('ends-station',{});
 const onLast=()=>MAP.id==='station',homeOf=i=>i===3?MOTOR:HOMES[i],annDue=()=>onLast()&&(quest.st===1||quest.st===3),partsLeft=()=>quest.parts.filter(q=>!q).length;
 const goal2=()=>['Turn on the power on platform 2. You get there through the green carriage or the flooded tunnel.','Dot has news for you when the round is over.',
   partsLeft()?'Find what the green carriage is missing: '+['the fuse in the flooded tunnel',['the headlamp: fetch the iron suitcase from the shops','the headlamp: put the suitcase on the rails','the headlamp: wait for the 12:12 to open the suitcase','the headlamp: it is lying on the rails'][quest.suit],'the brake handle of the Track Walker'].filter((_,i)=>!quest.parts[i]).join(', ')+'.':'Fit the parts at the front of the green carriage.',
@@ -892,10 +892,10 @@ function enterCar(i){
   const f=final,lamp=(x,y,h,cap,o)=>{const z=mk('flame',px(x),px(y));Object.assign(z,{core:true,hp:zHp()*h,max:zHp()*h,cap,n:'',...o});zs.push(z)};f.car=i;f.open=false;f.sp=2.5;f.vt=4;f.jolt=7;
   if(i===0){lamp(10,15,10,.02);lamp(8,18,10,.02)}else if(i===1){lamp(21,16,12,.02);lamp(24,14,12,.02)}
   else if(i===2){const z=mk('boss',px(35),px(16));z.hp=z.max=zHp()*24;Object.assign(z,{lockT:4,chT:2,keyT:4,wind:0,rush:0,phase:1,again:0,stay:true,hitC:1});zs.push(z);shake=12;S.roar(z);rings.push({x:z.x,y:z.y,r:100,l:.35,c:RED})}
-  else{lamp(49,15.6,44,.0125,{big:true,shield:true});f.door=2}
+  else{lamp(49,15.6,22,.025,{big:true,shield:true});f.door=2}
   if(i)say(CARS[i],['','Red lamps again. Watch the steam.','The Conductor would like a word about your ticket.','Shoot the fire while its door is open.'][i],3.5);
 }
-const lineHp=()=>{const f=final,now=zs.reduce((n,z)=>n+(!z.dead&&(z.core||z.stay)?z.hp:0),0)/zHp();return(now+CARHP.slice(f.car+1).reduce((a,b)=>a+b,0))/112};
+const lineHp=()=>{const f=final,now=zs.reduce((n,z)=>n+(!z.dead&&(z.core||z.stay)?z.hp:0),0)/zHp();return(now+CARHP.slice(f.car+1).reduce((a,b)=>a+b,0))/90};
 function ventTick(dt){
   const f=final;for(const v of vents){const was=v.t;v.t+=dt;if(was<0&&v.t>=0){shake=Math.max(shake,8);S.boom()}if(v.t>0&&P.x>v.x-6&&P.x<v.x+3.25*T+6){hurtP(f.line?35:45);if(state!=='play')return}}vents=vents.filter(v=>v.t<1.4);
 }
