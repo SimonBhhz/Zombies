@@ -839,7 +839,7 @@ for(const q of[2,4,6,8])GIFT[q]='3% more damage';for(const q of[12,14,16,18,22,2
 const gunRank=k=>rankOf(meta.guns[k]?.n||0),mr=k=>fresh?1:gunRank(k),att=(k,a)=>!fresh&&!!meta.guns[k]?.a.includes(a),slots=k=>slotsAt(gunRank(k)),rangeOf=k=>GUN[k].range*(att(k,'range')?1.2:1);
 let shooter=null; // gun that is dealing damage right now
 function gunKill(k){
-  if(cheat)return;const m=meta.guns[k]||(meta.guns[k]={n:0,a:[],f:''}),was=rankOf(m.n),g=earnedNow().guns;if(m.n<TOPKILLS)g[k]=(g[k]||0)+1;m.n=Math.min(TOPKILLS,m.n+1);const now=rankOf(m.n);if(now===was)return;
+  if(noXp())return;const m=meta.guns[k]||(meta.guns[k]={n:0,a:[],f:''}),was=rankOf(m.n),g=earnedNow().guns;if(m.n<TOPKILLS)g[k]=(g[k]||0)+1;m.n=Math.min(TOPKILLS,m.n+1);const now=rankOf(m.n);if(now===was)return;
   tally.ranks=(tally.ranks||0)+1;save('meta',meta);S.perk();toast(`${GUN[k].n}: rank ${now}`+(slotsAt(now)>slotsAt(was)?'. Choose an attachment in the main menu.':now===7?'. Choose a forge effect in the main menu.':'. '+GIFT[now]+'.'));
 }
 /* gun levels: 1 normal, 2 more damage and ammo, 3 more again, 4 adds an effect */
@@ -860,7 +860,7 @@ const LEAVES=[
 const HOMES=[{n:'Ada',x:px(3.5),y:px(14)+16,t:'Lay Ada\'s doll on her bed',g:'Your guns do 15% more damage.',l:['I only asked who was hammering at three in the morning.','It was him, boarding up my door. Here, take my temper. I\'m done with it.']},
   {n:'June',x:px(3),y:px(25)+16,t:'Put June\'s doll in machine 3',g:'You start healing twice as soon.',l:['I hid in machine three. Clever, I thought. Then he found a coin.','Take this. Everything comes out in the wash.']},
   {n:'Wren',x:px(26.5),y:px(13)+16,t:'Sit Wren\'s doll in her booth',g:'You have 50 more health.',l:['Two days under this table, and he only found me because of the crumbs.','Worth it. Finish the slice for me?']}];
-const LECT={x:px(7),y:px(3)+10},ABOOK={x:px(42),y:px(11)},NEAR=170;const dev={on:load('dev',false),god:false,ammo:false,kill:false,freeze:false};let cheat=false,devQuick=false,defend=null,final=null,vents=[],hard=false;
+const LECT={x:px(7),y:px(3)+10},ABOOK={x:px(42),y:px(11)},NEAR=170;const dev={on:load('dev',false),god:false,ammo:false,kill:false,freeze:false,xp:load('devxp',false)};let cheat=false,devQuick=false,defend=null,final=null,vents=[],hard=false;
 const newQuest=()=>({step:0,pages:0,dolls:[0,0,0],bought:false,st:0,parts:[0,0,0],suit:0,sx:0,fz:Math.random()*4|0,looked:[]}),ends=load('ends',{});
 /* step: 0 not started, 1 first call, 2 hunting pages, 3 second call, 4 act finished */
 let quest=newQuest(),phone={ring:0,wait:0,tick:0},call=null,bellAt=-1,leaf=0,leafEnd=null;
@@ -1118,12 +1118,14 @@ function cleanMeta(o){
 const lvl=()=>levelOf(meta.xp),free=()=>lvl()-1-spent(meta.skills),sk=k=>fresh?0:meta.skills[k]||0,frac=()=>{const l=lvl();return l>=MAXLV?1:(meta.xp-need(l))/(need(l+1)-need(l))};
 const maxNades=()=>4+2*sk('pockets'),crateCost=()=>owned('card')?700:950,perkCost=k=>Math.round(k.cost*(1-.04*sk('shop'))/10)*10,doorCost=d=>Math.round(d.cost*(sk('hag')?.8:1)*(pt('elec')?1.2:1));
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,4000)}
+/* runs with developer tools earn nothing, unless the switch in that menu is on; then the real progress is kept aside first */
+const dry=()=>cheat&&!dev.xp,noXp=()=>{if(dry())return true;if(cheat&&!load('meta-real',null))save('meta-real',meta);return false};
 const earnedNow=()=>tally.got||(tally.got={xp:['kills','rounds','boss','story'].reduce((n,q)=>n+(tally[q]||0),0),guns:{}}); // not shown on the progress screen yet
 function gain(n,why){
-  if(cheat)return;n=Math.round(n*(hard?1.5:1)*(fresh?1.25:1)*(1+.1*meta.con));const was=lvl();const g=earnedNow(),x0=meta.xp;tally[why]=(tally[why]||0)+n;meta.xp=Math.min(need(MAXLV),meta.xp+n);g.xp+=meta.xp-x0;
+  if(noXp())return;n=Math.round(n*(hard?1.5:1)*(fresh?1.25:1)*(1+.1*meta.con));const was=lvl();const g=earnedNow(),x0=meta.xp;tally[why]=(tally[why]||0)+n;meta.xp=Math.min(need(MAXLV),meta.xp+n);g.xp+=meta.xp-x0;
   if(lvl()>was){tally.up=(tally.up||0)+lvl()-was;save('meta',meta);const got=UNLOCKS.filter(u=>u[0]>was&&u[0]<=lvl()&&!meta.kept.includes(u[1])).map(u=>unlockName(u[1]));toast(`Level ${lvl()}! `+(got.length?'Unlocked: '+got.join(', ')+'.':'You earned a skill point.'));S.up()}
 }
-function actDone(a){if(cheat||meta.acts[a])return;meta.acts[a]=1;gain(750,'story');save('meta',meta)}
+function actDone(a){if(noXp()||meta.acts[a])return;meta.acts[a]=1;gain(750,'story');save('meta',meta)}
 const el=(p,t,x,c)=>{const e=document.createElement(t);if(x!==undefined&&x!=='')e.textContent=x;if(c)e.className=c;p.append(e);return e},many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const MAPICON={motel:`<svg viewBox="0 0 48 48" aria-hidden="true"><clipPath id="mk"><rect width="48" height="48" rx="11"/></clipPath><g clip-path="url(#mk)"><rect x="0" y="0" width="48" height="48" rx="11" fill="#5a1f26"/><circle cx="10" cy="11" r="5" fill="#f6e7cf"/><circle cx="12.5" cy="9.5" r="4.4" fill="#5a1f26"/><rect x="0" y="38" width="48" height="10"  fill="#2b1512"/><rect x="3" y="27" width="28" height="13" rx="0" fill="#8a5a3a"/><path d="M1 27l4-6h24l4 6z" fill="#3a1a18"/><rect x="6" y="30" width="6" height="5" rx="1" fill="#ffd36b"/><rect x="21" y="30" width="6" height="5" rx="1" fill="#ffd36b"/><rect x="14" y="30" width="5" height="10" rx="0" fill="#2b1512"/><rect x="38" y="20" width="3" height="20" rx="0" fill="#b9b5a6"/><rect x="30" y="6" width="15" height="17" rx="3" fill="#ff8b2c"/><path d="M35 9h5v2h1.5l-1 8h-6l-1-8H35z" fill="#2b211d"/><path d="M37.500 12q3 3 0 6q-3-3 0-6z" fill="#ffe9a8"/></g></svg>`,station:`<svg viewBox="0 0 48 48" aria-hidden="true"><clipPath id="mk"><rect width="48" height="48" rx="11"/></clipPath><g clip-path="url(#mk)"><rect x="0" y="0" width="48" height="48" rx="0" fill="#35504c"/><path d="M0 0h48v6H0zM0 12h48v1.500H0zM0 24h48v1.500H0zM11 0h1.500v12H11zM35 0h1.500v12H35zM5 13h1.500v11H5zM42 13h1.500v11H42z" fill="#22363a"/><path d="M5 48V26Q5 7 24 7t19 19v22z" fill="#0f1414"/><rect x="11" y="13" width="26" height="28" rx="7" fill="#2f6a58"/><rect x="11" y="29" width="26" height="2.5" rx="0" fill="#e9dfa0"/><rect x="14" y="18" width="8.5" height="8" rx="2" fill="#ffd98a"/><rect x="25.5" y="18" width="8.5" height="8" rx="2" fill="#ffd98a"/><circle cx="24" cy="35" r="3.600" fill="#fff6d0"/><circle cx="15.500" cy="35" r="1.800" fill="#ff4b3a"/><circle cx="32.500" cy="35" r="1.800" fill="#ff4b3a"/><rect x="10" y="40" width="28" height="3" rx="1" fill="#8f2320"/><path d="M16 43h2.500l-4 5h-4zM29.500 43H32l5.500 5h-4z" fill="#8b9695"/></g></svg>`},LOCKED=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="4" fill="#f6e7cf"/><path d="M16.500 23v-6a7.500 7.500 0 0 1 15 0v6" fill="none" stroke="#f6e7cf" stroke-width="4.500"/><rect x="22" y="28" width="4" height="7" rx="2" fill="#2b1a14"/></svg>`;
 function menuLabels(){
@@ -1228,7 +1230,7 @@ function progress(then){
 }
 function showGain(el){
   el.textContent='';const row=(a,b,c)=>{const d=document.createElement('div');for(const t of[a,b]){const q=document.createElement('span');q.textContent=t;d.append(q)}if(c)d.className=c;el.append(d)};
-  if(cheat){row('No XP: developer tools were used','');return}
+  if(dry()){row('No XP: developer tools were used','');return}
   let tot=0;for(const[k,n]of[['kills','Kills'],['rounds','Rounds finished'],['boss','Bosses'],['story','Story']])if(tally[k]){tot+=tally[k];row(n,'+'+tally[k].toLocaleString('en'))}
   row('Level '+lvl(),tot.toLocaleString('en')+' XP','tot');
   if(tally.up){const q=document.createElement('p');q.textContent=`You gained ${tally.up} level${tally.up>1?'s':''}. Spend your points in the skill tree.`;el.append(q)}
@@ -1285,13 +1287,13 @@ const TOOLS=[['Cheats'],['Immortality',flip('god'),0,'god'],['Endless ammo',flip
   ...Object.keys(SPECIAL).map(k=>[SPECIAL[k][0]+' round',()=>{forceSpecial=k;goRound(round);return true},()=>final]),
   ['Weapons and perks'],[()=>'Gun: '+GUN[gunNow().k].n,()=>{const k=Object.keys(GUN),w=gunNow(),other=P.guns.filter(q=>q!==w).map(q=>q.k);let i=k.indexOf(w.k);do i=(i+1)%k.length;while(other.includes(k[i]));P.guns[P.gi]=newGun(k[i],w.lv||1);P.rl=0}],[()=>'Gun level: '+(gunNow().lv||1),()=>{const w=gunNow();P.guns[P.gi]=newGun(w.k,(w.lv||1)%4+1);P.rl=0}],
   [()=>gunNow().lv>3?'Effect: '+FX[gunNow().fx].n:'Effect: level 4 only',()=>{const w=gunNow();w.fx=FXK[(FXK.indexOf(w.fx)+1)%FXK.length]},()=>gunNow().lv<4],['All perks',()=>{P.perks=Object.keys(PERK);setMax();P.hp=P.max},()=>P.perks.length===Object.keys(PERK).length],
-  ['Levels (test only)'],['Add a level',()=>{if(!load('meta-real',null))save('meta-real',meta);meta.xp=Math.min(need(MAXLV),need(Math.min(MAXLV,lvl()+1)));save('meta',meta)},()=>lvl()>=MAXLV],['Add a gun rank',()=>{if(!load('meta-real',null))save('meta-real',meta);const k=gunNow().k,m=meta.guns[k]||(meta.guns[k]={n:0,a:[],f:''});m.n=MNEED[rankOf(m.n)]},()=>gunRank(gunNow().k)>=MAXRANK],['Bring back my real progress',()=>{meta=cleanMeta(load('meta-real',meta));save('meta',meta);save('meta-real',null);setMax();P.hp=Math.min(P.hp,P.max)},()=>!load('meta-real',null)],
+  ['Levels (test only)'],['Earn XP in test runs',()=>{dev.xp=!dev.xp;save('devxp',dev.xp)},0,'xp'],['Add a level',()=>{if(!load('meta-real',null))save('meta-real',meta);meta.xp=Math.min(need(MAXLV),need(Math.min(MAXLV,lvl()+1)));save('meta',meta)},()=>lvl()>=MAXLV],['Add a gun rank',()=>{if(!load('meta-real',null))save('meta-real',meta);const k=gunNow().k,m=meta.guns[k]||(meta.guns[k]={n:0,a:[],f:''});m.n=MNEED[rankOf(m.n)]},()=>gunRank(gunNow().k)>=MAXRANK],['Bring back my real progress',()=>{meta=cleanMeta(load('meta-real',meta));save('meta',meta);save('meta-real',null);setMax();P.hp=Math.min(P.hp,P.max)},()=>!load('meta-real',null)],
   ['Map and enemies'],['Open all doors',openAllDoors,()=>final||DOORS.every(d=>d.open)],['Turn on power',()=>{power=true;if(onLast()&&!quest.st)quest.st=1;openGate()},()=>power],['Open the portal',openPortal,()=>!MAP.story||egg.open&&egg.cool<=0],['Call a train',()=>{open.add('plat1');train.wait=0;return true},()=>MAP.story||train.on||train.warn>0],['Call the Track Walker',()=>{open.add('plat1');spawnWalker();return true},()=>!onLast()||zs.some(z=>z.k==='walker')],[()=>'Call '+(final?.line?'the boss':MAP.boss),()=>{spawnBoss();return true},()=>final||egg.away>0||zs.some(z=>z.k==='boss')],
   ...['crawler','sprinter','spitter'].map(k=>['Send a '+k,()=>{hounds=false;spawn(true,k);return true},()=>final||egg.away>0]),
   ['Kill all zombies',()=>{for(const z of zs)if(z.k!=='boss'&&z.k!=='flame')hurtZ(z,1e9,0,0,'nuke')}],['Drop max ammo',()=>{drops.push({x:P.x+50*(walk(P.x+50,P.y)?1:-1),y:P.y,k:'ammo',l:30});return true}],
   ['Story'],[()=>!MAP.story?['Turn on power','Hear the announcement',partsLeft()?'Get all parts':'Start the motor','Hear the announcement','Get signal key','Start final fight','','','','Story finished'][quest.st]:['Start act 2','Answer first call','Get all pages','Answer second call','Take dolls home','Answer third call','Get master key','Start final fight','','Story finished'][quest.step],()=>MAP.story?nextStory():nextLast(),()=>final||quest.step>7||quest.st>8]];
 function drawTools(){
-  $('devinfo').textContent=`Round ${round}, ${points.toLocaleString('en')} points. Runs that use these tools do not count as a best.`;const el=$('tools');el.textContent='';
+  $('devinfo').textContent=`Round ${round}, ${points.toLocaleString('en')} points. Runs that use these tools do not count as a best and earn ${dev.xp?'test XP':'no XP or gun ranks'}.`;const el=$('tools');el.textContent='';
   for(const[n,f,no,k]of TOOLS){const e=document.createElement(f?'button':'h3');e.textContent=typeof n==='function'?n():n;if(f){e.disabled=!!(no&&no());if(k){e.classList.toggle('on',dev[k]);e.textContent+=dev[k]?': on':': off';e.setAttribute('aria-pressed',dev[k])}
     e.onclick=()=>{cheat=true;S.buy();if(f()){closeDev(true)}else drawTools()}}el.append(e)}
 }
@@ -1299,7 +1301,7 @@ function openDev(quick){if(state==='play')pause();if(state!=='paused')return;dev
 function closeDev(play){$('dev').hidden=true;if(play||devQuick)resume();hud()}
 function record(){const rec=!cheat&&(round>best.round||(round===best.round&&kills>best.kills));if(rec){best={round,kills,lv:lvl()};save(MAP.best,best)}return rec}
 function ending(k){
-  const st=!!ENDS2[k],e=(st?ENDS2:ENDS)[k],found=st?ends2:ends,all=st?2:3;endCall();releaseInput();if(!found[k])gain(2500,'story');if(st)actDone(7);record();state='ending';found[k]=1;save('meta',meta);const got=['kills','rounds','boss','story'].reduce((n,q)=>n+(tally[q]||0),0);$('e4').textContent=cheat?'No XP: developer tools were used.':`${got.toLocaleString('en')} XP this run. You are level ${lvl()}.`;save('ends',ends);save('ends-station',ends2);if(st){leaveLine();quest.st=9}else quest.step=9;final=null;zs=[];
+  const st=!!ENDS2[k],e=(st?ENDS2:ENDS)[k],found=st?ends2:ends,all=st?2:3;endCall();releaseInput();if(!found[k])gain(2500,'story');if(st)actDone(7);record();state='ending';found[k]=1;save('meta',meta);const got=['kills','rounds','boss','story'].reduce((n,q)=>n+(tally[q]||0),0);$('e4').textContent=dry()?'No XP: developer tools were used.':`${got.toLocaleString('en')} XP this run. You are level ${lvl()}.`;save('ends',ends);save('ends-station',ends2);if(st){leaveLine();quest.st=9}else quest.step=9;final=null;zs=[];
   if(k==='desk'){save('run',null);save('shift',true)}else saveRun();
   $('art').innerHTML=st?lineScene(k):scene(k);$('et').textContent=e[0];$('e1').textContent=e[1];$('e2').textContent=e[2];const n=Object.keys(found).length;
   $('e3').textContent=`Round ${round}, ${kills} kills. `+(n<all?`Endings found: ${n} of ${all}.`:`You have found every ending ${st?'here':'at the motel'}.`)+(!st&&n===1&&!load('map',0)?' A second map is open: Last Stop. Swipe on the main menu to find it.':'');$('stay').textContent=k==='desk'?'Start your first shift':'Stay for the high score';
@@ -1588,7 +1590,7 @@ let goalT=0,goalWas='';
 function hud(){
   {const t=shortGoal();if(t!==goalWas){goalWas=t;goalT=8}put('goal',goalT>0?t:'',v=>{$('goalline').hidden=!v;$('goalline').textContent=v})}
   put('gp',P.gi+P.guns.map(w=>w.k+w.lv+w.fx+mr(w.k)).join(),gunHud);
-  put('xl','Lv '+lvl(),v=>$('xl').textContent=v);put('xb',Math.round(frac()*50)/50,v=>$('xb').style.transform=`scaleX(${v})`);
+  put('xl',dry()?'No XP':'Lv '+lvl(),v=>$('xl').textContent=v);put('xb',Math.round(frac()*50)/50,v=>$('xb').style.transform=`scaleX(${v})`);
   put('dv',dev.on,v=>$('devb').hidden=!v);
   const w=gunNow(),G=GUN[w.k];put('p',points,v=>$('pts').textContent=v.toLocaleString('en'));put('g',w.lv>3?G.up+' · '+FX[w.fx].n:w.up?G.up+' · Lv '+w.lv:G.n,v=>{$('gn').textContent=v;$('gn').style.color=w.lv>3?FX[w.fx].c:w.lv>2?'#fff':w.up?'#ffd36b':''});
   put('a',P.rl>0?'Reloading':w.mag+' / '+w.res,v=>$('ga').textContent=v);put('lo',w.mag<=magOf(w)*.25,v=>$('gun').classList.toggle('low',v));
@@ -1629,7 +1631,7 @@ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dat
 $('copy').onclick=async()=>{const c=makeCode();try{await navigator.clipboard.writeText(c);$('bmsg').textContent='Copied. Paste it somewhere safe, such as Notes.'}catch{$('code').value=c;$('code').focus();$('code').select();$('bmsg').textContent='Your code is in the box. Copy it from there.'}};
 press('devb',()=>openDev(true));$('devback').onclick=()=>closeDev();$('book').onclick=()=>openLeaf(0);$('turn').onclick=turnLeaf;press('call',nextLine);$('skip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipCall()});$('skip').onclick=skipCall;$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=menu;$('again').onclick=()=>start();$('play').onclick=()=>start(null,MAP.id);$('cont').onclick=()=>start(load('run',null));
 $('bye').onclick=()=>progress(menu);
-const SETS={snd:[()=>!muted,()=>{muted=!muted;save('mute',muted);wakeAudio();S.ui()}],music:[()=>musicOn,()=>{musicOn=!musicOn;save('music',musicOn);wakeAudio();music()}],auto:[()=>autoFire,()=>{autoFire=!autoFire;save('auto',autoFire)}],devset:[()=>dev.on,()=>{dev.on=!dev.on;save('dev',dev.on);if(!dev.on)dev.god=dev.ammo=dev.kill=dev.freeze=false;hud()}],
+const SETS={snd:[()=>!muted,()=>{muted=!muted;save('mute',muted);wakeAudio();S.ui()}],music:[()=>musicOn,()=>{musicOn=!musicOn;save('music',musicOn);wakeAudio();music()}],auto:[()=>autoFire,()=>{autoFire=!autoFire;save('auto',autoFire)}],devset:[()=>dev.on,()=>{dev.on=!dev.on;save('dev',dev.on);if(!dev.on){dev.god=dev.ammo=dev.kill=dev.freeze=dev.xp=false;save('devxp',false)}hud()}],
   shift:[()=>load('shift',false),()=>save('shift',!load('shift',false))],fresh:[()=>load('fresh',false),()=>save('fresh',!load('fresh',false))]};
 function labels(){for(const k in SETS)$(k).setAttribute('aria-checked',!!SETS[k][0]());$('shift').hidden=!ends.desk}
 for(const k in SETS)$(k).onclick=()=>{SETS[k][1]();labels()};

@@ -55,7 +55,7 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 
 ## Developer menu
 
-Open Settings and switch on Developer menu. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use it do not count as a best.
+Open Settings and switch on Developer menu. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use any of its tools do not count as a best and earn no XP or gun ranks; the level display then says "No XP". The switch "Earn XP in test runs" changes that and keeps your real progress aside for "Bring back my real progress".
 
 ## Spoiler: the secret
 
