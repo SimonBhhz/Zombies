@@ -152,7 +152,7 @@ h2{font-size:44px}.sub{margin:8px 0 6px;max-width:350px}
   <div class="sec"><button class="set" id="snd" role="switch"><span><b>Sound</b></span><i></i></button><button class="set" id="music" role="switch"><span><b>Music</b>In the menu and in boss fights</span><i></i></button><button class="set" id="auto" role="switch"><span><b>Auto-fire</b>Shoots at zombies near you when you are not aiming</span><i></i></button><button class="set" id="devset" role="switch"><span><b>Developer menu</b>Adds a Dev button to the game</span><i></i></button></div>
   <div class="sec"><h3>New games</h3><button class="set" id="shift" role="switch"><span><b>Manager's shift</b>Tougher zombies, double points, 50% more XP</span><i></i></button><button class="set" id="fresh" role="switch"><span><b>Fresh start</b>No skills or mastery bonuses, 25% more XP</span><i></i></button></div>
   <div class="sec"><h3>Controls</h3><dl><div><dt>Left thumb</dt><dd>Move</dd></div><div><dt>Right thumb</dt><dd>Aim and fire</dd></div><div><dt>Ammo counter</dt><dd>Tap to swap guns</dd></div><div><dt>Round arrow</dt><dd>Reload</dd></div><div><dt>Grenade</dt><dd>Throw a grenade, radio or bottle, or set down the turret</dd></div><div><dt>Knife</dt><dd>A knife kill pays the most points</dd></div><div><dt>Large button</dt><dd>Buy, open or hold to repair</dd></div></dl></div>
-  <div class="sec"><h3>How to play</h3><p>Hits, kills and repairs earn points. Spend them on doors, chalk wall guns and the mystery crate. Find the power to switch on the perk machines. The crate also holds radios that lure zombies and fire bottles; both use the grenade button. Glinting parts lie around the building: three of them make something useful at the workbench. Look closely, because someone never checked out.</p></div></div>
+  <div class="sec"><h3>How to play</h3><p>Hits, kills and repairs earn points. Spend them on doors, chalk wall guns and the mystery crate. Find the power to switch on the perk machines. The crate also holds radios that lure zombies and fire bottles; both use the grenade button. Parts are hidden behind furniture and in corners, and glint when you come close: three of them make something useful at the workbench. Look closely, because someone never checked out.</p></div></div>
 <div class="screen pg" id="level" hidden><header class="bar"><button class="back" aria-label="Back"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 8L13 20l12 12"/></svg></button><h2>Level</h2></header>
   <div id="big"></div><div class="sec" style="margin-top:0"><i class="track"><b id="lb"></b></i><p id="lx" style="text-align:center"></p></div><button class="go" id="tospend" hidden></button>
   <div class="sec" id="contract" hidden></div>
@@ -454,7 +454,7 @@ function music(){
     m.t+=menu_?4*BEAT:16*SONGS[m.id].step;m.bar++;
   }
 }
-const MUSICVOL=1.4,BOSSVOL=.52;setInterval(music,250);
+const MUSICVOL=1.4,BOSSVOL=.7;setInterval(music,250);
 
 /* ---------- Map: rooms on a tile grid ---------- */
 const T=44,OFF=2,GW=57,GH=35,W=GW*T,H=GH*T,GS=1.25;
@@ -1008,7 +1008,7 @@ const TICKETS=[
   [['The Conductor','Boarded in 1931. Name withheld.','Asked to see the driver. There is no driver.'],['Lost property','One iron suitcase. Do not open.','It was packed from the inside.']],
   [['Walter Finch, track walker','Sent into the tunnel in 1952 to look for a noise.','Still looking.'],['You','From: room 12. To: head office. Seat 12, reserved.','We noticed you are travelling without a ticket.']]];
 const CAB={x:px(32.3),y:px(9)-4},MOTOR={n:'The motor',x:px(29.5),y:px(10)},SUIT={x:px(33),y:px(28)},FUSES=[[2,5],[5,8],[1,10],[5,10]].map(([x,y])=>({x:px(x),y:px(y)}));
-const RAIL=(TRK.y0+TRK.y1)/2,BRAKE={x:px(46.5),y:px(14)+12},SEAT={x:px(49.4),y:px(17)+8},CARS=['Luggage car','Dining car','Sleeping car','The engine'],CARHP=[20,24,24,22],ends2=load('ends-station',{});
+const RAIL=(TRK.y0+TRK.y1)/2,BRAKE={x:px(46.5),y:px(14)+12},SEAT={x:px(49.4),y:px(17)+8},CARS=['Luggage car','Dining car','Sleeping car','The engine'],CARHP=[24,28,28,22],ends2=load('ends-station',{});
 const onLast=()=>MAP.id==='station',homeOf=i=>i===3?MOTOR:HOMES[i],annDue=()=>onLast()&&(quest.st===1||quest.st===3),partsLeft=()=>quest.parts.filter(q=>!q).length;
 const goal2=()=>['Turn on the power on platform 2. You get there through the green carriage or the flooded tunnel.','Dot has news for you when the round is over.',
   partsLeft()?'Find what the green carriage is missing: '+['the fuse in the flooded tunnel',['the headlamp: fetch the iron suitcase from the shops','the headlamp: put the suitcase on the rails','the headlamp: wait for the 12:12 to open the suitcase','the headlamp: it is lying on the rails'][quest.suit],'the brake handle of the Track Walker'].filter((_,i)=>!quest.parts[i]).join(', ')+'.':'Fit the parts at the front of the green carriage.',
@@ -1083,23 +1083,23 @@ function startLine(){
 }
 function enterCar(i){
   const f=final,lamp=(x,y,h,cap,o)=>{const z=mk('flame',px(x),px(y));Object.assign(z,{core:true,hp:zHp()*h,max:zHp()*h,cap,n:'',...o});zs.push(z)};f.car=i;f.open=false;f.sp=2.5;f.vt=4;f.jolt=7;
-  if(i===0){lamp(10,15,10,.02);lamp(8,18,10,.02)}else if(i===1){lamp(21,16,12,.02);lamp(24,14,12,.02)}
-  else if(i===2){const z=mk('boss',px(35),px(16));z.hp=z.max=zHp()*24;Object.assign(z,{lockT:4,chT:2,keyT:4,wind:0,rush:0,phase:1,again:0,stay:true,hitC:1});zs.push(z);shake=12;S.roar(z);rings.push({x:z.x,y:z.y,r:100,l:.35,c:RED})}
+  if(i===0){lamp(10,15,12,.02);lamp(8,18,12,.02)}else if(i===1){lamp(21,16,14,.02);lamp(24,14,14,.02)}
+  else if(i===2){const z=mk('boss',px(35),px(16));z.hp=z.max=zHp()*28;Object.assign(z,{lockT:4,chT:2,keyT:4,wind:0,rush:0,phase:1,again:0,stay:true,hitC:1});zs.push(z);shake=12;S.roar(z);rings.push({x:z.x,y:z.y,r:100,l:.35,c:RED})}
   else{lamp(49,15.6,22,.025,{big:true,shield:true});f.door=2}
   if(i)say(CARS[i],['','Red lamps again. Watch the steam.','The Conductor would like a word about your ticket.','Shoot the fire while its door is open.'][i],3.5);
 }
-const lineHp=()=>{const f=final,now=zs.reduce((n,z)=>n+(!z.dead&&(z.core||z.stay)?z.hp:0),0)/zHp();return(now+CARHP.slice(f.car+1).reduce((a,b)=>a+b,0))/90};
+const lineHp=()=>{const f=final,now=zs.reduce((n,z)=>n+(!z.dead&&(z.core||z.stay)?z.hp:0),0)/zHp();return(now+CARHP.slice(f.car+1).reduce((a,b)=>a+b,0))/102};
 function ventTick(dt){
-  const f=final;for(const v of vents){const was=v.t;v.t+=dt;if(was<0&&v.t>=0){shake=Math.max(shake,8);S.boom()}if(v.t>0&&P.x>v.x-6&&P.x<v.x+3.25*T+6){hurtP(f.line?35:45);if(state!=='play')return}}vents=vents.filter(v=>v.t<1.4);
+  const f=final;for(const v of vents){const was=v.t;v.t+=dt;if(was<0&&v.t>=0){shake=Math.max(shake,8);S.boom()}if(v.t>0&&P.x>v.x-6&&P.x<v.x+3.25*T+6){hurtP(45);if(state!=='play')return}}vents=vents.filter(v=>v.t<1.4);
 }
 function lineTick(dt){
   const f=final,i=f.car;if(f.stage>2)return;f.hp=lineHp();if((f.rum-=dt)<=0){f.rum=2.6;sfx('train',{vol:.28})}
-  const adds=zs.filter(z=>!z.core&&z.k!=='boss').length;if((f.sp-=dt)<=0){if(adds<(i===2?4:i===3?7:6)+(f.open?-3:0))spawn(true);f.sp=rnd(2.4,1.3)}
+  const adds=zs.filter(z=>!z.core&&z.k!=='boss').length;if((f.sp-=dt)<=0){if(adds<(i===2?6:i===3?9:8)+(f.open?-4:0))spawn(true);f.sp=rnd(2,1.1)}
   if((f.am-=dt)<=0){f.am=32;if(!drops.some(d=>d.k==='ammo')){const q=spotNear(2,7);if(q)drops.push({x:q[0],y:q[1],k:'ammo',l:35})}}
-  if((i===1||i===3)&&!f.open&&(f.vt-=dt)<=0){f.vt=i===3?6.5:5.5;const x=ROOMS['car'+(i+1)][0];for(const c of mix([0,1,2]).slice(0,i===3&&f.hp<.2?2:1))vents.push({x:(x+OFF+c*3.875)*T,t:-1.3})}
-  if((i===0||i===3)&&!f.open&&(f.jolt-=dt)<=0){f.jolt=9;f.push=-1.3;sfx('ricochet',{vol:2,rate:.5});texts.push({x:P.x,y:P.y-72,s:'Hold on!',l:1.4})}
+  if((i===1||i===3)&&!f.open&&(f.vt-=dt)<=0){f.vt=i===3?5.4:4.6;const x=ROOMS['car'+(i+1)][0];for(const c of mix([0,1,2]).slice(0,i===3&&f.hp<.15?2:1))vents.push({x:(x+OFF+c*3.875)*T,t:-1.3})}
+  if((i===0||i===3)&&!f.open&&(f.jolt-=dt)<=0){f.jolt=7.5;f.push=-1.3;sfx('ricochet',{vol:2,rate:.5});texts.push({x:P.x,y:P.y-72,s:'Hold on!',l:1.4})}
   if(f.push){const was=f.push;f.push+=dt;if(was<0&&f.push>=0){shake=14;S.debris();f.push=.001}if(f.push>0){P.x+=300*dt;collide(P,11);for(const z of zs)if(!z.core&&z.st==='in')z.x+=(z.k==='boss'?80:300)*dt;if(f.push>.55)f.push=0}}
-  if(i===3){const z=zs.find(z=>z.big);if(z&&(f.door-=dt)<=0){z.shield=!z.shield;f.door=z.shield?2.8:5.2;S.wood(z);if(!z.shield){S.roar(z);const a=Math.atan2(P.y-z.y,P.x-z.x);for(let n=-2;n<3;n++)thrown.push({x:z.x,y:z.y,vx:Math.cos(a+n*.28)*190,vy:Math.sin(a+n*.28)*190,l:2.3})}}
+  if(i===3){const z=zs.find(z=>z.big);if(z&&(f.door-=dt)<=0){z.shield=!z.shield;f.door=z.shield?2.8:5.2;S.wood(z);if(!z.shield){S.roar(z);const a=Math.atan2(P.y-z.y,P.x-z.x);for(let n=-3;n<4;n++)thrown.push({x:z.x,y:z.y,vx:Math.cos(a+n*.28)*190,vy:Math.sin(a+n*.28)*190,l:2.3})}}
     if(z&&!z.shield&&hyp(P.x-z.x,P.y-z.y)<46){hurtP(25);if(state!=='play')return;P.inv=Math.max(P.inv,.7);P.x-=30;collide(P,11)}}
   ventTick(dt);if(state!=='play')return;
   if(!f.open&&!zs.some(z=>!z.dead&&(z.core||z.stay))){if(i===3)return lineOffer();f.open=true;f.am=Math.min(f.am,2);vents=[];const d=DOORS[i];d.open=true;open.add(d.b);buildGrid();S.debris();S.clear();say('The door is open','Next: '+CARS[i+1].replace('The','the').replace(/^[LDS]/,m=>'the '+m.toLowerCase())+'.',3)}
@@ -1409,11 +1409,12 @@ const BUILT=['vac','rail'],SHIELD=400,SHIELDFIX=500,TURRETCOST=1500,SPECIALCOST=
 const stage_=()=>[{n:'Shield',w:'shield'},{n:'Turret',w:'turret'},{n:GUN[MAP.gun]?.n||'',w:(GUN[MAP.gun]?.n||'').toLowerCase()}][build.step]||null;
 /* free floor along the walls, away from everything that has a use, that can be reached once the doors are open */
 function hideParts(){
-  build.got=[0,0,0];build.at=[];if(!stage_())return;const seen=new Uint8Array(GW*GH),q=[at(...MAP.start)],taken=[...SPOTS,...BOX,...DOORS.map(d=>({x:d.cx,y:d.cy})),...WINS,...HIDE,...HOMES,PHONE,GATE,EXIT,CAB,SUIT,...FUSES,P],ok=[];seen[q[0]]=1;
+  build.got=[0,0,0];build.at=[];if(!stage_())return;const seen=new Uint8Array(GW*GH),q=[at(...MAP.start)],taken=[...SPOTS,...BOX,...DOORS.map(d=>({x:d.cx,y:d.cy})),...WINS,...HIDE,...HOMES,PHONE,GATE,EXIT,CAB,SUIT,...FUSES,P],ok=[],low=new Set(PROPS.flatMap(p=>Array.from({length:p.n},(_,i)=>at(p.tx+i,p.ty))));seen[q[0]]=1;
   while(q.length){const c=q.pop();for(const d of[1,-1,GW,-GW]){const n=c+d;if(!seen[n]&&(grid[n]===FLOOR||grid[n]===DOOR)){seen[n]=1;q.push(n)}}
     if(grid[c]!==FLOOR)continue;const x=(c%GW+.5)*T,y=((c/GW|0)+.5)*T,r=roomOf(x,y);if(!r||r==='tracks'||r==='vault'||r==='furnace')continue;
-    if([1,-1,GW,-GW].some(d=>grid[c+d]!==FLOOR)&&!taken.some(o=>hyp(o.x-x,o.y-y)<84))ok.push([x,y,r])}
-  const rooms=new Set;for(const[x,y,r]of mix(ok)){if(build.at.length>2)break;if(rooms.has(r))continue;rooms.add(r);build.at.push([x,y])}
+    if([1,-1,GW,-GW].some(d=>grid[c+d]!==FLOOR)&&!taken.some(o=>hyp(o.x-x,o.y-y)<84)){const n=[1,-1,GW,-GW].filter(d=>grid[c+d]!==FLOOR).length,b=low.has(c+GW);ok.push([x+rnd(6,-6),b?y+20:y+8,r,b?0:n>1?1:2])}}
+  const rooms=new Set;for(const[x,y,r]of mix(ok).sort((a,b)=>a[3]-b[3])){ // behind furniture first, then corners, then along a wall
+    if(build.at.length>2)break;if(rooms.has(r))continue;rooms.add(r);build.at.push([x,y])}
 }
 function made(){note('build');S.forge();puff(P.x,P.y-25,'#ffd36b',22,200);build.step++;hideParts();shake=5}
 function benchUse(){
@@ -1436,9 +1437,9 @@ function drawBench(c){
   const n=build.got.filter(Boolean).length;if(stage_())for(let i=0;i<3;i++)oval(c,i<n?'#9ff06f':'#5a4c45',-10+i*10,-22,3);
 }
 function drawPart([x,y],i){
-  const c=g,b=Math.sin(clock*2.2+i)*1.5;c.save();c.translate(x,y+4);oval(c,'#00000066',0,2,13,4);c.translate(0,-9+b);
+  const c=g;c.save();c.translate(x,y+4);oval(c,'#00000066',0,2,10,3);c.translate(0,-7);c.scale(.75,.75);
   if(i===0){c.rotate(-.25);box(c,'#47646b',-12,-10,24,20,3);box(c,'#1d2526',-8,-7,16,7,2);box(c,'#b4bdc2',4,3,6,3,1)}
-  else if(i===1){c.rotate(clock*.4);for(let k=0;k<8;k++){c.save();c.rotate(k*TAU/8);box(c,'#c9973c',-3,-13,6,8,1);c.restore()}oval(c,'#c9973c',0,0,9);oval(c,'#3a2a20',0,0,4)}
+  else if(i===1){c.rotate(.2);for(let k=0;k<8;k++){c.save();c.rotate(k*TAU/8);box(c,'#c9973c',-3,-13,6,8,1);c.restore()}oval(c,'#c9973c',0,0,9);oval(c,'#3a2a20',0,0,4)}
   else{box(c,'#a8231f',-4,-12,8,24,2);for(let k=0;k<4;k++)box(c,'#e8a65a',-7,-9+k*5,14,3,1.5);box(c,'#b4bdc2',-2,-15,4,4)}
   c.restore();
 }
@@ -1455,7 +1456,7 @@ function drawGear(list){
 function glowGear(c){
   for(const f of fires){const a=Math.min(1,f.l);for(let i=0;i<9;i++){const q=(clock*1.5+i*.37)%1,x=f.x+Math.cos(i*2.4)*(16+i*5),y=f.y+Math.sin(i*2.4)*(10+i*3);c.globalAlpha=a*(1-q)*.75;c.drawImage(HO,x-26*(1-q*.4),y-34-q*30,52*(1-q*.4),56*(1-q*.4))}c.globalAlpha=1}
   if(radio)for(let i=0;i<3;i++){const q=(clock*.8+i/3)%1;c.globalAlpha=(1-q)*.6;c.strokeStyle='#ffd36b';c.lineWidth=3;c.beginPath();c.ellipse(radio.x,radio.y,20+q*70,12+q*42,0,0,TAU);c.stroke()}
-  if(!final&&!egg.away)build.at.forEach(([x,y],i)=>{const q=Math.sin(clock*2+i*2);if(!build.got[i]&&q>0&&onScreen({x,y},40)&&open.has(roomOf(x,y))){c.globalAlpha=q*.55;c.drawImage(HO,x-26,y-32,52,52)}});c.globalAlpha=1;
+  if(!final&&!egg.away)build.at.forEach(([x,y],i)=>{const d=hyp(x-P.x,y-P.y),q=Math.sin(clock*2.4+i*2);if(!build.got[i]&&q>.3&&d<150&&open.has(roomOf(x,y))){c.globalAlpha=(q-.3)*Math.min(1,(150-d)/60);c.fillStyle='#fff3d0';const X=x+5,Y=y-12,R=7*q;c.beginPath();for(let k=0;k<8;k++){const a=k*TAU/8,m=k%2?R*.22:R;c.lineTo(X+Math.cos(a)*m,Y+Math.sin(a)*m)}c.fill()}});c.globalAlpha=1;
 }
 function drawFires(c){for(const f of fires){const a=Math.min(1,f.l);c.globalAlpha=a*.7;oval(c,'#1b0f0a',f.x,f.y,66,46);c.globalAlpha=a*.55;oval(c,'#b8400f',f.x,f.y,58+Math.sin(clock*9)*3,39);c.globalAlpha=a*.5;oval(c,'#ff9a3c',f.x,f.y,36+Math.sin(clock*13)*4,23)}c.globalAlpha=1}
 /* ---------- Developer menu ---------- */

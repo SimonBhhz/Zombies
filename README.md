@@ -31,7 +31,7 @@ Electric traps need the power and an open doorway.
 - Wind-up radio: zombies gather round it for about seven seconds, then it bursts. Bosses ignore it.
 - Fire bottle: leaves a patch that burns zombies for eight seconds. It does not hurt you.
 
-**Workbench:** it stands in the garage (motel) and the staff room (Last Stop). Three glinting parts are hidden in different rooms, in new places each run. Bring them to the bench to build, in this order:
+**Workbench:** it stands in the garage (motel) and the staff room (Last Stop). Three small parts are hidden in different rooms, in new places each run, mostly behind furniture and in corners. They glint only when you are close. Bring them to the bench to build, in this order:
 
 1. A shield that covers your back until it has taken 400 damage. Repairs cost 500 points.
 2. A turret that runs for 45 seconds. Another one costs 1,500. Its kills pay no points.

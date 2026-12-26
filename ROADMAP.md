@@ -13,6 +13,7 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 - Challenges: how hard they are and what they pay (600 to 1,500 XP).
 - Radio, fire bottles, shield (400 damage), turret (45 seconds) and the two crafted guns.
 - Boss songs: loud enough, but never over the shots?
+- Train fight and hidden parts: still fair after being made harder?
 - Speed of the level and weapon animation after a run.
 - Smoothness and battery use in late rounds.
 
