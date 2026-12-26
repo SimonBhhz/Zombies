@@ -1573,7 +1573,7 @@ function start(s,map,goal){
   buildGrid();gearLoad(s);paintGround();cam.x=P.x;cam.y=P.y;state='play';show('');newRound();if(s)resumeRound(s);else if(MAP.id==='station')talk('Dot, over the loudspeaker',DOTHELLO,()=>say('Round 1','Follow the stairs up to the platform.',3));
 }
 function saveRun(){ // the whole run, also in the middle of a round; the final fight always restarts from its door
-  save('meta',meta);if(final)return;const alive=zs.filter(z=>!z.dead&&z.k!=='boss'&&z.k!=='flame'&&z.k!=='walker'),boss=zs.some(z=>z.k==='boss'&&!z.dead),away=['vault','furnace',null].includes(roomOf(P.x,P.y));
+  save('meta',meta);if(final)return;const alive=zs.filter(z=>!z.dead&&z.k!=='boss'&&z.k!=='flame'&&z.k!=='walker'),boss=zs.some(z=>z.k==='boss'&&!z.dead),rm=roomOf(P.x,P.y),away=rm?rm==='vault'||rm==='furnace':!walk(P.x,P.y);
   save('run',{map:MAP.id,round,points,earned,kills,power,doors:DOORS.map(d=>d.open),wins:WINS.map(w=>w.b),perks:P.perks,guns:P.guns,gi:P.gi,nades:P.nades,egg:{dolls:egg.dolls,open:egg.open,cool:egg.away>0?30:egg.cool},gear:gearSave(),ch,setup,quest,shift:hard,cheat,tally,fresh,gl:4,
     left:left+alive.length,hounds,special,bossDue:bossDue||boss,walk:walkDue||zs.some(z=>z.k==='walker'&&!z.dead),bell:bellAt>=0||alive.some(z=>z.bell),missed:!!phone.missed,dropN,repairs,insta,twice,crate,drops:drops.map(({x,y,k,l})=>({x,y,k,l:Math.min(l,1e9)})),pos:away?null:[P.x,P.y]});
 }
