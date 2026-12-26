@@ -66,6 +66,14 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - The flooded tunnel slows everyone down.
 - Switching on the power starts the station's story, with a final fight and two endings; see STORY.md.
 
+## Open world test: Off Season
+
+- Third choice on the main menu, with its own save. The valley is about 300 by 300 tiles, and every new world is laid out differently.
+- Search houses for guns and ammo. Glowing furniture has not been searched yet.
+- Zombies wander until they see you or hear a shot. The outer areas are easy, the town, hospital and checkpoint are not.
+- Tap the small map for the large one. If you pass out, you wake up where you started and your guns lie where you fell.
+- No base, nights or materials yet; see OPENWORLD.md for the plan.
+
 ## Developer menu
 
 Open Settings and switch on Developer menu. A Dev button then appears under the pause button. It has cheats, points, round skipping, weapons, perks, map and story tools. Runs that use any of its tools do not count as a best and earn no XP or gun ranks; the level display then says "No XP". The switch "Earn XP in test runs" changes that and keeps your real progress aside for "Bring back my real progress".

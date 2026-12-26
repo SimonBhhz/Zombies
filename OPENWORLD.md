@@ -104,9 +104,11 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 S small, M medium, L large. Every step can be played.
 
+**Step 1 is built.** Next comes a check on a real iPhone: does it run smoothly? With the developer menu on, the Dev button shows the frames per second. In this version searching a house gives a gun, ammo, grenades or points straight away, and passing out leaves your guns in a bag where you fell.
+
 | Step | Content | Size |
 | --- | --- | --- |
-| 1. World test | World in pieces, roads, forest, 5 kinds of houses, random start, minimap, zombies | L |
+| 1. World test (built) | World in pieces, roads, forest, 5 kinds of houses, random start, minimap, zombies | L |
 | 2. Loot | Materials, searching, backpack, chest, saving | M |
 | 3. Day and night | Light, waves at night, death and backpack, Dot's warnings | M |
 | 4. Base 1 | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
@@ -126,8 +128,8 @@ Steps 1 to 4 already make a complete small survival game. Everything after that 
 - Vehicles: possible later, once the world runs smoothly.
 - Playing together: needs an online server.
 
-## To decide
+## Decided
 
-1. Story maps behind a door (planned), or without any fade in the world? The second is much more work, and the station lies underground anyway.
-2. Dying: lose the backpack (planned), lose nothing, or start over?
-3. Day and night of 12 minutes: right for one sitting on the phone?
+1. Story maps lie behind a door with a short fade.
+2. Dying loses the backpack only. You wake up in bed.
+3. Day and night take 12 minutes together.
