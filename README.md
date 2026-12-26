@@ -69,10 +69,12 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 ## Open world test: Off Season
 
 - Third choice on the main menu, with its own save. The valley is about 300 by 300 tiles, and every new world is laid out differently.
-- Search houses for guns and ammo. Glowing furniture has not been searched yet.
+- Hold the button to search furniture, cars and log piles. Whatever glows has not been searched yet. You find eight kinds of material, guns, ammo and throwables. Emptied places fill up again after a while.
+- The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, guns too.
+- Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.
 - Zombies wander until they see you or hear a shot. The outer areas are easy, the town, hospital and checkpoint are not.
-- Tap the small map for the large one. If you pass out, you wake up where you started and your guns lie where you fell.
-- No base, nights or materials yet; see OPENWORLD.md for the plan.
+- Tap the small map for the large one. If you pass out, you wake up where you started. You keep your guns, but the backpack lies where you fell.
+- No base or nights yet; see OPENWORLD.md for the plan.
 
 ## Developer menu
 

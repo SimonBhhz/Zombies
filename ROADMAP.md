@@ -26,7 +26,7 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 ## Step 3: Open world "Off Season" (L)
 
 - Loot by day, build and defend a base at night, in a large world with the motel and Last Stop in it.
-- Full plan with its own nine steps: OPENWORLD.md. Step 1, the world itself, is built and waits for a check on a real phone.
+- Full plan with its own nine steps: OPENWORLD.md. Steps 1 and 2, the world and its loot, are built. Next: day and night.
 
 ## Later
 

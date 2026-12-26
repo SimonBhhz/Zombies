@@ -97,19 +97,19 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 1. **World in pieces.** Today a map is one painted picture. A world this size does not fit into a phone's memory, so only the pieces around the player get painted and the rest are forgotten.
 2. **Zombie paths.** They are calculated for the whole map today. In the world only an area around the player is calculated; zombies further away are only counted.
 3. **Saving.** Only changes are saved (searched, built, destroyed), not the world itself. Aim: below 1 MB.
-4. **Limit of about 30 active zombies** as today, so it runs smoothly.
+4. **Limit of active zombies**: about 30 in quiet areas and 40 in dangerous ones, so it runs smoothly.
 5. **File size.** The world gets a file of its own next to `index.html`. The hosted version and offline use must learn about it.
 
 ## Build order
 
 S small, M medium, L large. Every step can be played.
 
-**Step 1 is built.** Next comes a check on a real iPhone: does it run smoothly? With the developer menu on, the Dev button shows the frames per second. In this version searching a house gives a gun, ammo, grenades or points straight away, and passing out leaves your guns in a bag where you fell.
+**Steps 1 and 2 are built.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until there is a base, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand; the benches come with step 5. Passing out costs the backpack, not the guns.
 
 | Step | Content | Size |
 | --- | --- | --- |
 | 1. World test (built) | World in pieces, roads, forest, 5 kinds of houses, random start, minimap, zombies | L |
-| 2. Loot | Materials, searching, backpack, chest, saving | M |
+| 2. Loot (built) | Materials, searching, backpack, chest, saving | M |
 | 3. Day and night | Light, waves at night, death and backpack, Dot's warnings | M |
 | 4. Base 1 | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
 | 5. Crafting | Benches, all guns, ammo, blueprints | M |
