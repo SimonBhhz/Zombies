@@ -23,13 +23,14 @@ So far everything was tested on an emulated iPhone only. These numbers are first
 - Adjustable controls: button size, left-handed layout, aim help on or off.
 - Vibration is not planned: iPhone browsers offer no dependable way to do it.
 
-## Step 3: Third map (L)
+## Step 3: Open world "Off Season" (L)
 
-- New place, boss, trap and story, with two endings that close the story of all three maps.
-- Agree on setting, story and boss first, then build in this order: map, boss, story, final fight.
+- Loot by day, build and defend a base at night, in a large world with the motel and Last Stop in it.
+- Full plan with its own nine steps: OPENWORLD.md.
 
 ## Later
 
+- Third map (L): its ideas may become a place in the open world instead.
 - Hidden song (S): find three radios to start a music track.
 - Leaderboard (M) and two-player co-op (L): both need an online server, with running costs and upkeep.
 

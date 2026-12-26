@@ -1,0 +1,133 @@
+# Plan: open world, "Off Season"
+
+Dot's radio is the last one still working. The whole valley around Route 12 has checked in and nobody checks out. You wake up somewhere in it with a pistol and empty pockets.
+
+Rounds, the motel and Last Stop stay as they are. "Off Season" is a third choice on the main menu with its own save. All numbers are first guesses.
+
+## The idea in one minute
+
+**By day you loot and build, at night you defend.** That keeps the best part of the game, holding a place against waves, and lets the player choose and build the place.
+
+1. Search buildings for material, weapons and blueprints. Few zombies, but noise attracts more.
+2. Carry it home. The backpack is small, so every trip is a decision.
+3. Build walls, traps, turrets and a heal station.
+4. At dusk Dot warns you. At night waves come to wherever you are.
+5. In the morning you repair, get better loot and dare to go further out.
+
+Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
+
+## The world
+
+- About 300 x 300 tiles: 45 times the area of the motel map. Walking straight across takes about 100 seconds without stops, much longer with fences, buildings and zombies.
+- The large places are fixed, so the world can be learned. Houses, loot, parts and zombies are dealt anew for each new world.
+- The player starts at a random safe spot on the outer ring, always with a small house close by. Never next to a boss.
+
+| Area | Danger | Main loot | Special |
+| --- | --- | --- | --- |
+| Suburb (outer ring) | 1 | Wood, cloth, food | Small houses, good first base |
+| Forest and campsite | 1 | Wood, herbs | Dark at night, little ammo |
+| Farm | 2 | Wood, fuel, cloth | Wide open, big barn as a base |
+| The Lantern Motel | 2 | Everything, a little | Full motel story |
+| Gas station and scrapyard | 2 | Scrap, fuel | Most scrap, very noisy |
+| Main street | 3 | Cloth, medicine, electronics | Shops, gun shop, many zombies |
+| Last Stop | 3 | Scrap, electronics | Full station story, under main street |
+| Hospital | 4 | Medicine, electronics | Heal station blueprint |
+| Army checkpoint | 5 | Gunpowder, weapon parts | Best weapons, heavy zombies |
+
+Danger decides zombie health and types and how good the loot is. Outer places also get harder slowly with each night survived.
+
+**The story maps:** motel and station stand in the world as real buildings. Going through the door leads inside, with a short fade, to the map you know, including story, boss and endings. Time outside stands still meanwhile. Their rewards also help outside: the motel story opens the forge, Last Stop opens fast travel between subway entrances.
+
+## Loot and carrying
+
+| Material | Found in | Used for |
+| --- | --- | --- |
+| Wood | Houses, forest, crates | Walls, barricades, bows |
+| Scrap metal | Scrapyard, cars, kitchens | Guns, metal walls, traps |
+| Cloth | Homes, motel, shops | Bandages, backpack, fire bottles |
+| Electronics | Shops, station, hospital | Turrets, lamps, energy weapons |
+| Fuel | Gas station, cars, farm | Generator, fire |
+| Medicine | Hospital, bathrooms | Healing, heal station |
+| Gunpowder | Gun shop, checkpoint | Ammo, grenades |
+| Weapon parts | Rare; bosses, checkpoint | Better weapons |
+
+- Hold the button to search a cupboard, car or crate. It takes a second or two and makes a little noise.
+- The backpack holds 12 stacks and can be extended to 24. A chest in the base holds much more.
+- Searched places fill up again slowly, after three days, and never while you are near.
+- Finished weapons, throwables and perk machines can also simply be found, as in the story maps.
+
+## Weapons
+
+- **Every gun can be crafted and also found.** Four benches in the order of difficulty: hand (pistol, nail gun), workbench (carbine, shotguns, crossbow, SMG), gun bench (rifles, magnum, machine gun, launcher), power bench (arc coil, ember ray and other special guns).
+- Common guns are known from the start. Others need a blueprint. Once found, a blueprint stays known in all later worlds.
+- Taking a gun apart gives back about half and has a chance of its blueprint.
+- Ammo is crafted from scrap and gunpowder, in three kinds only: light, heavy, special.
+- Forge levels 2 to 4 and mastery work as before.
+
+## Building the base
+
+- The base starts with a **radio mast** (wood and scrap). Building works within its circle. The mast can be moved, one at a time.
+- **Taking over a house** is the quick way: board up the windows and add to it. Building in the open is freer but costs more.
+- Build mode shows the tile grid. Drag the piece, tap to place; pieces that do not fit turn red. Zombies nearby end build mode.
+
+| Piece | Cost (idea) | Use |
+| --- | --- | --- |
+| Wood wall, door, window | Wood | Walls can be repaired and upgraded to metal |
+| Barricade, barbed wire | Wood or scrap | Slows zombies, wears off |
+| Spike and electric trap | Scrap, electronics | Damage; electric needs power |
+| Turret | Scrap, electronics, parts | Needs ammo from the chest or power |
+| Heal station | Medicine, electronics | Heals within its circle, needs power |
+| Generator | Scrap, electronics | Burns fuel, loud, zombies attack it first |
+| Lamp | Scrap, electronics | Light, sprinters avoid it |
+| Bed | Wood, cloth | You wake up here after dying |
+| Chest, benches | Wood, scrap | Storage and crafting |
+
+Zombies look for a way in. If there is none, they attack the weakest wall. A base therefore needs a planned entrance with traps, not just thick walls. There is a limit of about 150 pieces so that the phone keeps up.
+
+## Dying, goals and levels
+
+- Dying costs the backpack, not the world. It lies where you fell until you die again. You wake up in your bed, or at a random spot without one.
+- Dot gives small jobs over the radio: find someone, fetch a part, survive a night in a strange place.
+- **Big goal:** repair three broadcast masts, survive the last night and choose how the season ends.
+- XP, skills and mastery count as everywhere. Challenges stay in the round mode.
+- A minimap is needed: small in the corner, large on tap, with your base, backpack and marks.
+
+## What has to change in the game
+
+1. **World in pieces.** Today a map is one painted picture. A world this size does not fit into a phone's memory, so only the pieces around the player get painted and the rest are forgotten.
+2. **Zombie paths.** They are calculated for the whole map today. In the world only an area around the player is calculated; zombies further away are only counted.
+3. **Saving.** Only changes are saved (searched, built, destroyed), not the world itself. Aim: below 1 MB.
+4. **Limit of about 30 active zombies** as today, so it runs smoothly.
+5. **File size.** The world gets a file of its own next to `index.html`. The hosted version and offline use must learn about it.
+
+## Build order
+
+S small, M medium, L large. Every step can be played.
+
+| Step | Content | Size |
+| --- | --- | --- |
+| 1. World test | World in pieces, roads, forest, 5 kinds of houses, random start, minimap, zombies | L |
+| 2. Loot | Materials, searching, backpack, chest, saving | M |
+| 3. Day and night | Light, waves at night, death and backpack, Dot's warnings | M |
+| 4. Base 1 | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
+| 5. Crafting | Benches, all guns, ammo, blueprints | M |
+| 6. Base 2 | Power, turrets, traps, heal station, lamps | M |
+| 7. Story maps | Motel and Last Stop with doors, rewards outside | M |
+| 8. Special places | Farm, hospital, checkpoint, scrapyard, bosses on big nights | L |
+| 9. The end | Dot's jobs, three masts, last night, endings | M |
+
+**After step 1 comes a check on a real iPhone.** If it does not run smoothly, the world gets smaller before anything is built on top.
+
+Steps 1 to 4 already make a complete small survival game. Everything after that adds to it.
+
+## Left out on purpose
+
+- Hunger and thirst: more chores than fun on a phone. Food gives a short bonus instead.
+- Vehicles: possible later, once the world runs smoothly.
+- Playing together: needs an online server.
+
+## To decide
+
+1. Story maps behind a door (planned), or without any fade in the world? The second is much more work, and the station lies underground anyway.
+2. Dying: lose the backpack (planned), lose nothing, or start over?
+3. Day and night of 12 minutes: right for one sitting on the phone?
