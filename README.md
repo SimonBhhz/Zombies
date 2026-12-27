@@ -73,9 +73,12 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, guns too.
 - Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.
 - Zombies wander until they see you or hear a shot. The outer areas are easy, the town, hospital and checkpoint are not.
-- Tap the small map for the large one. If you pass out, you wake up where you started. You keep your guns, but the backpack lies where you fell.
+- Tap the small map for the large one. If you pass out, you wake up in your bed, or where you started. You keep your guns, but the backpack lies where you fell.
 - A day lasts 8 minutes and a night 4; the ring around the small map is the clock. At night three waves come to wherever you are. In the morning Dot sends a supply crate, marked yellow on the map. Every seventh night is much worse.
-- No base yet; see OPENWORLD.md for the plan.
+- Zombies sometimes drop a bag of materials, and rarely a gun. Walk over it to take it; with both hands full, the button swaps guns.
+- Tap the hammer to build. Time stands still while you do. Set up the radio mast first (10 wood, 8 scrap metal), then walls, windows, doors, barricades, barbed wire and a bed around it. Tap a tile to place, drag to look around, tap a piece to repair it, make it metal or take it down.
+- Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.
+- The rest of the plan is in OPENWORLD.md.
 
 ## Developer menu
 
