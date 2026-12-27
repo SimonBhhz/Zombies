@@ -74,7 +74,8 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.
 - Zombies wander until they see you or hear a shot. The outer areas are easy, the town, hospital and checkpoint are not.
 - Tap the small map for the large one. If you pass out, you wake up where you started. You keep your guns, but the backpack lies where you fell.
-- No base or nights yet; see OPENWORLD.md for the plan.
+- A day lasts 8 minutes and a night 4; the ring around the small map is the clock. At night three waves come to wherever you are. In the morning Dot sends a supply crate, marked yellow on the map. Every seventh night is much worse.
+- No base yet; see OPENWORLD.md for the plan.
 
 ## Developer menu
 

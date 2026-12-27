@@ -104,13 +104,13 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 S small, M medium, L large. Every step can be played.
 
-**Steps 1 and 2 are built.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until there is a base, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand; the benches come with step 5. Passing out costs the backpack, not the guns.
+**Steps 1 to 3 are built.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until there is a base, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand; the benches come with step 5. At night three waves come, larger and stronger each night. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate. Passing out costs the backpack, not the guns.
 
 | Step | Content | Size |
 | --- | --- | --- |
 | 1. World test (built) | World in pieces, roads, forest, 5 kinds of houses, random start, minimap, zombies | L |
 | 2. Loot (built) | Materials, searching, backpack, chest, saving | M |
-| 3. Day and night | Light, waves at night, death and backpack, Dot's warnings | M |
+| 3. Day and night (built) | Light, waves at night, death and backpack, Dot's warnings | M |
 | 4. Base 1 | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
 | 5. Crafting | Benches, all guns, ammo, blueprints | M |
 | 6. Base 2 | Power, turrets, traps, heal station, lamps | M |
