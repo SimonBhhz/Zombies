@@ -80,6 +80,7 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - The groups at the bottom of build mode: Base, Barricades, Turrets, Electricity. Gun turret, shock turret, lamp, heal station and shock floor need power from a generator, which burns fuel. It runs by itself at night; the button beside it refuels it or switches it. The crossbow turret needs no power.
 - Nine perk machines stand in the valley. Start one with electronics and fuel, stay close for 30 seconds, and you get its perk. From then on, a perk machine in your base can brew it. You lose perks when you pass out.
 - Dot calls and leads you through the game step by step. Follow the orange arrow. Settings: Dot's story.
+- Three benches make guns, fill ammo, improve guns and take them apart: workbench (simple guns, level 2), gun bench (heavy guns, level 3) and power bench (special guns, level 4 with an effect; needs power). Most guns need a blueprint first. Taking a found gun apart always teaches it, and blueprints stay known in later worlds.
 - Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.
 - The rest of the plan is in OPENWORLD.md.

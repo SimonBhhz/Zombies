@@ -60,9 +60,9 @@ Danger decides zombie health and types and how good the loot is. Outer places al
 
 - **Every gun can be crafted and also found.** Four benches in the order of difficulty: hand (pistol, nail gun), workbench (carbine, shotguns, crossbow, SMG), gun bench (rifles, magnum, machine gun, launcher), power bench (arc coil, ember ray and other special guns).
 - Common guns are known from the start. Others need a blueprint. Once found, a blueprint stays known in all later worlds.
-- Taking a gun apart gives back about half and has a chance of its blueprint.
-- Ammo is crafted from scrap and gunpowder, in three kinds only: light, heavy, special.
-- Forge levels 2 to 4 and mastery work as before.
+- Taking a gun apart gives back about half and always teaches its blueprint. Blueprints also turn up in dangerous places, on big zombies and in the crate after a red night.
+- Ammo is crafted from scrap and gunpowder. By hand it fills a third, at a bench everything. One kind for all guns keeps it simple.
+- Levels come from the benches: the workbench reaches level 2, the gun bench level 3, the power bench level 4 with an effect. Mastery works as before.
 
 ## Building the base
 
@@ -104,7 +104,7 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 S small, M medium, L large. Every step can be played.
 
-**Steps 1 to 4 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand; the benches come with step 5. At night three waves come, larger and stronger each night. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate. Passing out costs the backpack, not the guns.
+**Steps 1 to 5 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand. At night three waves come, larger and stronger each night. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate. Passing out costs the backpack, not the guns.
 
 The base: the hammer button opens build mode, where time stands still. The radio mast comes first, and everything else goes within 9 tiles of it, up to 150 pieces. Zombies use an open way in if there is one; otherwise they break through the weakest piece on their way. Walls, windows and doors can be made of metal, which holds three times as much. Build mode has four groups: Base, Barricades, Turrets, Electricity. A generator gives 6 power to everything in the circle, without cables, and burns one fuel a minute. It starts by itself at nightfall and stops in the morning. With too little power, the pieces built first are served first. The crossbow turret needs no power. Eight turrets are the limit.
 
@@ -120,7 +120,7 @@ Zombies also drop materials and, rarely, a gun that fits the area.
 | 2. Loot (built) | Materials, searching, backpack, chest, saving | M |
 | 3. Day and night (built) | Light, waves at night, death and backpack, Dot's warnings | M |
 | 4. Base 1 (built) | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
-| 5. Crafting | Benches, all guns, ammo, blueprints | M |
+| 5. Crafting (built) | Benches, all guns, ammo, blueprints | M |
 | 6. Base 2 (mostly built) | Power, turrets, traps, heal station, lamps | M |
 | 7. Story maps | Motel and Last Stop with doors, rewards outside | M |
 | 8. Special places | Farm, hospital, checkpoint, scrapyard, bosses on big nights | L |
