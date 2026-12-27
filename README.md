@@ -78,6 +78,8 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - Zombies sometimes drop a bag of materials, and rarely a gun. Walk over it to take it; with both hands full, the button swaps guns.
 - Tap the hammer to build. Time stands still while you do. Set up the radio mast first (10 wood, 8 scrap metal), then walls, windows, doors, barricades, barbed wire and a bed around it. Tap a tile to place, drag to look around, tap a piece to repair it, make it metal or take it down.
 - The groups at the bottom of build mode: Base, Barricades, Turrets, Electricity. Gun turret, shock turret, lamp, heal station and shock floor need power from a generator, which burns fuel. It runs by itself at night; the button beside it refuels it or switches it. The crossbow turret needs no power.
+- Nine perk machines stand in the valley. Start one with electronics and fuel, stay close for 30 seconds, and you get its perk. From then on, a perk machine in your base can brew it. You lose perks when you pass out.
+- Dot calls and leads you through the game step by step. Follow the orange arrow. Settings: Dot's story.
 - Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.
 - The rest of the plan is in OPENWORLD.md.

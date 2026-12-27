@@ -108,6 +108,10 @@ S small, M medium, L large. Every step can be played.
 
 The base: the hammer button opens build mode, where time stands still. The radio mast comes first, and everything else goes within 9 tiles of it, up to 150 pieces. Zombies use an open way in if there is one; otherwise they break through the weakest piece on their way. Walls, windows and doors can be made of metal, which holds three times as much. Build mode has four groups: Base, Barricades, Turrets, Electricity. A generator gives 6 power to everything in the circle, without cables, and burns one fuel a minute. It starts by itself at nightfall and stops in the morning. With too little power, the pieces built first are served first. The crossbow turret needs no power. Eight turrets are the limit.
 
+Perks: a broken perk machine stands in every area except the town, nine in all. Starting one costs electronics and fuel. Then the player stays inside a circle for 30 seconds while it draws zombies. Failing costs nothing more; the next try is free. After that the perk can be brewed at a perk machine in the base, for medicine and cloth or electronics. Passing out loses the perks.
+
+Dot's story explains the game in 15 steps: searching, backpack, mast, bed and walls, first night, farm, first perk machine, generator, brewing, scrapyard, turret, hospital, switchboard on Main Street, radio log at the checkpoint, red night. She calls only by day and when no zombie is near. An orange arrow and a mark on the map show the way. It can be switched off in the settings. It turns out that the zombies follow the radio signal, so they follow Dot. The three masts in step 9 continue from there.
+
 Zombies also drop materials and, rarely, a gun that fits the area.
 
 | Step | Content | Size |
