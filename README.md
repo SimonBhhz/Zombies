@@ -68,7 +68,7 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 
 ## Open world test: Off Season
 
-- Third choice on the main menu, with its own save. The valley is 420 by 420 tiles with 18 places, and every new world is laid out differently.
+- Third choice on the main menu, with its own save. The valley is 420 by 420 tiles with 18 places, and every new world is laid out differently. It has about 200 buildings, from trailers to a school and a chapel, 13 kinds of trees and around 70 kinds of furniture and outdoor things.
 - Hold the button to search furniture, cars and log piles. Whatever glows has not been searched yet. You find eight kinds of material, guns, ammo and throwables. Emptied places fill up again after two days. Hold a finger on any item to read what it is.
 - The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, without a limit, guns too.
 - Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.

@@ -20,6 +20,9 @@ Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
 
 - 420 x 420 tiles, twice the first version. The middle 300 x 300 are the old valley, unchanged; a ring of new land with a ring road lies around it. Worlds saved before that move into the middle, with everything in them. Walking straight across takes over two minutes without stops, much longer with fences, buildings and zombies.
 - The large places are fixed, so the world can be learned. Houses, loot, parts and zombies are dealt anew for each new world.
+- About 200 buildings of 20 kinds, some with a purpose you can see from outside: chapel, school, diner, gas station, police, library, bar, lodge, greenhouse, garage, trailers. Each house has its own wall material, roof, door colour, wallpaper and floor.
+- 13 kinds of trees grow in patches, so forests look different from place to place. Around 70 kinds of furniture and outdoor things, from pianos to water towers.
+- When the generator gets new things, older worlds receive them too, but nothing new is placed on a base, a machine or a grave.
 - The player starts at a random safe spot on the outer ring, always with a small house close by. Never next to a boss.
 
 | Area | Danger | Main loot | Special |
