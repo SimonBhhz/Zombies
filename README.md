@@ -77,6 +77,8 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - A day lasts 8 minutes and a night 4; the ring around the small map is the clock. At night three waves come to wherever you are. In the morning Dot sends a supply crate, marked yellow on the map. Every seventh night is much worse.
 - Zombies sometimes drop a bag of materials, and rarely a gun. Walk over it to take it; with both hands full, the button swaps guns.
 - Tap the hammer to build. Time stands still while you do. Set up the radio mast first (10 wood, 8 scrap metal), then walls, windows, doors, barricades, barbed wire and a bed around it. Tap a tile to place, drag to look around, tap a piece to repair it, make it metal or take it down.
+- The groups at the bottom of build mode: Base, Barricades, Turrets, Electricity. Gun turret, shock turret, lamp, heal station and shock floor need power from a generator, which burns fuel. It runs by itself at night; the button beside it refuels it or switches it. The crossbow turret needs no power.
+- Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.
 - The rest of the plan is in OPENWORLD.md.
 
