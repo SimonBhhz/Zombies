@@ -18,7 +18,7 @@ Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
 
 ## The world
 
-- About 300 x 300 tiles: 45 times the area of the motel map. Walking straight across takes about 100 seconds without stops, much longer with fences, buildings and zombies.
+- 420 x 420 tiles, twice the first version. The middle 300 x 300 are the old valley, unchanged; a ring of new land with a ring road lies around it. Worlds saved before that move into the middle, with everything in them. Walking straight across takes over two minutes without stops, much longer with fences, buildings and zombies.
 - The large places are fixed, so the world can be learned. Houses, loot, parts and zombies are dealt anew for each new world.
 - The player starts at a random safe spot on the outer ring, always with a small house close by. Never next to a boss.
 
@@ -33,10 +33,20 @@ Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
 | Last Stop | 3 | Scrap, electronics | Full station story, under main street |
 | Hospital | 4 | Medicine, electronics | Heal station blueprint |
 | Army checkpoint | 5 | Gunpowder, weapon parts | Best weapons, heavy zombies |
+| Mirror Lake | 1 | Cloth, wood, medicine | Jetty, holiday cabins |
+| Radio Hill | 2 | Electronics | The tall mast |
+| Sunset Drive-In | 2 | Fuel, scrap, electronics | Screen, rows of cars |
+| Quiet Acres | 2 | Cloth, medicine | Cemetery and chapel |
+| Quarry | 2 | Gunpowder, scrap | Diggers and heaps |
+| Lucky Land | 3 | Weapon parts, cloth | Big wheel, carousel, tents |
+| Airfield | 3 | Fuel, weapon parts | Runway, planes, hangars |
+| Hollow Dam Power | 3 | Electronics | Cooling towers, transformers |
 
 Danger decides zombie health and types and how good the loot is. Outer places also get harder slowly with each night survived.
 
 **The story maps:** motel and station stand in the world as real buildings. Going through the door leads inside, with a short fade, to the map you know, including story, boss and endings. Time outside stands still meanwhile. Their rewards also help outside: the motel story opens the forge, Last Stop opens fast travel between subway entrances.
+
+**Secrets:** twelve odd things are hidden in the valley, one in each of twelve places. Each gives XP and a few electronics and weapon parts. The map page counts them. All twelve give four more backpack slots.
 
 ## Loot and carrying
 
@@ -52,8 +62,10 @@ Danger decides zombie health and types and how good the loot is. Outer places al
 | Weapon parts | Rare; bosses, checkpoint | Better weapons |
 
 - Hold the button to search a cupboard, car or crate. It takes a second or two and makes a little noise.
-- The backpack holds 12 stacks and can be extended to 24. A chest in the base holds much more.
-- Searched places fill up again slowly, after five days, and never while you are near.
+- The backpack holds 12 stacks and can be extended to 24. A chest in the base has no limit, with one slot for each material, and holds guns with their level.
+- Searched places fill up again after two days, and never while you are near.
+- Very dangerous places give two or three materials per search and larger piles, and guns there can already have level 2 or 3.
+- Holding a finger on an item, gun, perk or building shows what it is and where to find it.
 - One search gives one or two kinds of material, sometimes nothing. Before the mast stands it always helps with the mast. Guns lie around only after the first few searches and are rare.
 - Materials are scarce, bullets less so: zombies drop ammo now and then, and more often when your guns are nearly empty. After passing out every gun has at least three magazines.
 - While Dot's story is on, a new world starts you within reach of her first places.
@@ -63,7 +75,8 @@ Danger decides zombie health and types and how good the loot is. Outer places al
 
 - **Every gun can be crafted and also found.** Four benches in the order of difficulty: hand (pistol, nail gun), workbench (carbine, shotguns, crossbow, SMG), gun bench (rifles, magnum, machine gun, launcher), power bench (arc coil, ember ray and other special guns).
 - Common guns are known from the start. Others need a blueprint. Once found, a blueprint stays known in all later worlds.
-- Taking a gun apart gives back about half and always teaches its blueprint. Blueprints also turn up in dangerous places, on big zombies and in the crate after a red night.
+- Every blueprint lies in one place, always the same: nail gun Harper's Farm, crossbow Old Pine Forest, twin pistols Lantern Motel, assault rifle Checkpoint, magnum hospital, fire hose Scrapyard, sniper Radio Hill, machine gun Airfield, launcher Quarry, saw launcher Lucky Land, ember ray Sunset Drive-In, arc coil Hollow Dam, vacuum cleaner Maple Court, bell Quiet Acres, third rail Main Street. The benches list what is still missing and where it is.
+- Taking a gun apart gives back about half.
 - Ammo is crafted from scrap and gunpowder. By hand it fills a third, at a bench everything. One kind for all guns keeps it simple.
 - Levels come from the benches: the workbench reaches level 2, the gun bench level 3, the power bench level 4 with an effect. Mastery works as before.
 
@@ -89,7 +102,7 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 ## Dying, goals and levels
 
-- Dying costs the backpack, not the world. It lies where you fell until you die again. You wake up in your bed, or at a random spot without one.
+- Dying costs the backpack and the guns, not the world. They lie where you fell, up to five such places at a time, and the map shows them. You wake up with a plain pistol. You wake up in your bed, or at a random spot without one.
 - Dot gives small jobs over the radio: find someone, fetch a part, survive a night in a strange place.
 - **Big goal:** repair three broadcast masts, survive the last night and choose how the season ends.
 - XP, skills and mastery count as everywhere. Challenges stay in the round mode.
@@ -107,11 +120,11 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 S small, M medium, L large. Every step can be played.
 
-**Steps 1 to 5 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand. At night three waves come, larger and stronger each night. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate. Passing out costs the backpack, not the guns.
+**Steps 1 to 5 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand. At night three waves come, from the fifth night on four, larger and stronger each night; the last wave brings big zombies. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate.
 
 The base: the hammer button opens build mode, where time stands still. The radio mast comes first, and everything else goes within 9 tiles of it, up to 150 pieces. Zombies use an open way in if there is one; otherwise they break through the weakest piece on their way. Walls, windows and doors can be made of metal, which holds three times as much. Build mode has four groups: Base, Barricades, Turrets, Electricity. A generator gives 6 power to everything in the circle, without cables, and burns one fuel a minute. It starts by itself at nightfall and stops in the morning. With too little power, the pieces built first are served first. The crossbow turret needs no power. Eight turrets are the limit.
 
-Perks: a broken perk machine stands in every area except the town, nine in all. Starting one costs electronics and fuel. Then the player stays inside a circle for 30 seconds while it draws zombies. Failing costs nothing more; the next try is free. After that the perk can be brewed at a perk machine in the base, for medicine and cloth or electronics. Passing out loses the perks.
+Perks: a broken perk machine stands in every area except the town, nine in all. Starting one costs electronics and fuel. Then the player stays inside a circle for 30 seconds while it draws zombies. Failing costs nothing more; the next try is free. After that the perk can be brewed at a perk machine in the base, for medicine and cloth or electronics. Passing out loses the perks. Machines and blueprints you have seen stay marked on the map.
 
 Dot's story explains the game in 15 steps: searching, backpack, mast, bed and walls, first night, farm, first perk machine, generator, brewing, scrapyard, turret, hospital, switchboard on Main Street, radio log at the checkpoint, red night. She calls only by day and when no zombie is near. An orange arrow and a mark on the map show the way. It can be switched off in the settings. It turns out that the zombies follow the radio signal, so they follow Dot. The three masts in step 9 continue from there.
 
@@ -126,7 +139,7 @@ Zombies also drop materials and, rarely, a gun that fits the area.
 | 5. Crafting (built) | Benches, all guns, ammo, blueprints | M |
 | 6. Base 2 (mostly built) | Power, turrets, traps, heal station, lamps | M |
 | 7. Story maps | Motel and Last Stop with doors, rewards outside | M |
-| 8. Special places | Farm, hospital, checkpoint, scrapyard, bosses on big nights | L |
+| 8. Special places (places and secrets built) | Bosses on big nights | L |
 | 9. The end | Dot's jobs, three masts, last night, endings | M |
 
 **After step 1 comes a check on a real iPhone.** If it does not run smoothly, the world gets smaller before anything is built on top.
@@ -142,5 +155,5 @@ Steps 1 to 4 already make a complete small survival game. Everything after that 
 ## Decided
 
 1. Story maps lie behind a door with a short fade.
-2. Dying loses the backpack only. You wake up in bed.
+2. Dying leaves backpack and guns where you fell. You wake up in bed.
 3. Day and night take 12 minutes together.

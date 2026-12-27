@@ -68,19 +68,20 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 
 ## Open world test: Off Season
 
-- Third choice on the main menu, with its own save. The valley is about 300 by 300 tiles, and every new world is laid out differently.
-- Hold the button to search furniture, cars and log piles. Whatever glows has not been searched yet. You find eight kinds of material, guns, ammo and throwables. Emptied places fill up again after a while.
-- The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, guns too.
+- Third choice on the main menu, with its own save. The valley is 420 by 420 tiles with 18 places, and every new world is laid out differently.
+- Hold the button to search furniture, cars and log piles. Whatever glows has not been searched yet. You find eight kinds of material, guns, ammo and throwables. Emptied places fill up again after two days. Hold a finger on any item to read what it is.
+- The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, without a limit, guns too.
 - Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.
-- Zombies wander until they see you or hear a shot. The outer areas are easy, the town, hospital and checkpoint are not.
-- Tap the small map for the large one. If you pass out, you wake up in your bed, or where you started. You keep your guns, but the backpack lies where you fell.
-- A day lasts 8 minutes and a night 4; the ring around the small map is the clock. At night three waves come to wherever you are. In the morning Dot sends a supply crate, marked yellow on the map. Every seventh night is much worse.
+- Zombies wander until they see you or hear a shot. The suburbs are easy; the town, hospital, checkpoint, airfield, fair and power station are not.
+- Tap the small map for the large one. If you pass out, you wake up in your bed, or where you started. Your guns and your backpack lie where you fell.
+- A day lasts 8 minutes and a night 4; the ring around the small map is the clock. At night three waves, later four, come to wherever you are. In the morning Dot sends a supply crate, marked on the map. Every seventh night is much worse.
 - Zombies sometimes drop a bag of materials, and rarely a gun. Walk over it to take it; with both hands full, the button swaps guns.
 - Tap the hammer to build. Time stands still while you do. Set up the radio mast first (10 wood, 8 scrap metal), then walls, windows, doors, barricades, barbed wire and a bed around it. Tap a tile to place, drag to look around, tap a piece to repair it, make it metal or take it down.
 - The groups at the bottom of build mode: Base, Barricades, Turrets, Electricity. Gun turret, shock turret, lamp, heal station and shock floor need power from a generator, which burns fuel. It runs by itself at night; the button beside it refuels it or switches it. The crossbow turret needs no power.
 - Nine perk machines stand in the valley. Start one with electronics and fuel, stay close for 30 seconds, and you get its perk. From then on, a perk machine in your base can brew it. You lose perks when you pass out.
 - Dot calls and leads you through the game step by step. Follow the orange arrow. Settings: Dot's story.
-- Three benches make guns, fill ammo, improve guns and take them apart: workbench (simple guns, level 2), gun bench (heavy guns, level 3) and power bench (special guns, level 4 with an effect; needs power). Most guns need a blueprint first. Taking a found gun apart always teaches it, and blueprints stay known in later worlds.
+- Three benches make guns, fill ammo, improve guns and take them apart: workbench (simple guns, level 2), gun bench (heavy guns, level 3) and power bench (special guns, level 4 with an effect; needs power). Most guns need a blueprint first. Each lies in its own place, the bench tells you where, and blueprints stay known in later worlds.
+- Twelve secrets are hidden in the valley. The map counts them.
 - Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.
 - The rest of the plan is in OPENWORLD.md.

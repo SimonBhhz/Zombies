@@ -1843,7 +1843,7 @@ function fieldPieces(to,s){
 }
 const BASH={z:9,crawler:6,sprinter:7,spitter:7,hound:6,brute:45,boss:90};
 function bash(z,b){
-  z.bashT=1.1;z.face=b.x<z.x?-1:1;b.hp-=(BASH[z.k]||9)*(1+Math.min(1,dayOf(WLD.t)*.06));b.sh=.25;if(onScreen(b,150)){b.m?S.bounce(b):S.wood(b);puff(b.x,b.y-22,b.m?'#a9b3b5':'#a0774e',4,90)}
+  z.bashT=1.1;z.face=b.x<z.x?-1:1;b.hp-=(BASH[z.k]||9)*(1+Math.min(.6,dayOf(WLD.t)*.02));b.sh=.25;if(onScreen(b,150)){b.m?S.bounce(b):S.wood(b);puff(b.x,b.y-22,b.m?'#a9b3b5':'#a0774e',4,90)}
   if(b.hp<=0){dropPiece(b);for(let i=0;i<10;i++)puff(b.x,b.y-14,b.m?'#8b9698':'#94704a',2,150);S.debris();if(b.k==='mast')say('The mast is down','Set up a new one to go on building.',3.5);else if(b.k==='bed')toast('Your bed is broken')}
 }
 /* pieces on the ground that zombies walk over */
@@ -2078,7 +2078,7 @@ function drawBrew(o){
 /* ---------- Day and night ----------
    A day lasts 8 minutes, a night 4. At night three waves come to wherever the player is. */
 const DAY=480,FULL=720,DUSK=420,WAVES=[5,65,125,180],wavesOf=n=>n<5?3:4,dayOf=t=>Math.floor(t/FULL)+1,clockOf=t=>t%FULL,isNight=()=>!!MAP.world&&clockOf(WLD.t)>=DAY,bigNight=n=>n%7===0;
-const waveSize=n=>Math.min(46,Math.ceil((4+n*2.6)*(bigNight(n)?1.6:1))),harder=()=>Math.min(8,(dayOf(WLD.t)-1)*.5|0);
+const waveSize=n=>Math.min(46,Math.ceil((4+n*2.6)*(bigNight(n)?1.4:1))),harder=()=>Math.min(8,(dayOf(WLD.t)-1)*.5|0);
 /* 0 by day, 1 in the middle of the night */
 const darkness=()=>{const t=clockOf(WLD.t);return clamp(t<DAY?(t-DUSK)/(DAY-DUSK):(FULL-t)/14,0,1)};
 const DUSKLINE=['Get indoors, sugar. And count your bullets.','They are waking up. I can hear them on the other line.','Pick a house with few doors. Then pick a corner.','Evening. The late guests are about to check in.','Load everything you have. I will leave the radio on.'];
@@ -2094,7 +2094,7 @@ function nightTick(dt){
     if(n===1)talk('Dot, on the radio',["Sugar, it's Dot. This old radio still works, so listen.",'It will be dark in a minute. At night they come to you, wherever you are.','Find a house with few doors, load your guns and hold out until morning.'],()=>saveWorld());
     else say(big?'The sky turns red':'Dusk',big?'Dot: This is a bad one, sugar. Nearly twice as many tonight.':'Dot: '+pickOne(DUSKLINE),4.5)}
   if(was<DAY&&t>=DAY){v.i=0;v.left=0;v.n=n;dropN=0;S.round();shake=big?12:5;say(big?'Red night':'Night '+n,'They are coming.',3)}
-  if(t>=DAY){if(v.n!==n){v.n=n;v.i=0;v.left=0}const all=wavesOf(n);if(v.i<all&&t>=DAY+WAVES[v.i]){v.i++;v.left+=waveSize(n);v.big=v.i===all&&n>3?1+(n>8)+(n>14):0;S.round();toast(`Wave ${v.i} of ${all}`)}}
+  if(t>=DAY){if(v.n!==n){v.n=n;v.i=0;v.left=0}const all=wavesOf(n);if(v.i<all&&t>=DAY+WAVES[v.i]){v.i++;v.left+=Math.ceil(waveSize(n)*[.6,.9,1.2,1.4][v.i-1]);v.big=v.i===all&&n>3?1+(n>8)+(n>14):0;S.round();toast(`Wave ${v.i} of ${all}`)}}
   if(t<was)morning(true);
 }
 /* the last ones lose interest, and Dot sends something useful */
@@ -2118,7 +2118,7 @@ function hunterTick(h,d){
   for(let k=0;k<2&&v.left>0&&P.down<=0&&zs.filter(z=>z.hunter&&!z.dead).length<30;k++){
     if(zs.length>43){const o=zs.filter(z=>z.idle&&!z.dead&&flowAt(z.x,z.y)<9000&&!onScreen(z,60)).sort((a,b)=>flowAt(a.x,a.y)-flowAt(b.x,b.y))[0];if(!o)return;o.idle=false;o.hunter=true;v.left--;continue}
     for(let i=0;i<30;i++){const a=rnd(TAU),r=rnd(1150,620),X=P.x+Math.cos(a)*r,Y=P.y+Math.sin(a)*r;if(X<2*T||Y<2*T||X>W-2*T||Y>H-2*T||!walk(X,Y)||flowAt(X,Y)>42||onScreen({x:X,y:Y},70)||(h&&houseAt(X,Y)===h)||nearMast(X,Y,RANGE+1))continue;
-      const n=dayOf(WLD.t),r0=round;round=Math.min(30,Math.round(1.2+n)+(d-1)*2);const z=mk(v.big>0||Math.random()<(bigNight(n)?.1:n>2?.03+Math.min(.05,n*.004):0)?'brute':kind(),X,Y);if(v.big>0)v.big--;round=r0;z.hunter=true;z.sp=Math.max(z.sp,58);zs.push(z);v.left--;break}}
+      const n=dayOf(WLD.t),r0=round;round=Math.min(30,Math.round(1.3+n*.8)+(d-1)*2);const z=mk(v.big>0||Math.random()<(bigNight(n)?.1:n>2?.03+Math.min(.05,n*.004):0)?'brute':kind(),X,Y);if(v.big>0)v.big--;round=r0;z.hunter=true;z.sp=Math.max(z.sp,58);zs.push(z);v.left--;break}}
 }
 function worldTick(dt){
   nightTick(dt);baseTick(dt);defTick(dt);taleTick(dt);huntTick(dt);  nearWorld();const h=houseAt(P.x,P.y),z0=zoneAt(P.x,P.y),d=dangerAt(P.x,P.y);round=[1,2,5,9][d]+harder();
@@ -2284,7 +2284,7 @@ function bigMap(){
   // names first, signs on top of them
   const l=marksNow().map(([k,o,col])=>[k,m.x(o[0]),m.y(o[1]),col]);
   for(let n=0;n<30;n++)for(const a of l)for(const b of l){const d=hyp(a[1]-b[1],a[2]-b[2]);if(a!==b&&d<37){const u=d>1?(a[1]-b[1])/d:1,v=d>1?(a[2]-b[2])/d:0,q=(37-d)/4+.1;a[1]+=u*q;a[2]+=v*q;b[1]-=u*q;b[2]-=v*q}}
-  for(const z of ZONES){if(!WLD.found.includes(z.n))continue;const w=c.measureText(z.n).width/2+8,x=clamp(m.x(z.x*T),w,v.width-w),top=m.y(z.y0*T),low=m.y((z.y0+z.h)*T);let best=0,bv=1e9;for(const y of[top-6,low+22,m.y(z.y*T)+8,top+20,low-8]){if(y<24||y>v.height-8)continue;const hit=l.filter(q=>Math.abs(q[1]-x)<w+18&&Math.abs(q[2]-y+8)<28).length;if(hit<bv){bv=hit;best=y}}c.strokeText(z.n,x,best);c.fillStyle='#fff3d0';c.fillText(z.n,x,best)}
+  for(const z of ZONES){if(!WLD.found.includes(z.n))continue;const w=c.measureText(z.n).width/2+8,x=clamp(m.x(z.x*T),w,v.width-w),top=m.y(z.y0*T),low=m.y((z.y0+z.h)*T);let best=0,bv=1e9;for(const y of[top-6,low+22,top-32,low+48,m.y(z.y*T)+8]){if(y<24||y>v.height-8)continue;const hit=l.filter(q=>Math.abs(q[1]-x)<w+18&&Math.abs(q[2]-y+8)<29).length;if(hit<bv){bv=hit;best=y}}c.strokeText(z.n,x,best);c.fillStyle='#fff3d0';c.fillText(z.n,x,best)}
   for(const[k,x,y,col]of l)badge(c,k,clamp(x,20,v.width-20),clamp(y,20,v.height-20),k==='goal'?19:16,col||undefined);badge(c,'you',m.x(P.x),m.y(P.y),17);
   const q=$('wml');q.textContent='';for(const[k,n]of[['you','You'],['goal','Goal'],['base','Base'],['start','Start'],['pack','Your things'],['supply','Supplies'],['pm','Perk machine'],['plan','Blueprint']])if(k==='you'||l.some(o=>o[0]===k)){const e=el(q,'span');e.innerHTML=markSvg(k);e.append(n)}
   $('wmn').textContent=`${WLD.found.length} of ${ZONES.length} places and ${secretsN()} of ${SECRET.length} secrets found`;$('hud').hidden=true;
