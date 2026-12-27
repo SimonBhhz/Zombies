@@ -53,7 +53,10 @@ Danger decides zombie health and types and how good the loot is. Outer places al
 
 - Hold the button to search a cupboard, car or crate. It takes a second or two and makes a little noise.
 - The backpack holds 12 stacks and can be extended to 24. A chest in the base holds much more.
-- Searched places fill up again slowly, after three days, and never while you are near.
+- Searched places fill up again slowly, after five days, and never while you are near.
+- One search gives one or two kinds of material, sometimes nothing. Before the mast stands it always helps with the mast. Guns lie around only after the first few searches and are rare.
+- Materials are scarce, bullets less so: zombies drop ammo now and then, and more often when your guns are nearly empty. After passing out every gun has at least three magazines.
+- While Dot's story is on, a new world starts you within reach of her first places.
 - Finished weapons, throwables and perk machines can also simply be found, as in the story maps.
 
 ## Weapons

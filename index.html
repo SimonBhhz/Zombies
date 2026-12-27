@@ -1660,13 +1660,13 @@ const cleanMats=m=>{const o={};for(const k of MK){const n=Math.floor(Number(m?.[
 /* put what fits into the backpack; gives back the rest, or null */
 function pack(m){const rest={},got={};for(const k of MK)if(m[k]){const n=Math.min(m[k],spaceFor(k));if(n)addMat(WLD.bag,k,n),got[k]=n;if(m[k]>n)rest[k]=m[k]-n}return[got,Object.keys(rest).length?rest:null]}
 /* where to find what: chances are weights, the area adds its own */
-const LOOT={bed:{cloth:6,med:1,wood:4},sofa:{cloth:6,elec:1,wood:4},desk:{wood:5,elec:3,cloth:2,powder:2,parts:2},shelf:{wood:6,cloth:3,med:2,elec:2,scrap:2},stove:{scrap:7,med:2,fuel:1},hay:{wood:5,cloth:3,fuel:2},crates:{wood:9,scrap:4,powder:2,fuel:1,parts:1},vend:{elec:4,scrap:4},locker:{med:3,cloth:3,powder:3,parts:3},cart:{scrap:4,wood:6,fuel:1},car:{scrap:7,fuel:4,elec:1,parts:.7},logs:{wood:1}};
-const AREALOOT={sub:{cloth:1,wood:3},woods:{wood:3},farm:{wood:2,fuel:2,cloth:1},motel:{cloth:2,med:1},scrap:{scrap:4,fuel:3},hospital:{med:7,elec:3},post:{powder:6,parts:2},town:{wood:2,cloth:2,med:2,elec:3,powder:1}},PILE={wood:[5,10],scrap:[5,11],cloth:[2,5],elec:[1,4],fuel:[1,3],med:[1,2],powder:[2,5],parts:[1,2]};
+const LOOT={bed:{cloth:6,med:1,wood:4},sofa:{cloth:6,elec:1,wood:4},desk:{wood:4,elec:3,cloth:2,powder:4,parts:2},shelf:{wood:5,cloth:2,med:2,elec:2,scrap:2,powder:2},stove:{scrap:7,med:2,fuel:1},hay:{wood:5,cloth:3,fuel:2},crates:{wood:9,scrap:4,powder:2,fuel:1,parts:1,elec:1},vend:{elec:4,scrap:4},locker:{med:3,cloth:3,powder:3,parts:3},cart:{scrap:4,wood:6,fuel:1},car:{scrap:7,fuel:4,elec:1,parts:.7},logs:{wood:1}};
+const AREALOOT={sub:{cloth:1,wood:3},woods:{wood:3},farm:{wood:2,fuel:2,cloth:1},motel:{cloth:2,med:1},scrap:{scrap:4,fuel:3},hospital:{med:7,elec:3},post:{powder:6,parts:2},town:{wood:2,cloth:2,med:2,elec:3,powder:1}},PILE={wood:[4,7],scrap:[4,8],cloth:[2,4],elec:[1,3],fuel:[1,2],med:[1,2],powder:[2,5],parts:[1,2]};
 function rollLoot(s){
-  const w={...LOOT[s.what]};if(s.what!=='logs')for(const[k,n]of Object.entries(AREALOOT[zoneAt(s.x,s.y)?.k]||{}))w[k]=(w[k]||0)+n;const o={},n=s.what==='logs'?2:1+(Math.random()<.75)+(Math.random()<.15+.1*s.d);
-  for(let i=0;i<n;i++){let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((q-=w[k])<=0){const[a,b]=PILE[k];addMat(o,k,a+(Math.random()*(b-a+1)|0));break}}return o;
+  const w={...LOOT[s.what]};if(s.what!=='logs')for(const[k,n]of Object.entries(AREALOOT[zoneAt(s.x,s.y)?.k]||{}))w[k]=(w[k]||0)+n;const o={},n=s.what==='logs'?2:(Math.random()<.88)+(Math.random()<.45)+(Math.random()<.1*s.d);
+  for(let i=0;i<n;i++){let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((q-=w[k])<=0){const[a,b]=PILE[k];addMat(o,k,a+(Math.random()*(b-a+1)|0));break}}if(!WLD.mast&&!WLD.made&&!o.wood&&!o.scrap){const k=(WLD.bag.wood||0)<10&&(WLD.bag.scrap||0)>=(WLD.bag.wood||0)?'wood':'scrap';addMat(o,k,4)}return o;
 }
-const EMPTYFOR=2160; // searched places fill up again after three days
+const EMPTYFOR=3600; // searched places fill up again after five days
 const emptied=s=>typeof WLD.st[s.id]==='number';
 function stashUse(s){
   const v=WLD.st[s.id];if(typeof v==='number')return null;
@@ -1675,17 +1675,19 @@ function stashUse(s){
   return{t:'Hold to search',c:0,hunt:s,f(){}};
 }
 function leave(s,m){
-  const[got,rest]=pack(m);WLD.st[s.id]=rest||Math.round(WLD.t);const t=listMats(got);if(t){S.reload('rifle',.5);toast(t+(rest?'. The backpack is full.':''))}else{S.no();toast('The backpack is full')}
+  const[got,rest]=pack(m);WLD.st[s.id]=rest||Math.round(WLD.t);const t=listMats(got);if(!t&&!rest){S.no();toast('Nothing useful')}else if(t){S.reload('rifle',.5);toast(t+(rest?'. The backpack is full.':''))}else{S.no();toast('The backpack is full')}
 }
 function searched(s){
   WLD.tale.n++;  S.wood();puff(s.x,s.y-20,'#b9a58a',8,90);noise(P.x,P.y,170);const r=Math.random(),plain=s.what==='logs'||s.what==='car';
-  if(!plain&&r<.13+.06*s.d){const k=pickOne(WTIER[s.d].filter(k=>(!UNLOCKS.some(u=>u[1]===k)||owned(k))&&!P.guns.some(w=>w.k===k)));if(k){WLD.st[s.id]=k;S.up();toast('Found: '+GUN[k].n);return}}
-  if(!plain&&Math.random()<[0,.015,.04,.07][s.d])findPlan(s.d);
+  if(!plain&&WLD.tale.n>5&&r<.04+.03*s.d){const k=pickOne(WTIER[s.d].filter(k=>(!UNLOCKS.some(u=>u[1]===k)||owned(k))&&!P.guns.some(w=>w.k===k)));if(k){WLD.st[s.id]=k;S.up();toast('Found: '+GUN[k].n);return}}
+  if(!plain&&Math.random()<[0,.006,.02,.035][s.d])findPlan(s.d);
   let extra='';if(!plain&&r>.95){giveToy(Math.random()<.5?'radio':'fire');extra=TOYS[P.toy.k].n}else if(!plain&&r>.88&&P.nades<maxNades()){P.nades=Math.min(maxNades(),P.nades+2);extra='2 grenades'}else if(!plain&&r>.68){ammoUp(.35);extra='Ammo'}
-  leave(s,rollLoot(s));if(extra)toast(extra+', '+$('toast').textContent);
+  leave(s,rollLoot(s));if(extra){const t=$('toast').textContent;toast(t==='Nothing useful'?extra:extra+', '+t)}
 }
 const ammoUp=q=>{for(const w of P.guns)w.res=Math.min(resOf(w),w.res+Math.ceil(resOf(w)*q))};
-let hunt=null;const HUNT=1.1;
+/* less than two magazines for everything you carry */
+const lowAmmo=()=>P.guns.every(w=>w.mag+w.res<magOf(w)*2);
+let hunt=null;const HUNT=1.5;
 function huntTick(dt){
   const s=near?.hunt;if(!useHeld||!s||P.down>0){hunt=null;return}if(hunt?.s!==s)hunt={s,t:0};if((hunt.t+=dt)>=HUNT){hunt=null;useHeld=false;searched(s);near=findUse();saveWorld()}
 }
@@ -1727,14 +1729,16 @@ function drawSack(){
 }
 const closeSack=()=>{brewing=false;bench='';stopCraft();show('');$('hud').hidden=false;hc={};saveWorld();resume()};
 /* ---------- What zombies leave behind ---------- */
-const CARRY={z:{cloth:4,scrap:4,wood:5,powder:2,med:1,elec:1},brute:{scrap:4,parts:3,powder:3,fuel:2}};
+const CARRY={z:{cloth:3,scrap:3,wood:4,powder:5,med:1,elec:1},brute:{scrap:4,parts:3,powder:3,fuel:2}};
 function dropLoot(z){
+  if(drops.length<25&&Math.random()<(lowAmmo()?.2:.035)){drops.push({x:z.x,y:z.y,k:'loot',am:true,m:{powder:1},l:60});return}
   if(z.k==='hound')return;const big=z.k==='brute',d=dangerAt(z.x,z.y);if(big&&Math.random()<.25)findPlan(Math.max(2,d));const luck=(1+.1*sk('luck'))*(pt('scav')?1.5:1),put=o=>drops.push({x:z.x+rnd(10,-10),y:z.y+rnd(6,-6),...o});if(drops.length>24)return;
-  if(Math.random()<(big?.35:.018+.008*d)*luck){const k=pickOne(WTIER[d].filter(k=>!UNLOCKS.some(u=>u[1]===k)||owned(k)));if(k){put({k:'gun',g:newGun(k),l:90});return}}
-  if(big||Math.random()<.17*luck){const w=CARRY[big?'brute':'z'],m={};for(let i=0;i<(big?3:1+(Math.random()<.3));i++){let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((q-=w[k])<=0){addMat(m,k,Math.max(1,Math.ceil(PILE[k][1]*rnd(.6,.2))));break}}put({k:'loot',m,l:60})}
+  if(Math.random()<(big?.25:.002+.003*d)*luck){const k=pickOne(WTIER[d].filter(k=>!UNLOCKS.some(u=>u[1]===k)||owned(k)));if(k){put({k:'gun',g:newGun(k),l:90});return}}
+  if(big||Math.random()<.08*luck){const w=CARRY[big?'brute':'z'],m={};for(let i=0;i<(big?3:1+(Math.random()<.3));i++){let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((q-=w[k])<=0){addMat(m,k,Math.max(1,Math.ceil(PILE[k][1]*rnd(.6,.2))));break}}put({k:'loot',m,l:60})}
 }
 /* material is picked up by walking over it, a gun too if there is a free hand for it */
 function lootStep(d){
+  if(d.am){if(P.guns.every(w=>w.res>=resOf(w))){if(!d.told){d.told=true;toast('Your guns are full')}return}d.l=0;for(const w of P.guns)w.res=Math.min(resOf(w),w.res+magOf(w));S.reload('rifle',.5);toast('Ammo');return}
   if(d.k==='gun'){if(P.guns.some(w=>w.k===d.g.k)||P.guns.length<gunSlots()){const had=P.guns.some(w=>w.k===d.g.k);d.l=0;if(had)giveGun(d.g.k);else{P.guns.push(d.g);P.gi=P.guns.length-1;P.rl=0}S.up();toast((had?'Ammo for ':'Found: ')+GUN[d.g.k].n)}return}
   const[got,rest]=pack(d.m),t=listMats(got);if(t){S.reload('rifle',.4);toast(t)}if(rest){d.m=rest;if(!d.told){d.told=true;if(!t)S.no();toast('The backpack is full')}}else d.l=0;
 }
@@ -1955,8 +1959,8 @@ const TALE=[
   {done:()=>WLD.tale.bag,g:()=>'Open your backpack',h:'Tap the backpack at the top left.',l:['Look at you, robbing the neighbours. They would have wanted it that way.','Tap your backpack. You can make ammo and grenades in there. The rest belongs in your chest, because you lose the backpack when you pass out.']},
   {done:()=>WLD.mast||WLD.made>0&&count(['bed']),g:()=>'Set up a radio mast with the hammer',h:'It needs 10 wood and 8 scrap metal. Wood: log piles, sheds, furniture. Scrap metal: cars and kitchens.',l:['Now you need a home. Pick a house you like. The owners will not complain.','Collect 10 wood and 8 scrap metal, tap the hammer and set up a radio mast. Then I can always reach you.']},
   {done:()=>count(['bed'])&&count(['wall','window','door','block']),g:()=>'Build a bed and a wall',h:'In build mode: the bed is under Base, the walls are under Barricades. A bed needs 6 wood and 6 cloth.',l:['I hear you loud and clear. Now make it cosy.','Close the doorways with walls and leave one door for yourself. Only you can open it.','And build a bed. If you pass out, you wake up there instead of in a ditch.']},
-  {done:()=>WLD.made>0,g:()=>'Survive a night',h:'Stay inside, keep your guns loaded and hold the button beside broken walls.',l:['That is almost a hotel. I should know.','Tonight they will knock. Three times, and more of them each time.','Zombies take the open way if there is one. So leave one, and wait beside it with a gun.']},
-  {done:()=>isAt("Harper's Farm"),g:()=>"Go to Harper's Farm",h:'Follow the orange arrow. Tap the small map to see the whole valley.',at:()=>midOf("Harper's Farm"),l:['You are still here. I had money on it.',"Time to travel. Harper's Farm has fuel, and something the hotel left behind: a drinks machine.",'Follow the orange arrow. Bring 3 electronics and 2 fuel, if you have them. And be home before dark.']},
+  {done:()=>WLD.made>0||WLD.tale.lost>1,g:()=>'Survive a night',h:'Stay inside and hold the button beside broken walls. A crossbow turret helps a lot and needs no power: 8 wood and 6 scrap metal.',l:['That is almost a hotel. I should know.','Tonight they will knock. Three times, and more of them each time.','Zombies take the open way if there is one. So leave one, and wait beside it with a gun.']},
+  {done:()=>isAt("Harper's Farm"),g:()=>"Go to Harper's Farm",h:'Follow the orange arrow. Tap the small map to see the whole valley.',at:()=>midOf("Harper's Farm"),get l(){return[WLD.made?'You are still here. I had money on it.':'Two nights on the floor, and you still pick up. I like that. Stronger walls will help, and more ammo.',"Time to travel. Harper's Farm has fuel, and something the hotel left behind: a drinks machine.",'Follow the orange arrow. Bring 3 electronics and 2 fuel, if you have them. And be home before dark.']}},
   {done:()=>theM('revive')?.on,g:()=>'Start the machine: Second Breath',h:'It needs 3 electronics and 2 fuel in your backpack. Then stay close to it for 30 seconds.',at:()=>spotM('revive'),l:['See the machine? The drinks in there do wonders. Second Breath gets you back up once.','It needs 3 electronics and 2 fuel. It takes 30 seconds to warm up, and it is loud.','Every zombie on the farm will come to look. Stay close to it, or it stops.']},
   {done:()=>[...WLD.pc.values()].some(b=>b.k==='gen'&&b.fuel>0),g:()=>'Build a generator and add fuel',h:'In build mode under Electricity: 10 scrap metal and 2 electronics. Then stand beside it and add fuel.',l:['Bottoms up! There are nine of these machines in the valley, each with its own drink.','You lose the effects when you pass out. So let us bring the bar to your place.','First you need power. Build a generator and feed it some fuel.']},
   {done:()=>WLD.tale.brew,g:()=>'Brew a perk at your base',h:'Build a perk machine under Electricity. It needs 2 power and serves every drink you have found out there.',l:['Listen to that hum. Now build a perk machine at your base.','It can brew every drink whose machine you have started. Medicine and cloth, mostly. Do not ask.']},
@@ -1975,12 +1979,12 @@ function findUse2(m){
 }
 function taleTick(dt){
   const s=WLD.tale;if(!tips||call||P.down>0)return;if((s.w-=dt)>0)return;s.w=.5;const q=TALE[s.i];if(!q)return;
-  if(q.done()){const told=s.said;s.i++;s.said=false;if(told){gain(50,'story');S.up();s.w=2.5}else s.w=0;return}
+  if(q.done()){const told=s.said;s.i++;s.said=false;if(told){gain(50,'story');S.up();s.w=14}else s.w=0;return}
   if(!s.said&&!isNight()&&!WLD.def&&!zs.some(z=>!z.dead&&!z.idle&&hyp(z.x-P.x,z.y-P.y)<380)){s.said=true;S.reload();talk('Dot, on the radio',q.l,()=>saveWorld())}
 }
 const taleGoal=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?TALE[s.i].g():''},taleSpot=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?.at?.()||null};
 function cleanTale(t,s){let n=whole(t?.i,0,TALE.length-1);if(t&&!t.v&&n>10)n++; // the bench was added later
-  return{v:2,gun:!!t?.gun,i:n,said:!!t?.said,n:t?whole(t.n,0,99):Object.keys(s?.st||{}).length,bag:!!t?.bag||!!s&&!t,brew:!!t?.brew,desk:!!t?.desk,log:!!t?.log,w:3}}
+  return{v:2,lost:whole(t?.lost,0,99),gun:!!t?.gun,i:n,said:!!t?.said,n:t?whole(t.n,0,99):Object.keys(s?.st||{}).length,bag:!!t?.bag||!!s&&!t,brew:!!t?.brew,desk:!!t?.desk,log:!!t?.log,w:3}}
 /* an arrow around the player towards the place Dot means, and the circle around a machine that warms up */
 function drawTale(c){
   c.globalCompositeOperation='source-over';c.globalAlpha=1;const o=taleSpot(),f=WLD.def;
@@ -2063,7 +2067,7 @@ function idleStep(z,d,dt){
 function wake(z){if(!z.idle)return;z.idle=false;z.lost=0;meet(z.k);if(onScreen(z)&&Math.random()<.5)S.snarl(z)}
 function worldDeath(){
   const bed=bedSide(),h=bed||WLD.home,x=P.x,y=P.y,some=slotsOf(WLD.bag)>0;if(some){WLD.grave={x,y,guns:[],m:WLD.bag};WLD.bag={}}hunt=null;for(const z of zs)if(!z.dead&&!z.hunter){const c=Math.min(CN-1,z.y/T/CS|0)*CN+Math.min(CN-1,z.x/T/CS|0);WLD.pop[c]++}
-  zs=[];bs=[];thrown=[];pools=[];nades=[];{const q=P.toy;clearGear();P.toy=q}P.rl=0;for(const w of P.guns)if(w.res+w.mag<magOf(w))w.res=magOf(w);P.perks=[];setMax();P.hp=P.max;P.inv=4;const late=isNight();if(late){WLD.t=dayOf(WLD.t)*FULL;morning(false)}P.safe=0;WLD.def=null;P.x=h[0];P.y=h[1];cam.x=P.x;cam.y=P.y;flowKey=-1;WLD.calm=h;wat=-1;nearWorld();S.boom();S.round();releaseInput();
+  zs=[];bs=[];thrown=[];pools=[];nades=[];{const q=P.toy;clearGear();P.toy=q}P.rl=0;for(const w of P.guns)w.res=Math.max(w.res,Math.min(resOf(w),magOf(w)*3));P.perks=[];setMax();P.hp=P.max;P.inv=4;const late=isNight();if(late){WLD.tale.lost++;WLD.t=dayOf(WLD.t)*FULL;morning(false)}P.safe=0;WLD.def=null;P.x=h[0];P.y=h[1];cam.x=P.x;cam.y=P.y;flowKey=-1;WLD.calm=h;wat=-1;nearWorld();S.boom();S.round();releaseInput();
   say('You passed out',(late?'It is morning. ':'')+(some?'Your backpack lies where you fell. The blue dot on the map shows the place.':bed?'You wake up in your bed.':'You wake up where you started.'),5);saveWorld();
 }
 function saveWorld(){
@@ -2078,7 +2082,7 @@ function useSave(s){
 }
 /* a safe place on the outer ring, in front of a small house */
 function randomStart(){
-  const o=WLD.houses.filter(b=>{const x=b.door[0]*T,y=(b.door[1]+.5)*T;return['cottage','cabin','house'].includes(b.k)&&dangerAt(x,y)===1&&hyp(b.x-150,b.y-150)>85&&walk(x,y)&&reach_(x,y)});const b=pickOne(o);return[b.door[0]*T,(b.door[1]+.5)*T];
+  const o=WLD.houses.filter(b=>{const x=b.door[0]*T,y=(b.door[1]+.5)*T;return['cottage','cabin','house'].includes(b.k)&&dangerAt(x,y)===1&&hyp(b.x-150,b.y-150)>85&&walk(x,y)&&reach_(x,y)});const n=tips?o.filter(b=>hyp(b.x-150,b.y-246)<130):o,b=pickOne(n.length?n:o);return[b.door[0]*T,(b.door[1]+.5)*T];
 }
 const reach_=(x,y)=>{field(flow,floorAt(x,y));flowKey=-1;let n=0;for(let i=0;i<flow.length;i++)if(flow[i]<44)n++;return n>700};
 function startWorld(s){
@@ -2685,7 +2689,7 @@ function draw(){
   for(const d of drops){if(d.l<6&&(d.l*6|0)%2)continue;const y=d.y-20+Math.sin(clock*4)*3;c.globalAlpha=.9;c.drawImage(HG,d.x-32,y-32,64,64)}
   c.globalCompositeOperation='source-over';c.globalAlpha=1;if(fogA>.01)drawFog(c,world,ox,oy);c.textAlign='center';
   c.font='800 15px "Barlow Condensed","Arial Narrow",sans-serif';for(const z of zs)if(z.k==='flame'&&!z.core){c.fillStyle=INK;c.fillText(z.n,z.x,z.y+20);c.fillStyle=FX[z.weak].c;c.fillText('Weak to '+z.weak,z.x,z.y+35)}
-  for(const d of drops){if(d.l<6&&(d.l*6|0)%2)continue;const y=d.y-20+Math.sin(clock*4)*3,x=d.x,k='#c9ff9a';if(d.k==='loot'){box(c,'#8a6b48',x-10,y-5,20,18,7);box(c,'#a98a62',x-10,y-5,20,7,5);box(c,'#5c4329',x-6,y-9,12,5,2);oval(c,'#c9a477',x-3,y+3,2.500)}else if(d.k==='gun'){c.save();c.translate(x,y);c.rotate(-.25);c.translate(gunMid(d.g.k)*1.1,0);gunShape(c,d.g.k,null,1.1,'full','#ffd36b');c.restore()}else if(d.k==='insta')drawSkull(x,y-3);else if(d.k==='nuke'){box(c,k,x-6,y-13,12,18,6);c.fillStyle=k;c.beginPath();c.moveTo(x-9,y+12);c.lineTo(x,y+2);c.lineTo(x+9,y+12);c.fill()}else if(d.k==='ammo'){for(const i of[-8,-1,6]){box(c,k,x+i-1,y-5,5,14);oval(c,k,x+i+1.5,y-6,2.5,5)}}else if(d.k==='key'){c.strokeStyle='#ffc34d';c.lineWidth=4;c.beginPath();c.arc(x-7,y,6,0,TAU);c.moveTo(x-1,y);c.lineTo(x+14,y);c.lineTo(x+14,y+7);c.moveTo(x+8,y);c.lineTo(x+8,y+6);c.stroke()}else if(d.k==='part'){box(c,'#b9b5a6',x-3,y-6,6,20,2);oval(c,RED,x,y-10,7)}else if(d.k==='page'){box(c,'#efe3c6',x-9,y-12,18,23,1);for(const i of[-7,-2,3])box(c,i<0?'#a11517':'#7a6a55',x-6,y+i,12,2)}else if(d.k==='perk'){box(c,k,x-7,y-6,14,18,4);box(c,k,x-3,y-15,6,10,1);box(c,'#2b4a1c',x-7,y,14,6)}else if(d.k==='wood'){box(c,k,x-10,y-10,20,8,2);box(c,k,x-2,y-3,5,15,1)}else{c.fillStyle=k;c.font='24px "Rubik Dirt",Impact,sans-serif';c.fillText('2x',x,y+8)}}
+  for(const d of drops){if(d.l<6&&(d.l*6|0)%2)continue;const y=d.y-20+Math.sin(clock*4)*3,x=d.x,k='#c9ff9a';if(d.k==='loot'&&!d.am){box(c,'#8a6b48',x-10,y-5,20,18,7);box(c,'#a98a62',x-10,y-5,20,7,5);box(c,'#5c4329',x-6,y-9,12,5,2);oval(c,'#c9a477',x-3,y+3,2.500)}else if(d.k==='gun'){c.save();c.translate(x,y);c.rotate(-.25);c.translate(gunMid(d.g.k)*1.1,0);gunShape(c,d.g.k,null,1.1,'full','#ffd36b');c.restore()}else if(d.k==='insta')drawSkull(x,y-3);else if(d.k==='nuke'){box(c,k,x-6,y-13,12,18,6);c.fillStyle=k;c.beginPath();c.moveTo(x-9,y+12);c.lineTo(x,y+2);c.lineTo(x+9,y+12);c.fill()}else if(d.k==='ammo'||d.am){for(const i of[-8,-1,6]){box(c,k,x+i-1,y-5,5,14);oval(c,k,x+i+1.5,y-6,2.5,5)}}else if(d.k==='key'){c.strokeStyle='#ffc34d';c.lineWidth=4;c.beginPath();c.arc(x-7,y,6,0,TAU);c.moveTo(x-1,y);c.lineTo(x+14,y);c.lineTo(x+14,y+7);c.moveTo(x+8,y);c.lineTo(x+8,y+6);c.stroke()}else if(d.k==='part'){box(c,'#b9b5a6',x-3,y-6,6,20,2);oval(c,RED,x,y-10,7)}else if(d.k==='page'){box(c,'#efe3c6',x-9,y-12,18,23,1);for(const i of[-7,-2,3])box(c,i<0?'#a11517':'#7a6a55',x-6,y+i,12,2)}else if(d.k==='perk'){box(c,k,x-7,y-6,14,18,4);box(c,k,x-3,y-15,6,10,1);box(c,'#2b4a1c',x-7,y,14,6)}else if(d.k==='wood'){box(c,k,x-10,y-10,20,8,2);box(c,k,x-2,y-3,5,15,1)}else{c.fillStyle=k;c.font='24px "Rubik Dirt",Impact,sans-serif';c.fillText('2x',x,y+8)}}
   c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.fillStyle='#ffd36b';for(const t of texts){c.globalAlpha=Math.min(1,t.l*3);c.fillText(t.s,t.x,t.y)}c.globalAlpha=1;
   if(check&&hyp(check.x-P.x,check.y-P.y)>130){const a=Math.atan2(check.y-P.y,check.x-P.x);c.save();c.translate(P.x+Math.cos(a)*62,P.y-24+Math.sin(a)*62);c.rotate(a);c.fillStyle='#ffd36b';c.beginPath();c.moveTo(12,0);c.lineTo(-6,-9);c.lineTo(-1,0);c.lineTo(-6,9);c.fill();c.restore()}
   if(phone.ring>0&&state==='play'){c.strokeStyle='#ffb84d';c.lineWidth=3;for(let i=0;i<2;i++){const q=(clock*1.5+i/2)%1;c.globalAlpha=1-q;c.beginPath();c.arc(PHONE.x,PHONE.y-32,14+q*24,-2.4,-.7);c.stroke()}c.globalAlpha=1;
