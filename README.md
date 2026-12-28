@@ -83,6 +83,8 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - Three benches make guns, fill ammo, improve guns and take them apart: workbench (simple guns, level 2), gun bench (heavy guns, level 3) and power bench (special guns, level 4 with an effect; needs power). Most guns need a blueprint first. Each lies in its own place, the bench tells you where, and blueprints stay known in later worlds.
 - The Lantern Motel and Last Stop are places in the valley, without their stories. Each holds a blueprint for a strong gun.
 - Twelve stations, six of them underground. Repair the signal once, then ride for one fuel. No trains at night.
+- Every seventh night a boss comes: four of them, each with his own tricks and a trophy that helps for good. If you do not beat him, he returns wounded the next night.
+- The big map can be dragged and zoomed. Tap a sign to read what it is.
 - Twelve secrets are hidden in the valley. The map counts them.
 - Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.

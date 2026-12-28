@@ -132,15 +132,28 @@ Zombies look for a way in. If there is none, they attack the weakest wall. A bas
 
 S small, M medium, L large. Every step can be played.
 
-**Steps 1 to 5 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand. At night three waves come, from the fifth night on four, larger and stronger each night; the last wave brings big zombies. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies; its boss comes with step 8. Passing out at night skips to the morning, without a crate.
+**Steps 1 to 5 are built, and most of step 6.** The world ran without stutters on a real iPhone, at a steady 30 frames per second. Until you move it, the chest stands beside the house you woke up at. Ammo, grenades, fire bottles and a bigger backpack can already be made by hand. At night three waves come, from the fifth night on four, larger and stronger each night; the last wave brings big zombies. After a night survived, Dot sends a supply crate. Every seventh night is a red night with many more zombies and a boss. Passing out at night skips to the morning, without a crate.
 
 The base: the hammer button opens build mode, where time stands still. The radio mast comes first, and everything else goes within 9 tiles of it, up to 150 pieces. Zombies use an open way in if there is one; otherwise they break through the weakest piece on their way. Walls, windows and doors can be made of metal, which holds three times as much. Build mode has four groups: Base, Barricades, Turrets, Electricity. A generator gives 6 power to everything in the circle, without cables, and burns one fuel a minute. It starts by itself at nightfall and stops in the morning. With too little power, the pieces built first are served first. The crossbow turret needs no power. Eight turrets are the limit.
 
 Perks: a broken perk machine stands in every area except the town, nine in all. Starting one costs electronics and fuel. Then the player stays inside a circle for 30 seconds while it draws zombies. Failing costs nothing more; the next try is free. After that the perk can be brewed at a perk machine in the base, for medicine and cloth or electronics. Passing out loses the perks. Machines and blueprints you have seen stay marked on the map.
 
-Dot's story explains the game in 15 steps: searching, backpack, mast, bed and walls, first night, farm, first perk machine, generator, brewing, scrapyard, turret, hospital, switchboard on Main Street, radio log at the checkpoint, red night. She calls only by day and when no zombie is near. An orange arrow and a mark on the map show the way. It can be switched off in the settings. It turns out that the zombies follow the radio signal, so they follow Dot. The three masts in step 9 continue from there.
+Dot's story explains the game in 16 steps: searching, backpack, mast, bed and walls, first night, farm, first perk machine, generator, brewing, scrapyard, turret, hospital, switchboard on Main Street, radio log at the checkpoint, red night, first boss. She calls only by day and when no zombie is near. An orange arrow and a mark on the map show the way. It can be switched off in the settings. It turns out that the zombies follow the radio signal, so they follow Dot. The three masts in step 9 continue from there.
 
 Zombies also drop materials and, rarely, a gun that fits the area.
+
+**Bosses (built).** One comes 40 seconds into every red night, in this order, then again from the start and stronger. If he is not beaten by morning, or you pass out, he comes back every night. His wounds stay, so every try counts.
+
+| Boss | From | What he does | Trophy, for good in this world |
+| --- | --- | --- | --- |
+| The Groundskeeper | Quiet Acres | Digs under walls and comes up below you, raises the dead | Old shovel: search a third faster |
+| The Foreman | Quarry | Runs through things, hits the ground; dazed after hitting a wall | Yellow helmet: a quarter less damage to the base |
+| The Ringmaster | Lucky Land | Throws clubs, makes copies of himself, calls sprinters | Top hat: zombies drop more |
+| The Lineman | Hollow Dam | Lightning, turns off the base's power for 7 seconds | Rubber gloves: generators give 8 power instead of 6 |
+
+Each also leaves three piles of material and a level 3 gun. They have one song together. Health: 40 times a normal zombie of that night plus 4,000 (first guess).
+
+**Map (built).** The small map is square and larger; the day runs around its edge. The big map can be dragged and zoomed, and tapping a sign tells what it is.
 
 | Step | Content | Size |
 | --- | --- | --- |
@@ -151,8 +164,8 @@ Zombies also drop materials and, rarely, a gun that fits the area.
 | 5. Crafting (built) | Benches, all guns, ammo, blueprints | M |
 | 6. Base 2 (mostly built) | Power, turrets, traps, heal station, lamps | M |
 | 7. Story maps (built) | Motel and Last Stop as places without their stories, twelve stations with trains | M |
-| 8. Special places (places and secrets built) | Bosses on big nights | L |
-| 9. The end | Dot's jobs, three masts, last night, endings | M |
+| 8. Special places (built) | Eight new places, secrets, four bosses on red nights | L |
+| 9. The end (next) | Three masts, last night, endings. Details in ROADMAP.md | L |
 
 **After step 1 comes a check on a real iPhone.** If it does not run smoothly, the world gets smaller before anything is built on top.
 
