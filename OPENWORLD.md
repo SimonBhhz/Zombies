@@ -30,10 +30,10 @@ Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
 | Suburb (outer ring) | 1 | Wood, cloth, food | Small houses, good first base |
 | Forest and campsite | 1 | Wood, herbs | Dark at night, little ammo |
 | Farm | 2 | Wood, fuel, cloth | Wide open, big barn as a base |
-| The Lantern Motel | 2 | Everything, a little | Full motel story |
+| The Lantern Motel | 2 | Everything, a little | Vacuum cleaner blueprint, train stop |
 | Gas station and scrapyard | 2 | Scrap, fuel | Most scrap, very noisy |
 | Main street | 3 | Cloth, medicine, electronics | Shops, gun shop, many zombies |
-| Last Stop | 3 | Scrap, electronics | Full station story, under main street |
+| Last Stop | 3 | Scrap, electronics | Under Main Street, third rail blueprint, trains |
 | Hospital | 4 | Medicine, electronics | Heal station blueprint |
 | Army checkpoint | 5 | Gunpowder, weapon parts | Best weapons, heavy zombies |
 | Mirror Lake | 1 | Cloth, wood, medicine | Jetty, holiday cabins |
@@ -47,7 +47,16 @@ Day 8 minutes, night 4 minutes. Every seventh night is a big one with a boss.
 
 Danger decides zombie health and types and how good the loot is. Outer places also get harder slowly with each night survived.
 
-**The story maps:** motel and station stand in the world as real buildings. Going through the door leads inside, with a short fade, to the map you know, including story, boss and endings. Time outside stands still meanwhile. Their rewards also help outside: the motel story opens the forge, Last Stop opens fast travel between subway entrances.
+**The story maps (built):** both stand in the world as places to loot, without their stories. No calls, dolls, bosses, wall guns, mystery crate, perk machines, forge or traps in there; the valley has its own.
+
+- The Lantern Motel stands in the open with all its rooms: lobby, diner, guest rooms, garden, boiler room, garage, laundry and store room. You walk in from the road without loading. Blueprint inside: vacuum cleaner, in the boiler room.
+- Last Stop lies under Main Street. The stairs at the subway sign lead down with a short fade. Time goes on below, zombies come at night, and nothing can be built there. Blueprint inside: third rail, in the workshop.
+
+**Stations and trains (built):** twelve stations. Underground: Last Stop, Willow Estate, Cedar Hill, Maple Court, St. Agnes, Lucky Land. In the open: Airfield, Harper's Farm, Mirror Lake, Quarry, Lantern Motel, Sunset Drive-In.
+
+- A station counts once you have seen it. Its signal must be repaired once (6 scrap metal, 2 electronics). Last Stop works from the start.
+- A ride costs 1 fuel and up to about 40 seconds of the day, depending on the distance. No trains from dusk until morning, so a train cannot save you at night.
+- If a base from an older save stands on the motel's ground, the base stays and the big motel is left out of that world.
 
 **Secrets:** twelve odd things are hidden in the valley, one in each of twelve places. Each gives XP and a few electronics and weapon parts. The map page counts them. All twelve give four more backpack slots.
 
@@ -78,7 +87,7 @@ Danger decides zombie health and types and how good the loot is. Outer places al
 
 - **Every gun can be crafted and also found.** Four benches in the order of difficulty: hand (pistol, nail gun), workbench (carbine, shotguns, crossbow, SMG), gun bench (rifles, magnum, machine gun, launcher), power bench (arc coil, ember ray and other special guns).
 - Common guns are known from the start. Others need a blueprint. Once found, a blueprint stays known in all later worlds.
-- Every blueprint lies in one place, always the same: nail gun Harper's Farm, crossbow Old Pine Forest, twin pistols Lantern Motel, assault rifle Checkpoint, magnum hospital, fire hose Scrapyard, sniper Radio Hill, machine gun Airfield, launcher Quarry, saw launcher Lucky Land, ember ray Sunset Drive-In, arc coil Hollow Dam, vacuum cleaner Maple Court, bell Quiet Acres, third rail Main Street. The benches list what is still missing and where it is.
+- Every blueprint lies in one place, always the same: nail gun Harper's Farm, crossbow Old Pine Forest, twin pistols Maple Court, assault rifle Checkpoint, magnum hospital, fire hose Scrapyard, sniper Radio Hill, machine gun Airfield, launcher Quarry, saw launcher Lucky Land, ember ray Sunset Drive-In, arc coil Hollow Dam, vacuum cleaner Lantern Motel, bell Quiet Acres, third rail Last Stop. The benches list what is still missing and where it is.
 - Taking a gun apart gives back about half.
 - Ammo is crafted from scrap and gunpowder. By hand it fills a third, at a bench everything. One kind for all guns keeps it simple.
 - Levels come from the benches: the workbench reaches level 2, the gun bench level 3, the power bench level 4 with an effect. Mastery works as before.
@@ -141,7 +150,7 @@ Zombies also drop materials and, rarely, a gun that fits the area.
 | 4. Base 1 (built) | Mast, walls, doors, barricades, bed, repairs, zombies attack walls | L |
 | 5. Crafting (built) | Benches, all guns, ammo, blueprints | M |
 | 6. Base 2 (mostly built) | Power, turrets, traps, heal station, lamps | M |
-| 7. Story maps | Motel and Last Stop with doors, rewards outside | M |
+| 7. Story maps (built) | Motel and Last Stop as places without their stories, twelve stations with trains | M |
 | 8. Special places (places and secrets built) | Bosses on big nights | L |
 | 9. The end | Dot's jobs, three masts, last night, endings | M |
 
@@ -157,6 +166,6 @@ Steps 1 to 4 already make a complete small survival game. Everything after that 
 
 ## Decided
 
-1. Story maps lie behind a door with a short fade.
+1. The story maps are places in the valley without their stories. The stories stay in their own modes.
 2. Dying leaves backpack and guns where you fell. You wake up in bed.
 3. Day and night take 12 minutes together.

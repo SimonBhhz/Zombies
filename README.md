@@ -68,7 +68,7 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 
 ## Open world test: Off Season
 
-- Third choice on the main menu, with its own save. The valley is 420 by 420 tiles with 18 places, and every new world is laid out differently. It has about 200 buildings, from trailers to a school and a chapel, 13 kinds of trees and around 70 kinds of furniture and outdoor things.
+- Third choice on the main menu, with its own save. The valley is 420 by 420 tiles with 19 places, and every new world is laid out differently. It has about 200 buildings, from trailers to a school and a chapel, 13 kinds of trees and around 70 kinds of furniture and outdoor things.
 - Hold the button to search furniture, cars and log piles. Whatever glows has not been searched yet. You find eight kinds of material, guns, ammo and throwables. Emptied places fill up again after two days. Hold a finger on any item to read what it is.
 - The backpack has 12 slots and can be extended to 24. The chest beside your first house holds everything else, without a limit, guns too.
 - Tap the backpack to make ammo, grenades, fire bottles or a bigger backpack by hand.
@@ -81,6 +81,8 @@ An abandoned subway station from 1974. It opens after any motel ending, or while
 - Nine perk machines stand in the valley. Start one with electronics and fuel, stay close for 30 seconds, and you get its perk. From then on, a perk machine in your base can brew it. You lose perks when you pass out.
 - Dot calls and leads you through the game step by step. Follow the orange arrow. Settings: Dot's story.
 - Three benches make guns, fill ammo, improve guns and take them apart: workbench (simple guns, level 2), gun bench (heavy guns, level 3) and power bench (special guns, level 4 with an effect; needs power). Most guns need a blueprint first. Each lies in its own place, the bench tells you where, and blueprints stay known in later worlds.
+- The Lantern Motel and Last Stop are places in the valley, without their stories. Each holds a blueprint for a strong gun.
+- Twelve stations, six of them underground. Repair the signal once, then ride for one fuel. No trains at night.
 - Twelve secrets are hidden in the valley. The map counts them.
 - Things made by hand take two seconds. Tap again to stop.
 - Zombies cannot open your doors, but they break walls. Hold the button beside a damaged piece to repair it. With a bed, you wake up at your base.

@@ -572,12 +572,12 @@ const SPECIAL={fog:['Fog','You only see what is close. So do your guns.',.8],dar
 let special='',lastSpecial='',forceSpecial='';
 const LAMPS=[];let MAP=MAPS.motel;const LINK={tracks:'plat1'},isOpen=k=>open.has(LINK[k]||k);
 const refill=(to,from)=>to.splice(0,to.length,...from);
-let wseed=null,wskip=null;
+let wseed=null,wskip=null,wav=null;
 MAPS.world={n:'Off Season',best:'best-world',world:true,start:[150,150],boss:'',powerAt:'',cor:[],rooms:{yard:[0,0,0,0,'grass'],house:[0,0,0,0,'wood']},doors:[],wins:[],props:[],spots:[],box:[[-60,-60],[-60,-60],[-60,-60]].map(boxAt),hide:[],doing:'',away:['',''],dead:['',''],ride:'Open world, test version. You wake up somewhere in the valley.'};
 function loadMap(id){
-  MAP=MAPS[id]||MAPS.motel;MAP.id=MAPS[id]?id:'motel';setSize(MAP.world?WN:57,MAP.world?WN:35);for(const k in ROOMS)delete ROOMS[k];Object.assign(ROOMS,MAP.rooms);refill(DOORS,MAP.doors);refill(WINS,MAP.wins);refill(PROPS,MAP.props);refill(SPOTS,MAP.spots);refill(BOX,MAP.box);refill(HIDE,MAP.hide);
+  MAP=MAPS[id]||MAPS.motel;MAP.id=MAPS[id]?id:'motel';setSize(MAP.world?WN:57,MAP.world?WH:35);for(const k in ROOMS)delete ROOMS[k];Object.assign(ROOMS,MAP.rooms);refill(DOORS,MAP.doors);refill(WINS,MAP.wins);refill(PROPS,MAP.props);refill(SPOTS,MAP.spots);refill(BOX,MAP.box);refill(HIDE,MAP.hide);
   LAMPS.length=0;for(const k in ROOMS){const[x,y,w,h]=ROOMS[k];if(k==='tracks')continue;LAMPS.push([k,px(x+1.2),px(y+1)],[k,px(x+w-2.2),px(y+h-2)]);if(w>14)for(let i=1;i*7<w-4;i++)LAMPS.push([k,px(x+i*7),px(y+(i%2?1:h-2))])}
-  if(MAP.world){worldReady(wseed??load('world',null)?.seed??1974,wskip||[]);wseed=wskip=null;grid=WLD.grid;LAMPS.length=0;solid.clear();for(const p of WLD.props)solidOf(p,p.ty*GW+p.tx)}
+  if(MAP.world){const v_=load('world',null);if(wseed===null&&v_?.seed!==undefined){wskip=v_.skip||[];wav=v_.av||[]}worldReady(wseed??v_?.seed??1974,wskip||[],wav||[]);wseed=wskip=wav=null;grid=WLD.grid;LAMPS.length=0;solid.clear();for(const p of WLD.props)solidOf(p,p.ty*GW+p.tx)}
   traps=(TRAPS[MAP.id]||[]).map(t=>({...t,on:0,cd:0,tick:0}));best=load(MAP.best,{round:0,kills:0});$('boss').firstChild.data=MAP.boss;
 }
 /* ---------- The 12:12: crosses the station on the live track and flattens whatever stands there ---------- */
@@ -609,13 +609,13 @@ function drawTrain(){
 }
 /* tiles only the station uses */
 function paintStation(c,L,x,y,X,Y){
-  if(L==='plat'){box(c,'#837a6e',X,Y,T,T);box(c,'#776e63',X,Y,21,21);box(c,'#776e63',X+22,Y+22,21,21);box(c,'#5d554c',X,Y+43,T,1);if(MAP.id==='station'&&y-OFF===16&&grid[(y-1)*GW+x]!==WALL){box(c,'#2b2522',X,Y,T,5);box(c,'#d9a441',X,Y+7,T,8);for(let i=0;i<4;i++)oval(c,'#a87a2a',X+6+i*11,Y+11,2)}}
-  else if(L==='rail'){box(c,'#2f2a27',X,Y,T,T);for(let i=0;i<9;i++)oval(c,i%2?'#453d38':'#3a332f',X+sr(42,2),Y+sr(42,2),sr(4,2),sr(3,1.5));for(const i of[4,26])box(c,'#4a3426',X+i,Y,12,T);const r=y-OFF-13;if(r===0){box(c,'#1a1615',X,Y+30,T,8);box(c,'#a9a29a',X,Y+29,T,4)}if(r===2){box(c,'#1a1615',X,Y+12,T,8);box(c,'#a9a29a',X,Y+11,T,4)}}
+  if(L==='plat'){box(c,'#837a6e',X,Y,T,T);box(c,'#776e63',X,Y,21,21);box(c,'#776e63',X+22,Y+22,21,21);box(c,'#5d554c',X,Y+43,T,1);if(MAP.world&&WLD.look[(y+1)*WN+x]===LK.rail&&WLD.grid[(y+1)*WN+x]===FLOOR){box(c,'#d9a441',X,Y+28,T,8);for(let i=0;i<4;i++)oval(c,'#a87a2a',X+6+i*11,Y+32,2);box(c,'#2b2522',X,Y+39,T,5)}if(MAP.world?WLD.look[(y-1)*WN+x]===LK.rail:MAP.id==='station'&&y-OFF===16&&grid[(y-1)*GW+x]!==WALL){box(c,'#2b2522',X,Y,T,5);box(c,'#d9a441',X,Y+7,T,8);for(let i=0;i<4;i++)oval(c,'#a87a2a',X+6+i*11,Y+11,2)}}
+  else if(L==='rail'){box(c,'#2f2a27',X,Y,T,T);for(let i=0;i<9;i++)oval(c,i%2?'#453d38':'#3a332f',X+sr(42,2),Y+sr(42,2),sr(4,2),sr(3,1.5));for(const i of[4,26])box(c,'#4a3426',X+i,Y,12,T);const L_=q=>WLD.look[(y+q)*WN+x]===LK.rail&&WLD.grid[(y+q)*WN+x]!==WALL,r=MAP.world?L_(-1)?L_(1)?1:2:0:y-OFF-13;if(r===0){box(c,'#1a1615',X,Y+30,T,8);box(c,'#a9a29a',X,Y+29,T,4)}if(r===2){box(c,'#1a1615',X,Y+12,T,8);box(c,'#a9a29a',X,Y+11,T,4)}}
   else if(L==='car'){box(c,'#5a4a3e',X,Y,T,T);for(let i=0;i<4;i++)box(c,'#4c3e34',X,Y+i*11,T,1.5)}
   else if(L==='water'){box(c,'#2f4a4c',X,Y,T,T);c.strokeStyle='#527578';c.lineWidth=2;for(let i=0;i<2;i++){const a=X+sr(26,4),b=Y+sr(36,6);c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(a+7,b-5,a+14,b);c.stroke()}}
 }
 function drawStationProp(c,k,h,w,p){
-  if(k==='pillar'){oval(c,'#00000044',0,2,24,8);box(c,'#6f8a80',-13,-96,26,98,3);box(c,'#87a398',-13,-96,10,98,3);box(c,'#4d625a',-16,-8,32,10,2);box(c,'#4d625a',-17,-100,34,10,2);box(c,'#efe3c6',-13,-66,26,13);c.fillStyle='#7a1f1c';c.font='800 11px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillText('Last',0,-56)}
+  if(k==='pillar'){oval(c,'#00000044',0,2,24,8);box(c,'#6f8a80',-13,-96,26,98,3);box(c,'#87a398',-13,-96,10,98,3);box(c,'#4d625a',-16,-8,32,10,2);box(c,'#4d625a',-17,-100,34,10,2);box(c,'#efe3c6',-13,-66,26,13);c.fillStyle='#7a1f1c';c.font='800 11px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillText(p.nm||'Last',0,-56,24)}
   else if(k==='turn'){box(c,'#4b4a4c',-9,-36,18,38,4);box(c,'#6a696c',-9,-36,18,9,4);oval(c,'#ff4b3a',0,-31,2.6);c.strokeStyle='#b9b5a6';c.lineWidth=4;c.beginPath();c.moveTo(4,-20);c.lineTo(20,-15);c.moveTo(4,-20);c.lineTo(19,-27);c.stroke()}
   else if(k==='ticket'){box(c,'#4b2d1e',-h,-34,w,36,3);box(c,'#6e4630',-h,-90,w,18,4);for(const x of[-h,h-7])box(c,'#4b2d1e',x,-76,7,50);box(c,'#9fc0b655',-h+7,-72,w-14,38);box(c,'#7d5133',-h-3,-40,w+6,10,3);c.fillStyle='#ffd98a';c.font='800 15px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillText('Tickets',0,-76);box(c,'#efe3c6',-14,-60,28,18,2);c.fillStyle='#a11517';c.font='800 11px "Barlow Condensed",sans-serif';c.fillText('Closed',0,-47)}
   else if(k==='locker'){for(let i=0;i<p.n*2;i++){const x=-h+i*20.5;box(c,i%2?'#5b6b60':'#66786c',x,-64,19,66,2);box(c,'#39443d',x+4,-57,11,2);box(c,'#39443d',x+4,-52,11,2);box(c,'#cfcaba',x+14,-34,2,7)}}
@@ -636,7 +636,7 @@ function stationSigns(c,t){
 function carriageSide(c,x,X,Y){box(c,'#294a45',X,Y-4,T,48);box(c,'#d8c9a4',X,Y+26,T,5);box(c,'#152624',X+7,Y+4,30,18,3);if(x%3===0)box(c,'#e0a83a55',X+9,Y+6,26,14,2);box(c,'#120d0c',X,Y+40,T,4)}
 let open=new Set(['lobby']),power=false;
 /* how much floor a piece of furniture really covers: [gap at its left and right, depth]; its foot is 38 px into the tile */
-const FOOT={bench:[3,16],seats:[3,22],pillar:[7,20],turn:[12,24],tree:[14,14],plant:[9,18],booth:[3,24],sofa:[3,26],news:[3,26],cart:[3,20],pine:[14,14],thorn:[8,14],bloom:[8,16],tuft:[10,10],boulder:[4,22],reeds:[12,10],pole:[17,8],flag:[16,8],flamp:[13,10],gclock:[8,16],fern:[9,16],cactus:[10,16],coat:[13,10],toilet:[8,20],statue:[4,24],campfire:[8,14],newsbox:[8,16],doghouse:[3,22],bbq:[8,16],outhouse:[3,28],windmill:[2,24],fence:[2,8],hedge:[2,18],laundry:[2,8],billboard:[3,10],gpump:[4,20],fallen:[4,16],stones:[6,18],barrow:[5,20],rock:[5,20],bush:[8,16],lamp:[17,9],hay:[3,28],logs:[3,20],sacks:[2,18],mailbox:[14,12],sign:[16,10],cone:[12,12],hydrant:[12,12],bin:[8,18],stump:[8,16],shrooms:[10,12],scare:[15,10],tomb:[6,16],flowers:[8,12],bench2:[3,18],picnic:[4,22],well:[4,24],cabinet:[4,22]},solid=new Map();
+const FOOT={metro:[0,34],stairs:[0,30],board:[10,10],shelter:[4,16],buffer:[6,14],stname:[6,8],msign:[12,8],bench:[3,16],seats:[3,22],pillar:[7,20],turn:[12,24],tree:[14,14],plant:[9,18],booth:[3,24],sofa:[3,26],news:[3,26],cart:[3,20],pine:[14,14],thorn:[8,14],bloom:[8,16],tuft:[10,10],boulder:[4,22],reeds:[12,10],pole:[17,8],flag:[16,8],flamp:[13,10],gclock:[8,16],fern:[9,16],cactus:[10,16],coat:[13,10],toilet:[8,20],statue:[4,24],campfire:[8,14],newsbox:[8,16],doghouse:[3,22],bbq:[8,16],outhouse:[3,28],windmill:[2,24],fence:[2,8],hedge:[2,18],laundry:[2,8],billboard:[3,10],gpump:[4,20],fallen:[4,16],stones:[6,18],barrow:[5,20],rock:[5,20],bush:[8,16],lamp:[17,9],hay:[3,28],logs:[3,20],sacks:[2,18],mailbox:[14,12],sign:[16,10],cone:[12,12],hydrant:[12,12],bin:[8,18],stump:[8,16],shrooms:[10,12],scare:[15,10],tomb:[6,16],flowers:[8,12],bench2:[3,18],picnic:[4,22],well:[4,24],cabinet:[4,22]},solid=new Map();
 function solidOf(p,c0){const[e,d]=FOOT[p.k]||[3,30];for(let i=0;i<p.n;i++){const c=c0+i,x=(c%GW)*T,y=(c/GW|0)*T,o=q=>grid[c+q]===FLOOR;solid.set(c,[x+(!i&&o(-1)?e:0),y+(o(-GW)?36-d:0),x+T-(i===p.n-1&&o(1)?e:0),y+(o(GW)?36:T)])}}
 function buildGrid(){
   if(MAP.world)return;
@@ -721,7 +721,7 @@ function paintGround(){
   t(egg.open?'VACANCY':'NO VACANCY',GATE.x,GATE.y+(egg.open?46:8),20,egg.open?OR:'#f6e7cf40');t('ROOM 13',px(2)+8,px(0)+14,17,INK);
   c.globalAlpha=.75;t('3 guests never',px(8)+8,px(21)+8,12,INK);t('checked out',px(8)+8,px(21)+20,12,INK);c.globalAlpha=1;t('DINER',px(31),px(9)+15,22,INK);t('LAUNDRY',px(2)+8,px(21)+14,17,'#2b211d');
 }
-function splat(x,y,n){let gg=ground.getContext('2d');if(MAP.world){const v=chunkPics.get(Math.min(CN-1,y/T/CS|0)*CN+Math.min(CN-1,x/T/CS|0));if(!v)return;gg=v.getContext('2d')}gg.globalAlpha=.5;for(let i=0;i<n;i++){const a=rnd(TAU),d=rnd(20),X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d*.6;if(tileAt(X,Y)===FLOOR)oval(gg,i%2?'#5e100f':'#430b0b',X,Y,rnd(9,2),rnd(5,1.5))}gg.globalAlpha=1}
+function splat(x,y,n){let gg=ground.getContext('2d');if(MAP.world){const v=chunkPics.get(Math.min(CNY-1,y/T/CS|0)*CN+Math.min(CN-1,x/T/CS|0));if(!v)return;gg=v.getContext('2d')}gg.globalAlpha=.5;for(let i=0;i<n;i++){const a=rnd(TAU),d=rnd(20),X=x+Math.cos(a)*d,Y=y+Math.sin(a)*d*.6;if(tileAt(X,Y)===FLOOR)oval(gg,i%2?'#5e100f':'#430b0b',X,Y,rnd(9,2),rnd(5,1.5))}gg.globalAlpha=1}
 /* Guns are built from parts, side view, four units to one game unit. x 0 is the trigger hand, the muzzle sits at (len+2)*4.
    A part is [material, x, y, width, height, corner] or [material, path]. */
 const MATS={M:'#59626a',D:'#31363b',G:'#23211f',W:'#7c4a28',L:'#b4bdc2',B:'#c9973c',R:'#a8231f',C:'#6fd0ea',E:'#ff8a2a',Y:'#d08a1e',I:'#e2d6b8',H:'#0f0d0d'};
@@ -787,7 +787,7 @@ function drawProp(p){
   c.restore();
 }
 function drawSpot(s){
-  if(s.k==='stash'||s.k==='gate')return;if(s.k==='chest')return drawChest(s);if(s.k==='supply')return drawSupply(s);if(s.k==='pm'||s.k==='desk'||s.k==='log')return drawMachine(s);if(s.k==='plan'||s.k==='sec')return drawPlaceSpot(s);
+  if(s.k==='stash'||s.k==='gate'||s.k==='halt')return;if(s.k==='chest')return drawChest(s);if(s.k==='supply')return drawSupply(s);if(s.k==='pm'||s.k==='desk'||s.k==='log')return drawMachine(s);if(s.k==='plan'||s.k==='sec')return drawPlaceSpot(s);
   const c=g;c.save();c.translate(s.x,s.y);
   if(s.k==='perk'){const k=PERK[s.p],on=power||s.p==='revive';oval(c,'#00000060',0,3,22,7);box(c,on?k.c:'#5a4c45',-19,-68,38,70,5);box(c,'#00000030',-19,-68,9,70,5);box(c,on?'#fff3d0':'#3b322e',-14,-62,28,26,4);
     c.save();c.translate(-11,-60);c.scale(.55,.55);c.fillStyle=on?'#2b211d':'#5a4c45';c.fill(k.p2);c.restore();box(c,'#2b211d',-13,-30,26,13,2);box(c,'#1b1513',-10,-12,20,9,2);if(on)for(let i=0;i<3;i++)oval(c,'#fff3d0',-7+i*7,-24,2)}
@@ -1500,13 +1500,14 @@ function drawFires(c){for(const f of fires){const a=Math.min(1,f.l);c.globalAlph
 /* ---------- Open world "Off Season" ----------
    420 x 420 tiles from one number, the seed. The middle 300 x 300 are the old valley. Only what differs from the fresh world is saved: searched places, zombies per
    piece, what has been seen. The ground is painted in pieces of 12 x 12 tiles, and only around the player. */
-const WN=420,CW=300,RIM=60,CS=12,CN=WN/CS,WLOOK=['grass','road','dirt','forest','field','wood','tile','check','carpet','cement','water','walk','parquet','dwood','lino','stone','soil'],LK=Object.fromEntries(WLOOK.map((k,i)=>[k,i]));
-const WCOL={grass:'#4b5539',road:'#403f42',dirt:'#6b5640',forest:'#39452f',field:'#75643f',wood:'#6e4a32',tile:'#8d9a93',check:'#b8a88f',carpet:'#6b2f2b',cement:'#6a625b',water:'#2f4d57',walk:'#7b736a',parquet:'#7d5a38',dwood:'#4f3626',lino:'#8a8f7c',stone:'#6d6a66',soil:'#4e3a2a'};
-const WSTEP={parquet:'wood',dwood:'wood',soil:'grass',road:'cement',dirt:'grass',forest:'grass',field:'grass',walk:'cement'};
+const WN=420,CW=300,RIM=60,CS=12,CN=WN/CS,UY=444,WH=480,CNY=WH/CS,NC=CN*CNY,WLOOK=['grass','road','dirt','forest','field','wood','tile','check','carpet','cement','water','walk','parquet','dwood','lino','stone','soil','plat','rail','steel','car'],LK=Object.fromEntries(WLOOK.map((k,i)=>[k,i]));
+const WCOL={grass:'#4b5539',road:'#403f42',dirt:'#6b5640',forest:'#39452f',field:'#75643f',wood:'#6e4a32',tile:'#8d9a93',check:'#b8a88f',carpet:'#6b2f2b',cement:'#6a625b',water:'#2f4d57',walk:'#7b736a',parquet:'#7d5a38',dwood:'#4f3626',lino:'#8a8f7c',stone:'#6d6a66',soil:'#4e3a2a',plat:'#837a6e',rail:'#2f2a27',steel:'#4b4a4c',car:'#5a4a3e'};
+const WSTEP={plat:'cement',rail:'grass',car:'wood',parquet:'wood',dwood:'wood',soil:'grass',road:'cement',dirt:'grass',forest:'grass',field:'grass',walk:'cement'};
 /* name, middle, size, danger, kind */
 const asZone=([n,x,y,w,h,d,k])=>({n,x,y,w,h,d,k,x0:x-w/2,y0:y-h/2}),CORE=[['Willow Estate',62,69,66,66,1,'sub'],['Cedar Hill',234,69,66,66,1,'sub'],['Maple Court',234,223,66,66,1,'sub'],['Old Pine Forest',58,226,96,92,1,'woods'],["Harper's Farm",150,246,64,52,2,'farm'],['The Lantern Motel',226,140,34,26,2,'motel'],
   ['Scrapyard',94,143,34,18,2,'scrap'],["St. Agnes Hospital",150,40,44,32,3,'hospital'],['Checkpoint',30,150,34,32,3,'post'],['Main Street',150,150,74,66,3,'town']].map(asZone),
-  ZONES=[...CORE.map(z=>asZone([z.n,z.x+RIM,z.y+RIM,z.w,z.h,z.d,z.k])),...[['Airfield',58,34,84,48,3,'air'],['Hollow Dam Power',176,30,56,40,3,'power'],['Radio Hill',372,48,56,48,2,'radio'],['Sunset Drive-In',386,210,52,46,2,'drive'],['Mirror Lake',385,352,44,70,1,'lake'],['Lucky Land',270,388,64,46,3,'fair'],['Quiet Acres',52,381,56,44,2,'grave'],['Quarry',30,262,44,52,2,'quarry']].map(asZone)];
+  ZGEN=[...CORE.map(z=>asZone([z.n,z.x+RIM,z.y+RIM,z.w,z.h,z.d,z.k])),...[['Airfield',58,34,84,48,3,'air'],['Hollow Dam Power',176,30,56,40,3,'power'],['Radio Hill',372,48,56,48,2,'radio'],['Sunset Drive-In',386,210,52,46,2,'drive'],['Mirror Lake',385,352,44,70,1,'lake'],['Lucky Land',270,388,64,46,3,'fair'],['Quiet Acres',52,381,56,44,2,'grave'],['Quarry',30,262,44,52,2,'quarry']].map(asZone)],UZ=[],
+  ZONES=[...ZGEN.map(z=>z.k==='motel'?asZone([z.n,292,188,48,48,z.d,z.k]):z),{n:'Last Stop',d:3,k:'under',u:1,x:40,y:460,w:54,h:30,x0:13,y0:445}];
 /* the kinds of buildings: width, height, floor, wall colour, roof colour */
 const BUILD={cottage:[8,7,'wood','#8c6a45','#5b2f2a'],house:[12,9,'carpet','#7f8a74','#3f4a55'],shop:[11,8,'tile','#8a5a3a','#4a4642'],cabin:[7,6,'wood','#6e4a32','#4a3626'],barn:[12,10,'cement','#8c3a30','#3a3330'],hall:[18,12,'check','#7d776c','#45433f'],church:[9,13,'stone','#8f8a7d','#3b4148'],farmh:[13,9,'dwood','#b5ae9c','#6b3b2f'],garage:[10,8,'cement','#6f7a80','#4b5257'],gas:[10,7,'lino','#a5655a','#5b3a35'],diner:[13,8,'check','#8a9a98','#5f3a35'],greenh:[8,9,'soil','#7f9a90','#9cc4b8'],school:[18,11,'lino','#94603f','#4b4641'],lodge:[13,9,'dwood','#5e4028','#3c4a35'],trailer:[10,5,'lino','#a8a595','#8d9490'],shed:[5,5,'dwood','#77563a','#47433c'],police:[12,9,'tile','#5f6c78','#3a444d'],bar:[11,8,'dwood','#5b3a35','#3c2b2b'],library:[13,10,'parquet','#8a6a5a','#3f4a45'],villa:[16,11,'parquet','#b09c7c','#7a4632'],fired:[13,10,'cement','#9c3b30','#4a4642']};
 const FURN={cottage:['bed','stove','shelf','sofa'],house:['sofa','bed','stove','shelf','desk','plant'],shop:['shelf','shelf','vend','desk','shelf'],cabin:['bed','shelf','crates'],barn:['hay','crates','hay','cart'],hall:['bed','shelf','desk','locker','bench','crates'],church:['pew','pew','altar','bookcase'],farmh:['stove','bed','shelf','sofa','desk'],garage:['tools','tyres','workb','crates','locker'],gas:['goods','goods','vend','fridge'],diner:['kitchen','barcnt','juke','dining','vend'],greenh:['planter','planter','planter','barrow'],school:['sdesks','sdesks','bookcase','locker','desk'],lodge:['bunk','fire','sofa','shelf','chairs'],trailer:['bed','kitchen','telly','sofa'],shed:['tools','crates','workb','barrow'],police:['desk','filing','locker','safe','bench'],bar:['barcnt','juke','chairs','sofa','crates'],library:['bookcase','bookcase','desk','bookcase','plant'],villa:['bed2','sofa','piano','fire','china','kitchen','plant'],fired:['locker','tools','bunk','bench','kitchen']};
@@ -1514,8 +1515,8 @@ const SIGNS=['GROCERIES','HARDWARE','PHARMACY','BOOKS','TAILOR','RECORDS','TOYS'
 let WLD=null,wat=-1,wtick=0,wsave=0;const chunkPics=new Map;
 const hash=(x,y,s=0)=>{let h=Math.imul(x+s*7919,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
 const lookAt=(x,y)=>WLOOK[WLD.look[(y/T|0)*WN+(x/T|0)]]||'grass',houseAt=(x,y)=>WLD&&WLD.houses[WLD.bid[(y/T|0)*WN+(x/T|0)]-1]||null,under=z=>{if(!MAP.world)return false;const b=houseAt(z.x,z.y);return!!b&&b.a>.5};
-const ZTIP={sub:'Quiet. Wood and cloth in every house.',woods:'Plenty of wood, little ammo.',farm:'Fuel and wood. Keep your eyes open.',motel:'A bit of everything.',scrap:'The most scrap metal in the valley.',hospital:'Medicine and electronics. Very dangerous.',post:'Gunpowder and weapon parts. Very dangerous.',town:'Shops full of things, streets full of zombies.',air:'Fuel and weapon parts. Very dangerous.',power:'The most electronics in the valley. Very dangerous.',radio:'Electronics, and a long view.',drive:'Fuel and scrap metal. Tonight: you.',lake:'Quiet water. Cloth, wood and medicine.',fair:'Weapon parts and cloth. The rides still work. Very dangerous.',grave:'Cloth and medicine. The guests here stay longer.',quarry:'Gunpowder and scrap metal.'};
-const zoneAt=(x,y)=>{const a=x/T,b=y/T;return ZONES.find(z=>a>=z.x0&&b>=z.y0&&a<z.x0+z.w&&b<z.y0+z.h)||null};
+const ZTIP={sub:'Quiet. Wood and cloth in every house.',woods:'Plenty of wood, little ammo.',farm:'Fuel and wood. Keep your eyes open.',motel:'A bit of everything.',scrap:'The most scrap metal in the valley.',hospital:'Medicine and electronics. Very dangerous.',post:'Gunpowder and weapon parts. Very dangerous.',town:'Shops full of things, streets full of zombies.',air:'Fuel and weapon parts. Very dangerous.',power:'The most electronics in the valley. Very dangerous.',radio:'Electronics, and a long view.',drive:'Fuel and scrap metal. Tonight: you.',lake:'Quiet water. Cloth, wood and medicine.',fair:'Weapon parts and cloth. The rides still work. Very dangerous.',grave:'Cloth and medicine. The guests here stay longer.',quarry:'Gunpowder and scrap metal.',under:'Scrap metal and electronics. Dark, and very dangerous.'};
+const zoneAt=(x,y)=>{const a=x/T,b=y/T;return(b>WN?UZ:ZONES).find(z=>a>=z.x0&&b>=z.y0&&a<z.x0+z.w&&b<z.y0+z.h)||null},zoneGen=(x,y)=>{const a=x/T,b=y/T;return ZGEN.find(z=>a>=z.x0&&b>=z.y0&&a<z.x0+z.w&&b<z.y0+z.h)||null};
 const wildAt=(a,b)=>a<0||b<0||a>=CW||b>=CW||hyp(a-150,b-150)<62?2:1,dangerAt=(x,y)=>zoneAt(x,y)?.d||wildAt(x/T-RIM,y/T-RIM);
 /* ---------- More kinds of everything: trees, furniture, things in the street ---------- */
 const vmix=(a,b,t)=>a+(b-a)*t,vn=(x,y,s=0)=>{const a=Math.floor(x),b=Math.floor(y),q=x-a,w=y-b,u=q*q*(3-2*q),v=w*w*(3-2*w);return vmix(vmix(hash(a,b,s),hash(a+1,b,s),u),vmix(hash(a,b+1,s),hash(a+1,b+1,s),u),v)};
@@ -1671,9 +1672,9 @@ function roofArt(c,b,X,Y,w,h,x){
   else if(b.ey<.88){poly(c,'#17110f',X+w*.4,m+14,X+w*.52,m+8,X+w*.6,m+26,X+w*.5,m+40,X+w*.42,m+34);inkLine(c,'#6e4a30',4,[X+w*.41,m+22,X+w*.58,m+30])}
 }
 /* what both steps build with */
-function builder(WN,R,{G,look,bid,used,houses,props,spots},zoneAt,dangerAt){
+function builder(WN,R,{G,look,bid,used,houses,props,spots},zoneAt,dangerAt,HH=WN){
   const i_=(x,y)=>y*WN+x,pick=a=>a[R()*a.length|0];
-  const rect=(x,y,w,h,f)=>{for(let b=Math.max(0,y);b<Math.min(WN,y+h);b++)for(let a=Math.max(0,x);a<Math.min(WN,x+w);a++)f(i_(a,b),a,b)};
+  const rect=(x,y,w,h,f)=>{for(let b=Math.max(0,y);b<Math.min(HH,y+h);b++)for(let a=Math.max(0,x);a<Math.min(WN,x+w);a++)f(i_(a,b),a,b)};
   const put=(k,x,y,n,o)=>{for(let j=0;j<n;j++){const i=i_(x+j,y);if(x+j<1||x+j>WN-2||G[i]!==FLOOR||used[i]>1)return null}const p={k,tx:x,ty:y,n,x:(x+n/2)*T,y:(y+.5)*T+16,...o};for(let j=0;j<n;j++)G[i_(x+j,y)]=LOW;props.push(p);return p};
   const stash=(p,d,what)=>{p.lo=1;spots.push({k:'stash',id:spots.length,x:p.x,y:p.y-4,d,what})};
   const build=(k,x,y,side,name)=>{
@@ -1724,10 +1725,11 @@ function genCore(seed){
   return{G,look,bid,used,houses,props,spots,lamps,lines,motel,stop};
 }
 /* the old valley of 300 x 300 tiles keeps its exact layout in the middle; the land around it is added in a second step */
-function genWorld(seed,skip=[]){
-  const core=genCore(seed),G=new Uint8Array(WN*WN).fill(FLOOR),look=new Uint8Array(WN*WN),bid=new Uint16Array(WN*WN),used=new Uint8Array(WN*WN),{houses,spots,lamps,lines}=core;let props=core.props;
+function genWorld(seed,skip=[],av=[]){
+  const ZONES=ZGEN,zoneAt=zoneGen,dangerAt=(x,y)=>zoneAt(x,y)?.d||wildAt(x/T-RIM,y/T-RIM);
+  const core=genCore(seed),stop=core.stop,G=new Uint8Array(WN*WH).fill(FLOOR,0,WN*WN),look=new Uint8Array(WN*WH),bid=new Uint16Array(WN*WH),used=new Uint8Array(WN*WH),{houses,spots,lamps,lines}=core;let props=core.props;
   let s0=seed^0x51f15e;const R=(a=1,b=0)=>{s0=s0+0x6D2B79F5|0;let t=Math.imul(s0^s0>>>15,1|s0);t=t+Math.imul(t^t>>>7,61|t)^t;return b+((t^t>>>14)>>>0)/4294967296*(a-b)},pick=a=>a[R()*a.length|0];
-  const {i_,rect,put,stash,build}=builder(WN,R,{G,look,bid,used,houses,props,spots},zoneAt,dangerAt),inner=(x,y)=>x>=RIM&&y>=RIM&&x<RIM+CW&&y<RIM+CW;
+  const {i_,rect,put,stash,build}=builder(WN,R,{G,look,bid,used,houses,props,spots},zoneAt,dangerAt,WH),inner=(x,y)=>x>=RIM&&y>=RIM&&x<RIM+CW&&y<RIM+CW;
   for(let y=0;y<CW;y++)for(let x=0;x<CW;x++){const a=y*CW+x,i=i_(x+RIM,y+RIM);G[i]=core.G[a];look[i]=core.look[a];bid[i]=core.bid[a];used[i]=core.used[a]}
   const M=RIM*T;for(const b of houses){b.x+=RIM;b.y+=RIM;b.back+=RIM;b.door=[b.door[0]+RIM,b.door[1]+RIM]}for(const p of props){p.tx+=RIM;p.ty+=RIM;p.x+=M;p.y+=M}for(const s of spots){s.x+=M;s.y+=M}for(const l of lamps){l[1]+=M;l[2]+=M}for(const l of lines){l[0]+=RIM;l[1]+=RIM}
   // who stands on which tile, so that a road can clear its way
@@ -1799,24 +1801,82 @@ function genWorld(seed,skip=[]){
     else if(p.k==='bush')p.k=h<.36?'bush':h<.52?'bloom':h<.8?'tuft':'thorn';else if(p.k==='rock')p.k=h<.45?'rock':'boulder';else if(p.k==='car'){if(p.lo&&p.n===3)p.k='auto'}
     else if(b&&!p.nu){const l=b.sign&&SHOPALT[b.sign]&&(p.k==='shelf'||p.k==='desk'&&/CAFE|DINER|BAR/.test(b.sign))?SHOPALT[b.sign]:zoneAt(x*T,y*T)?.k==='hospital'&&p.k==='bed'?['hbed']:zoneAt(x*T,y*T)?.k==='hospital'&&p.k==='shelf'?['medsh']:ALT[p.k];if(l){let n=hash(x,y,33)*l.length|0;const o=once[b.i]??=new Set;while(o.has(l[n%l.length])&&n<20)n++;p.k=l[n%l.length];if(single.includes(p.k))o.add(p.k)}}
     else if(!b&&p.k==='crates'&&h<.45)p.k=h<.15?'tyres':h<.3?'barrels':'boxes'}
+  /* ----- the Lantern Motel, Last Stop and the railway. They come last and only take their own ground, so everything before them stays where it was ----- */
+  const N2=N1+1000,fix_={},stn=[],plates=[],keep=new Set(av),mine=(x,y)=>keep.has((x>>2)+(y>>2)*105);let nid=N2;
+  const lay=(k,x,y,n,loot,d,o)=>{const p=put(k,x,y,n,{nu:1,v:(x*7+y*3)%12,...o});if(p&&loot){stash(p,d,loot);spots[spots.length-1].id=nid}nid+=loot?1:0;return p};
+  /* rooms of a story map, set down at ox, oy; the walls between them and the open doorways */
+  const rooms_=(M,names,ox,oy,looks,house)=>{
+    const R_=names.map(k=>[k,...M.rooms[k]]),bidOf={};for(const[k,x,y,w,h,f]of R_){if(house&&k!=='yard'){const b=house(k,x-1+ox,y-1+oy,w+2,h+2);b.i=houses.push(b);bidOf[k]=b.i}rect(ox+x,oy+y,w,h,i=>{G[i]=FLOOR;look[i]=LK[looks[k]||f];bid[i]=bidOf[k]||0;used[i]=1})}
+    const floor=(x,y)=>R_.some(([,a,b,w,h])=>x>=a&&y>=b&&x<a+w&&y<b+h);
+    for(const top of[0,1])for(const[k,x,y,w,h]of R_)rect(ox+x-1,oy+y-1,w+2,h+2,(i,a,b)=>{if(floor(a-ox,b-oy)||top&&b!==oy+y-1)return;G[i]=WALL;used[i]=1;bid[i]=bidOf[k]||(top?0:bid[i]);look[i]=LK.cement});
+    const gap=(x,y)=>{const i=i_(ox+x,oy+y);G[i]=FLOOR;used[i]=2;if([LK.grass,LK.forest].includes(look[i]))look[i]=LK[house?'cement':'plat']};for(const[x,y]of M.cor)gap(x,y);for(const d of M.doors){gap(d.x,d.y);gap(d.x+d.h,d.y+1-d.h)}return gap;
+  };
+  { // the motel: every room of it, in the open
+    const ox=274,oy=170,X=271,Y=167,Q=43,H=41;let ok=true;rect(X,Y,Q,H,(i,x,y)=>{if(mine(x,y))ok=false});
+    if(ok){
+      const out=houses.filter(b=>b.x<X+Q&&b.y<Y+H&&b.x+b.w>X&&b.y+b.h>Y),spots_=[[X,Y,Q,H],...out.map(b=>[b.x,b.y,b.w,b.h])],hit=(x,y,n=1)=>spots_.some(([a,b,w,h])=>x+n>a&&y>=b&&x<a+w&&y<b+h);
+      for(const p of props)if(!gone.has(p)&&hit(p.tx,p.ty,p.n)){gone.add(p);for(let j=0;j<p.n;j++){G[i_(p.tx+j,p.ty)]=FLOOR;now.delete(i_(p.tx+j,p.ty))}}
+      for(let q=spots.length;q--;)if(hit(spots[q].x/T|0,spots[q].y/T|0))spots.splice(q,1);for(let q=lamps.length;q--;)if(hit(lamps[q][1]/T|0,(lamps[q][2]+20)/T|0))lamps.splice(q,1);
+      for(const[a,b,w,h]of spots_)rect(a,b,w,h,i=>{G[i]=FLOOR;if(look[i]!==LK.road)look[i]=LK.grass;bid[i]=0;used[i]=1});
+      const left_=houses.filter(b=>!out.includes(b)),to=new Uint16Array(houses.length+1);left_.forEach((b,i)=>{to[b.i]=i+1;b.i=i+1});for(let i=0;i<WN*WN;i++)if(bid[i])bid[i]=to[bid[i]];houses.splice(0,houses.length,...left_);
+      const M=MAPS.motel,names=['lobby','diner','rooms','yard','boiler','garage','laundry','store'],SIGN={lobby:'LANTERN MOTEL',diner:'DINER',garage:'GARAGE',laundry:'LAUNDRY'};
+      const gap=rooms_(M,names,ox,oy,{rooms:'wood',boiler:'cement',yard:'grass'},(k,x,y,w,h)=>{const b={k:['garage','boiler','store','laundry'].includes(k)?'garage':'mroom',x,y,w,h,a:1,side:'S',back:-1,sign:SIGN[k]||'',door:[x+(w>>1),y+h],nu:k,part:k};styleHouse(b);Object.assign(b,{wc:k==='diner'?'#93473a':'#8c6a45',rc:'#5b2f2a',rt:k==='diner'||k==='boiler'?5:0,mt:k==='diner'?1:2,sh:'#efe3c6',dc:'#a5332b',wp:{lobby:'#74594f',diner:'#6f4a42',rooms:'#5f6a52',laundry:'#5f7470'}[k]||'#5b5553',ey:.3});if(k==='lobby')b.ex=.1;return b});
+      for(const x of[11,12,13,14,15,18,19,20,21,22])for(const y of[10,21])G[i_(ox+x,oy+y)]=WALL;for(const w of M.wins){const a=ox+w.tx-w.dx,b=oy+w.ty-w.dy;if(G[i_(a,b)]===FLOOR&&!bid[i_(a,b)]&&!(w.room==='yard'))G[i_(ox+w.tx,oy+w.ty)]=WIN}
+      for(const[a,b]of[[16,30],[17,30],[34,14],[34,15],[0,15],[0,16],[16,0],[17,0]])gap(a,b);
+      // the ground around it: a forecourt with parked cars, paths to the doors
+      rect(ox-1,oy+31,37,7,i=>{look[i]=LK.cement});rect(ox+35,oy+10,3,28,i=>{look[i]=LK.cement});rect(ox+16,oy-3,2,3,i=>{look[i]=LK.dirt});rect(ox-3,oy+15,3,2,i=>{look[i]=LK.dirt});for(let y=oy+31;y<oy+40;y++)for(const x of[16,17]){const i=i_(ox+x,y);if(look[i]!==LK.road)look[i]=LK.cement}
+      const WHAT={desk:'desk',sofa:'sofa',booth:'sofa',bed:'bed',tank:'stove',car:'car',washer:'washers',crates:'crates'},SIDE={x:0};for(const p of M.props){if(p.k==='furnace'||p.tx>36)continue;const k=p.k==='car'?'auto':p.k,s=WHAT[p.k]&&SIDE.x++%4!==3;lay(k,ox+p.tx,oy+p.ty,p.n,s?WHAT[p.k]:0,2)}
+      for(const[k,x,y,n,l]of[['gclock',12,12,1],['flamp',21,12,1],['telly',18,12,2,'telly'],['bookcase',12,17,2],['dresser',1,11,2,'dresser'],['telly',8,11,2],['flamp',1,20,1],['wardrobe',9,20,2,'wardrobe'],['kitchen',24,10,2,'kitchen'],['fridge2',26,10,2,'fridge2'],['barcnt',29,10,2],['juke',33,18,1,'juke'],['workb',12,23,2,'workb'],['tyres',20,23,2],['barrels',12,29,2,'barrels'],['tools',18,23,2,'tools'],['goods',27,20,2,'goods'],['boxes',31,29,2,'boxes'],['shelf',23,28,2],['barrels',31,2,2],['fern',12,2,1],['planter',12,8,2],['planter',19,8,2],['campfire',14,6,1],['cabinet',10,28,1,'cabinet'],['tub',4,22,2]])lay(k,ox+x,oy+y,n,l,2);
+      for(const[x,v]of[[2,3],[8,8],[22,1],[29,6]])lay('auto',ox+x,oy+34,3,v%3?'car':0,2,{v});for(const x of[-1,20,36]){const p=lay('lamp',ox+x,oy+37,1);if(p)lamps.push(['yard',p.x,p.y-36])}
+      lay('msign',ox+12,oy+36,2);lay('pool',ox+2,oy+4,3);lay('bench2',ox+6,oy+6,2);lay('flowers',ox+1,oy+31,2);lay('flowers',ox+19,oy+31,2);lay('newsbox',ox+36,oy+17,1);lay('dumpster',ox+36,oy+24,2,'crates',2);lay('laundry',ox+27,oy-2,3);lay('bin',ox+36,oy+12,1);lay('vend',ox+22,oy+31,1,'vend',2);
+      fix_['plan-vac']=[ox+28,oy+5];
+    }
+  }
+  nid=N2+100;
+  /* under the ground: Last Stop, then the smaller stations, all in a strip below the map */
+  const down=(z,x0,y0,w,h)=>{UZ.push({...z,x:x0+w/2,y:y0+h/2,w,h,x0,y0,k:'under'})},lampsAt=(l,ox,oy)=>{for(const[x,y]of l)lamps.push(['yard',(ox+x+.5)*T,(oy+y+.5)*T])};UZ.length=0;
+  { const ox=14,oy=UY-1,M=MAPS.station;rooms_(M,['lobby','staff','shops','plat1','tracks','train','plat2','flood','work'],ox,oy,{});down({n:'Last Stop',d:3},ox-1,oy+2,54,30);
+    const WHAT={ticket:'desk',bench:'pew',locker:'locker',desk:'desk',news:'shelf',vend:'vend',seats:'sofa',cart:'cart',crates:'crates',lathe:'workb'};let q=0;for(const p of M.props){const s=WHAT[p.k]&&p.k!=='bench'&&(p.k!=='seats'||q++%2);lay(p.k,ox+p.tx,oy+p.ty,p.n,s?WHAT[p.k]:0,3)}
+    for(const[k,x,y,n,l]of[['stairs',25,23,2],['board',20,19,1],['filing',11,23,1,'filing'],['couch',9,28,2],['fridge',13,25,1,'fridge'],['goods',35,23,2,'goods'],['boxes',30,29,2,'boxes'],['workb',46,3,2,'workb'],['barrels',41,3,2,'barrels'],['tools',48,3,2,'tools'],['boxes',10,4,2,'boxes'],['bin',22,19,1],['bin',27,7,1],['flamp',28,29,1],['newsbox',15,29,1],['gclock',18,23,1]])lay(k,ox+x,oy+y,n,l,3);
+    lampsAt([[17,24],[26,28],[6,24],[12,28],[32,24],[39,28],[10,16],[20,16],[30,16],[41,16],[14,4],[24,4],[34,4],[15,9],[24,9],[32,9],[2,5],[42,4],[48,9]],ox,oy);
+    for(const x of[12,24,33])plates.push([(ox+x)*T,(oy+15)*T,'Platform 1',0]);plates.push([(ox+21.99)*T,(oy+22)*T,'Last Stop',1],[(ox+34)*T,(oy+22)*T,'Kiosk',1],[(ox+5.4)*T,(oy+22)*T,'Staff only',1],[(ox+42.5)*T,(oy+2)*T,'Workshop',1],[(ox+18.7)*T,(oy+3)*T,'Platform 2',0],[(ox+26)*T,(oy+3)*T,'Platform 2',0]);
+    plates.splice(0,3,...plates.slice(0,3).map(([x,,t,q])=>[x,(oy+20)*T,t,q]));fix_['plan-rail']=[ox+44,oy+10];stn.push({n:'Last Stop',u:true,in:[(ox+26)*T,(oy+24.4)*T],at:[(ox+20.5)*T,(oy+18.4)*T],near:stop?[stop.door[0],stop.door[1]+2]:[210,205]});}
+  const SUB=[['Willow Estate','Willow Estate','wood'],['Cedar Hill','Cedar Hill','check'],['Maple Court','Maple Court','carpet'],['St. Agnes Hospital','St. Agnes','tile'],['Lucky Land','Lucky Land','check']];
+  SUB.forEach(([zn,n,f],q)=>{
+    const ox=82+q*52,oy=UY+4,z=ZONES.find(z=>z.n===zn),m=q%2,hx=m?17:2,sx=m?4:22,floors=[[hx,2,13,4,'tile'],[sx,2,8,4,f],[0,8,34,4,'plat'],[0,12,34,3,'rail']],isF=(x,y)=>floors.some(([a,b,w,h])=>x>=a&&y>=b&&x<a+w&&y<b+h);
+    for(const[a,b,w,h,l]of floors){rect(ox+a,oy+b,w,h,i=>{G[i]=FLOOR;look[i]=LK[l];used[i]=1});rect(ox+a-1,oy+b-1,w+2,h+2,(i,x,y)=>{if(!isF(x-ox,y-oy)){G[i]=WALL;look[i]=LK.cement}})}
+    for(const x of[hx+2,hx+3,hx+9,hx+10,sx+3,sx+4])for(const y of[6,7]){const i=i_(ox+x,oy+y);G[i]=FLOOR;look[i]=LK.plat;used[i]=2}if(q%3!==1){const a=m?sx+8:hx+13,b=m?hx:sx;for(let x=a;x<b;x++)for(const y of[3,4]){const i=i_(ox+x,oy+y);G[i]=FLOOR;look[i]=LK.plat;used[i]=2}for(let x=a;x<b;x++)for(const y of[2,5])G[i_(ox+x,oy+y)]=WALL}
+    down({n:n+' station',d:2,st:1},ox-1,oy,36,17);
+    for(const[k,x,y,n,l]of[['stairs',hx+5,2,2],['ticket',hx,5,2,'desk'],['turn',hx+6,5,1],['turn',hx+8,5,1],['news',hx+10,2,3,'shelf'],['vend',hx+8,2,1,'vend'],['newsbox',hx+3,2,1],['locker',sx,2,2,'locker'],[['couch','desk','telly','hbed','arcade'][q],sx+5,2,2,['couch','desk','telly','hbed','arcade'][q]],['boxes',sx,5,2,q%2?'boxes':0],['filing',sx+3,2,1],['pillar',5,10,1],['pillar',12,10,1],['pillar',19,10,1],['pillar',26,10,1],['bench',8,8,2],['bench',21,8,2],['bin',11,8,1],['board',16,8,1],['cart',28,8,2,q%2?0:'cart'],['crates',1,8,2,'crates'],[['tyres','barrels','boxes','medsh','toys'][q],30,8,2,['tyres','barrels','boxes','medsh','toys'][q]]])lay(k,ox+x,oy+y,n,l,2,k==='pillar'?{nm:SUB[q][1].split(' ').find(a=>a!=='St.')}:0);
+    lampsAt([[hx+2,3],[hx+10,3],[sx+4,3],[4,9],[13,9],[22,9],[30,9]],ox,oy);plates.push([(ox+(m?26:10.99))*T,(oy+7)*T,n,1],[(ox+(m?14:21))*T,(oy+7)*T,n,1]);
+    stn.push({n,u:true,in:[(ox+hx+6)*T,(oy+3.4)*T],at:[(ox+16.5)*T,(oy+9.4)*T],near:[z.x|0,z.y|0]})});
+  /* free ground for w x h tiles, as near as possible to a point */
+  const room_=(cx,cy,w,h)=>{for(let i=0;i<9000;i++){const r=Math.sqrt(i)*.8,a=i*2.4,x=Math.round(cx+Math.cos(a)*r-w/2),y=Math.round(cy+Math.sin(a)*r-h/2);if(x<5||y<5||x+w>WN-5||y+h>WN-5)continue;let ok=true;rect(x,y,w,h,(i,a,b)=>{if(!ok)return;const p=now.get(i);if(bid[i]||used[i]>1||mine(a,b)||p&&!plants.includes(p.k)&&!['tuft','thorn','bloom','boulder'].includes(p.k)||!p&&G[i]!==FLOOR||look[i]===LK.water||look[i]===LK.road)ok=false});
+    if(!ok||houses.some(b=>b.door[0]>x-2&&b.door[0]<x+w+2&&b.door[1]>y-3&&b.door[1]<y+h+3))continue;rect(x,y,w,h,i=>{const p=now.get(i);if(p){gone.add(p);for(let j=0;j<p.n;j++){const q=i_(p.tx+j,p.ty);G[q]=FLOOR;now.delete(q)}}used[i]=1});return[x,y]}return null};
+  for(const s of stn){const at=room_(...s.near,4,4);if(!at)continue;const[x,y]=at;rect(x,y,4,4,i=>{if(look[i]!==LK.walk)look[i]=LK.walk});const p=lay('metro',x+1,y+1,2,0,0,{nm:s.n});if(p)now.set(i_(x+1,y+1),p);s.up=[(x+2)*T,(y+2.6)*T]}
+  // stops in the open: a platform, a piece of track between two buffers
+  for(const[zn,n,dx,dy]of[['Airfield','Airfield',0,0],["Harper's Farm",'Harper\'s Farm',0,0],['Mirror Lake','Mirror Lake',-24,0],['Quarry','Quarry',0,0],['The Lantern Motel','Lantern Motel',-10,-34],['Sunset Drive-In','Sunset Drive-In',0,-24]]){
+    const z=ZONES.find(z=>z.n===zn),at=room_(z.x+dx,z.y+dy,20,9);if(!at)continue;const[x,y]=at;rect(x+3,y+2,14,3,i=>{look[i]=LK.plat;used[i]=1});rect(x,y+5,20,3,i=>{look[i]=LK.rail;used[i]=1});
+    for(const[k,a,b,w,l]of[['shelter',5,2,3],['board',9,2,1],['stname',11,2,2],['bench2',14,2,2],['buffer',0,6,1],['buffer',19,6,1],['boxes',3,1,2,'boxes'],['bin',10,2,1]]){const p=lay(k,x+a,y+b,w,l,2,k==='stname'?{nm:n}:0);if(p)for(let j=0;j<w;j++)now.set(i_(x+a+j,y+b),p)}
+    const p=lay('lamp',x+4,y+2,1);if(p)lamps.push(['yard',p.x,p.y-36]);const q=[(x+9.5)*T,(y+3.4)*T];stn.push({n,u:false,at:q,up:q})}
+  stn.forEach((s,i)=>{s.i=i;if(!s.up)return;spots.push({k:'halt',s,x:s.at[0],y:s.at[1]});if(s.u)spots.push({k:'gate',s,x:s.up[0],y:s.up[1]},{k:'gate',s,out:1,x:s.in[0],y:s.in[1]})});
   seat(77);rect(0,0,WN,WN,(i,x,y)=>{if(Math.min(x,y,WN-1-x,WN-1-y)<2)G[i]=0});if(gone.size)props=props.filter(p=>!gone.has(p));
-  const{motel,stop}=core;
+  
   // sort everything into the pieces of ground it stands on
-  const cell=()=>Array.from({length:CN*CN},()=>[]),of=o=>Math.min(CN-1,o.y/T/CS|0)*CN+Math.min(CN-1,o.x/T/CS|0),cp=cell(),cs=cell(),cl=cell(),ch_=cell();for(const p of props)cp[of(p)].push(p);for(const p of spots)cs[of(p)].push(p);for(const l of lamps)cl[of({x:l[1],y:l[2]})].push(l);
+  const cell=()=>Array.from({length:NC},()=>[]),of=o=>Math.min(CNY-1,o.y/T/CS|0)*CN+Math.min(CN-1,o.x/T/CS|0),cp=cell(),cs=cell(),cl=cell(),ch_=cell();for(const p of props)cp[of(p)].push(p);for(const p of spots)cs[of(p)].push(p);for(const l of lamps)cl[of({x:l[1],y:l[2]})].push(l);
   for(const b of houses)ch_[of({x:(b.x+b.w/2)*T,y:(b.y+b.h/2)*T})].push(b);
-  if(motel)cs[of({x:motel.door[0]*T,y:motel.door[1]*T})].push({k:'gate',n:motel.name,x:motel.door[0]*T,y:(motel.door[1]+.5)*T});if(stop)cs[of({x:stop.door[0]*T,y:stop.door[1]*T})].push({k:'gate',n:stop.name,x:stop.door[0]*T,y:(stop.door[1]+.5)*T});
   // how many zombies live in each piece
-  const base=new Uint8Array(CN*CN);for(let c=0;c<CN*CN;c++){const x=(c%CN+.5)*CS*T,y=((c/CN|0)+.5)*CS*T,d=dangerAt(x,y),h=ch_[c].length,q=R();base[c]=d===3?5+h*2+(q<.5):d===2?3+h*2+(q<.5):Math.min(6,1+h*2+(q<.6))}
+  const base=new Uint8Array(NC);for(let c=CN*CN;c<NC;c++){const x=(c%CN)*CS,y=(c/CN|0)*CS;let n=0;rect(x,y,CS,CS,i=>{n+=G[i]===FLOOR});base[c]=n<14?0:(x<78?3:1)+(n>70?2:0)}for(let c=0;c<CN*CN;c++){const x=(c%CN+.5)*CS*T,y=((c/CN|0)+.5)*CS*T,d=dangerAt(x,y),h=ch_[c].length,q=R();base[c]=d===3?5+h*2+(q<.5):d===2?3+h*2+(q<.5):Math.min(6,1+h*2+(q<.6))}
   // the map picture: one point per tile
-  const img=document.createElement('canvas');img.width=img.height=WN;{const c=img.getContext('2d'),m=c.createImageData(WN,WN),col=h=>[1,3,5].map(q=>parseInt(h.substr(q,2),16)),C=WLOOK.map(k=>col(WCOL[k])),pine=new Map(props.filter(p=>p.k==='pine').map(p=>[i_(p.tx,p.ty),TREEMAP[p.t]||[38,50,32]]));for(let i=0;i<WN*WN;i++){const b=houses[bid[i]-1],q=b?col(G[i]===WALL||G[i]===WIN?'#1b1716':b.sign?'#c9793c':'#a08f78'):pine.has(i)?pine.get(i):look[i]===LK.road?[150,143,132]:C[look[i]];m.data.set([...q,255],i*4)}c.putImageData(m,0,0)}
-  const fog=document.createElement('canvas');fog.width=fog.height=CN;
-  return{seed,grid:G,look,bid,houses,props,cp,cs,cl,ch:ch_,lines,base,pop:base.slice(),graves:[],img,fog,seen:new Uint8Array(CN*CN),pc:new Map,mast:null,st:{},home:null,found:[],n:N1+1000,extra,skip:skip.join(),cut:[],respawn:60};
+  const img=document.createElement('canvas');img.width=WN;img.height=WH;{const c=img.getContext('2d'),m=c.createImageData(WN,WH),col=h=>[1,3,5].map(q=>parseInt(h.substr(q,2),16)),C=WLOOK.map(k=>col(WCOL[k])),pine=new Map(props.filter(p=>p.k==='pine').map(p=>[i_(p.tx,p.ty),TREEMAP[p.t]||[38,50,32]]));for(let i=0;i<WN*WH;i++){const b=houses[bid[i]-1],q=i>=WN*WN&&(!G[i]||G[i]===WALL)?[27,22,21]:b?col(G[i]===WALL||G[i]===WIN?'#1b1716':b.sign?'#c9793c':'#a08f78'):pine.has(i)?pine.get(i):look[i]===LK.road?[150,143,132]:C[look[i]];m.data.set([...q,255],i*4)}c.putImageData(m,0,0)}
+  const fog=document.createElement('canvas');fog.width=CN;fog.height=CNY;
+  return{seed,grid:G,look,bid,houses,props,cp,cs,cl,ch:ch_,lines,base,pop:base.slice(),graves:[],img,fog,seen:new Uint8Array(NC),pc:new Map,mast:null,st:{},home:null,found:[],n:N2+600,extra,skip:skip.join(),av,stn:stn.filter(s=>s.up),plates,fixed:fix_,ln:[],sf:[],cut:[],respawn:60};
 }
-function worldReady(seed,skip=[]){if(!WLD||WLD.seed!==seed||WLD.skip!==skip.join())WLD=genWorld(seed,skip);chunkPics.clear();wat=-1;for(const b of WLD.houses)b.a=1}
+function worldReady(seed,skip=[],av=[]){if(!WLD||WLD.seed!==seed||WLD.skip!==skip.join()||WLD.av.join()!==av.join())WLD=genWorld(seed,skip,av);chunkPics.clear();wat=-1;for(const b of WLD.houses)b.a=1}
 /* objects near the player go into the same lists the other maps use */
 function nearWorld(){
   const cx=P.x/T/CS|0,cy=P.y/T/CS|0,k=cy*CN+cx;if(k===wat)return;wat=k;const p=[],s=[],l=[],h=[];
-  for(let y=Math.max(0,cy-2);y<=Math.min(CN-1,cy+2);y++)for(let x=Math.max(0,cx-2);x<=Math.min(CN-1,cx+2);x++){const c=y*CN+x;p.push(...WLD.cp[c]);s.push(...WLD.cs[c]);l.push(...WLD.cl[c]);h.push(...WLD.ch[c]);if(hyp(x-cx,y-cy)<1.6&&!WLD.seen[c]){WLD.seen[c]=1;WLD.fogOld=true}}
+  for(let y=Math.max(0,cy-2);y<=Math.min(CNY-1,cy+2);y++)for(let x=Math.max(0,cx-2);x<=Math.min(CN-1,cx+2);x++){const c=y*CN+x;p.push(...WLD.cp[c]);s.push(...WLD.cs[c]);l.push(...WLD.cl[c]);h.push(...WLD.ch[c]);if(hyp(x-cx,y-cy)<1.6&&!WLD.seen[c]){WLD.seen[c]=1;WLD.fogOld=true}}
   for(const o of s)if(o.k==='stash'&&emptied(o)&&WLD.t-WLD.st[o.id]>EMPTYFOR&&hyp(o.x-P.x,o.y-P.y)>1000)delete WLD.st[o.id];
   {const b=chestSpot();if(b)s.push(b);if(WLD.supply)s.push({k:'supply',x:WLD.supply.x,y:WLD.supply.y});for(const m of WLD.pm)if(hyp(m.x-P.x,m.y-P.y)<1700)s.push(m)}PROPS.splice(0,PROPS.length,...p);SPOTS.splice(0,SPOTS.length,...s);LAMPS.splice(0,LAMPS.length,...l);WLD.near=h;
 }
@@ -1898,8 +1958,8 @@ function windowArt(c,X,Y,x,y,o,inn){
   if(o.ex<.4&&o.k!=='barn'&&o.k!=='hall'){box(c,'#6b4630',X+7,Y+34,30,7,1);for(let n=0;n<6;n++){oval(c,'#4f6f3c',X+10+n*5,Y+33,3.5,3);oval(c,['#d98a8a','#d8c26a','#efe3c6'][(n+x)%3],X+10+n*5,Y+31,2)}}
 }
 function paintPiece(c,X0,Y0){
-  c.setTransform(GS,0,0,GS,-X0*T*GS,-Y0*T*GS);c.globalAlpha=1;const{look,grid:G,bid,houses}=WLD,SM=WLD.seed%997,x0=Math.max(0,X0-1),y0=Math.max(0,Y0-1),x1=Math.min(WN,X0+CS+1),y1=Math.min(WN,Y0+CS+1);box(c,'#1d1814',X0*T,Y0*T,CS*T,CS*T);
-  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*WN+x,k=WLOOK[look[i]],X=x*T,Y=y*T,h=hash(x,y),h2=hash(x,y,1),h3=hash(x,y,2);if(!G[i]||G[i]===WALL||G[i]===WIN)continue;box(c,WCOL[k],X,Y,T,T);if(k==='grass'||k==='forest')groundTint(c,x,y,X,Y,k,SM);
+  c.setTransform(GS,0,0,GS,-X0*T*GS,-Y0*T*GS);c.globalAlpha=1;const{look,grid:G,bid,houses}=WLD,SM=WLD.seed%997,x0=Math.max(0,X0-1),y0=Math.max(0,Y0-1),x1=Math.min(WN,X0+CS+1),y1=Math.min(WH,Y0+CS+1),deep=Y0>=WN;box(c,deep?'#0f0c0b':'#1d1814',X0*T,Y0*T,CS*T,CS*T);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*WN+x,k=WLOOK[look[i]],X=x*T,Y=y*T,h=hash(x,y),h2=hash(x,y,1),h3=hash(x,y,2);if(!G[i]||G[i]===WALL||G[i]===WIN)continue;box(c,WCOL[k],X,Y,T,T);if(k==='plat'||k==='rail'||k==='car'||deep&&k==='water'){paintStation(c,k,x,y,X,Y);continue}if(k==='grass'||k==='forest')groundTint(c,x,y,X,Y,k,SM);
     if(k==='grass')for(const[q,a,b]of[[-1,0,22],[1,44,22],[-WN,22,0],[WN,22,44]])if(look[i+q]===LK.forest)for(let n=0;n<3;n++)oval(c,WCOL.forest,X+a+(b===22?0:n*16-16),Y+b+(b===22?n*16-16:0),9+hash(x,y,n+a)*7,8+hash(x,y,n+b)*6);
     if(k==='grass'||k==='forest'){c.globalAlpha=.5;oval(c,h<.5?'#556043':'#3f4a31',X+h2*44,Y+h3*44,18+h*14,10+h*8);c.globalAlpha=1;c.lineWidth=2;for(let n=0;n<(k==='forest'?2:3);n++){const a=X+hash(x,y,3+n)*40,b=Y+6+hash(x,y,6+n)*36;c.strokeStyle=n%2?'#687450':'#39422b';c.beginPath();c.moveTo(a-2,b-5);c.lineTo(a,b);c.lineTo(a+3,b-6);c.stroke()}if(k==='forest'&&h2>.9)for(let n=0;n<4;n++)oval(c,n%2?'#7a5a34':'#8a4a30',X+hash(x,y,n+20)*40,Y+hash(x,y,n+25)*40,3,2);if(k==='grass'&&h2>.985){oval(c,'#57646b',X+22,Y+24,15,8);oval(c,'#7d929d',X+17,Y+21,6,2.500)}if(k==='forest'&&h<.3)oval(c,'#5a4a30',X+h2*40,Y+h3*40,5,2.5);if(k==='grass'&&h>.94)oval(c,h2<.5?'#d8c26a':'#c9b8d8',X+h2*40,Y+h3*40,2.4)}
     else if(k==='road'){if(h<.22){c.strokeStyle='#2f2e31';c.lineWidth=1.5;c.beginPath();let a=X+h2*40,b=Y+h3*30;c.moveTo(a,b);for(let n=0;n<3;n++)c.lineTo(a+=hash(x,y,9+n)*24-12,b+=hash(x,y,12+n)*14);c.stroke()}if(h>.9)oval(c,'#37363a',X+22,Y+22,14,8);if(h2>.985){oval(c,'#2b2a2d',X+22,Y+22,14,11);oval(c,'#55535a',X+22,Y+21,12,9);for(let n=0;n<3;n++)box(c,'#3a393d',X+14,Y+16+n*4,16,1.5)}else if(h2>.955){oval(c,'#4b5a66',X+20,Y+24,17,9);oval(c,'#6d8291',X+15,Y+21,7,3)}else if(h3>.975){box(c,'#cfc6b0',X+10,Y+14,11,8);box(c,'#b8ae97',X+22,Y+24,9,7)}}
@@ -1916,19 +1976,20 @@ function paintPiece(c,X0,Y0){
     else if(k==='soil'){for(let n=0;n<3;n++){box(c,'#3f2e21',X,Y+5+n*14,T,5);oval(c,'#6a5238',X+hash(x,y,n+4)*40,Y+4+n*14,3,1.500)}}
     else if(k==='carpet'){const q=houses[bid[i]-1]?.ex||0;if(q>.33){box(c,q>.66?'#3d5049':'#6a5a3c',X,Y,T,T);c.fillStyle=q>.66?'#49605a':'#7a6a48'}else c.fillStyle='#7a3a30';if(q>.8){for(let n=0;n<4;n++)c.fillRect(X+4+n*11,Y,4,T)}else{c.beginPath();c.moveTo(X+22,Y+6);c.lineTo(X+38,Y+22);c.lineTo(X+22,Y+38);c.lineTo(X+6,Y+22);c.fill()}}
     else if(h<.35){c.strokeStyle='#4d4640';c.lineWidth=1.5;c.beginPath();c.moveTo(X+h2*40,Y);c.lineTo(X+h3*40,Y+40);c.stroke()}
-    if(k==='grass'||k==='forest'||k==='road'||k==='dirt'||k==='water'||k==='walk'||k==='cement')groundMore(c,x,y,X,Y,k,look,i,SM);
+    if(!deep&&(k==='grass'||k==='forest'||k==='road'||k==='dirt'||k==='water'||k==='walk'||k==='cement'))groundMore(c,x,y,X,Y,k,look,i,SM);
     if(h2<.018||(bid[i]&&h2<.1)){c.globalAlpha=.35;oval(c,'#3b0d0c',X+h*40,Y+h3*40,6+h3*12,3+h*6);c.globalAlpha=1}}
   for(const[x,y,w,h]of WLD.lines){if(x>x1||y>y1||x+w<x0||y+h<y0||Math.min(w,h)<4)continue;const H=w>h;for(let a=0;a<Math.max(w,h);a+=2){const X=H?x+a:x+w/2,Y=H?y+h/2:y+a;if(X<x0-1||Y<y0-1||X>x1||Y>y1)continue;let cross=false;for(const[u,v,o,p]of WLD.lines)if((o>p)!==H&&X>=u-1&&X<u+o&&Y>=v-1&&Y<v+p)cross=true;if(!cross)box(c,'#a8996a',X*T+(H?6:-2),Y*T+(H?-2:6),H?34:4,H?4:34)}}
   rugs(c,X0,Y0);
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*WN+x,v=G[i];if(v!==WALL&&v!==WIN)continue;const X=x*T,Y=y*T,b=G[i+WN],face=b&&b!==WALL&&b!==WIN,ho=houses[bid[i]-1],w=ho?.wc||'#756a60';box(c,'#2b211d',X,Y,T,T);box(c,'#382c26',X+3,Y+3,T-6,T-6);
-    if(face){const inn=ho&&bid[i+WN]===ho.i;wallArt(c,X,Y,x,y,inn?ho.wp:w,inn?6:ho?.mt||0);box(c,'#00000030',X,Y+9,T,5);box(c,'#00000038',X,Y+36,T,8);if(v!==WIN&&ho)inn?wallHang(c,X,Y,x,y,ho):wallOut(c,X,Y,x,y,ho);box(c,'#00000044',X,Y+T,T,9);if(v===WIN){box(c,'#2b1f18',X+7,Y+13,30,21,2);box(c,hash(x,y)<.12?'#d9a441':'#22333b',X+10,Y+16,24,15);box(c,'#2b1f18',X+20.5,Y+16,3,15);box(c,'#ffffff22',X+12,Y+17,5,13);if(ho)windowArt(c,X,Y,x,y,ho,bid[i+WN]===ho.i)}}
+    if(face){const inn=ho&&bid[i+WN]===ho.i;if(deep)deepWall(c,X,Y,x,y);else wallArt(c,X,Y,x,y,inn?ho.wp:w,inn?6:ho?.mt||0);box(c,'#00000030',X,Y+9,T,5);box(c,'#00000038',X,Y+36,T,8);if(v!==WIN&&ho)inn?wallHang(c,X,Y,x,y,ho):wallOut(c,X,Y,x,y,ho);box(c,'#00000044',X,Y+T,T,9);if(v===WIN){box(c,'#2b1f18',X+7,Y+13,30,21,2);box(c,hash(x,y)<.12?'#d9a441':'#22333b',X+10,Y+16,24,15);box(c,'#2b1f18',X+20.5,Y+16,3,15);box(c,'#ffffff22',X+12,Y+17,5,13);if(ho)windowArt(c,X,Y,x,y,ho,bid[i+WN]===ho.i)}}
     else if(v===WIN){box(c,'#22333b',X+12,Y+4,20,T-8,2);box(c,'#5f8593',X+18,Y+6,4,T-12)}}
+  for(const q of WLD.plates)if(Math.abs(q[1]/T-Y0-CS/2)<CS)plateArt(c,q);
   for(const n of[0,1,2,3,4,5,6,7,8]){const q=WLD.cp[(Y0/CS+(n/3|0)-1)*CN+X0/CS+n%3-1];if(q&&X0/CS+n%3-1>=0&&X0/CS+n%3-1<CN)for(const p of q)oval(c,'#00000048',p.x+4,p.y+4,p.k==='pine'?24:p.k==='lamp'||p.k==='pole'||p.k==='flag'||p.k==='flamp'?8:p.k==='tuft'||p.k==='reeds'?0:p.n*T/2,p.k==='pine'?11:p.k==='lamp'?4:13)}
 }
 function drawPieces(c){
-  const w=vw/scale/2+14,h=vh/scale/2+14,q=CS*T,a0=Math.max(0,(cam.x-w)/q|0),b0=Math.max(0,(cam.y-h)/q|0),a1=Math.min(CN-1,(cam.x+w)/q|0),b1=Math.min(CN-1,(cam.y+h)/q|0);for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)c.drawImage(pictureOf(b*CN+a),a*q,b*q,q+.6,q+.6);
+  const w=vw/scale/2+14,h=vh/scale/2+14,q=CS*T,a0=Math.max(0,(cam.x-w)/q|0),b0=Math.max(0,(cam.y-h)/q|0),a1=Math.min(CN-1,(cam.x+w)/q|0),b1=Math.min(CNY-1,(cam.y+h)/q|0);for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++)c.drawImage(pictureOf(b*CN+a),a*q,b*q,q+.6,q+.6);
   // pieces just outside the picture are painted ahead of time, one per frame
-  for(let b=Math.max(0,(cam.y-h-200)/q|0);b<=Math.min(CN-1,(cam.y+h+200)/q|0);b++)for(let a=Math.max(0,(cam.x-w-200)/q|0);a<=Math.min(CN-1,(cam.x+w+200)/q|0);a++)if(!chunkPics.has(b*CN+a)){pictureOf(b*CN+a);return}
+  for(let b=Math.max(0,(cam.y-h-200)/q|0);b<=Math.min(CNY-1,(cam.y+h+200)/q|0);b++)for(let a=Math.max(0,(cam.x-w-200)/q|0);a<=Math.min(CN-1,(cam.x+w+200)/q|0);a++)if(!chunkPics.has(b*CN+a)){pictureOf(b*CN+a);return}
 }
 /* trees are drawn once into small pictures */
 const pinePics=[];function pinePic(v){
@@ -1951,7 +2012,7 @@ function drawRoofs(list){const me=houseAt(P.x,P.y);for(const b of WLD.near)list.
 function drawRoof(c,b,me){
   {b.a+=((b===me||state==='build'?0:1)-b.a)*.16;const X=b.x*T-7,Y=b.y*T-16,w=b.w*T+14,h=(b.h-1)*T+24,x=X+w/2,y=Y+h/2;if(b.a<.02||Math.abs(x-cam.x)>vw/scale/2+w/2||Math.abs(y-cam.y)>vh/scale/2+h/2)return;
     c.globalAlpha=b.a;box(c,'#00000055',X+5,Y+h-4,w-10,10);box(c,shade(b.rc,-.35),X,Y,w,h,4);roofArt(c,b,X,Y,w,h,x);if(b.a<.02)return;
-    if(b.side==='N')box(c,b.dc,(b.door[0]-1)*T-6,Y-5,T*2+12,17,3);else if(b.sign&&b.k!=='church'&&b.k!=='hall')for(let n=0,q=(w-24)/12;n<12;n++)box(c,n%2?'#e6dcc2':b.dc,X+12+n*q,Y+h-7,q+.5,14,2);box(c,b.dc,b.back===b.x?X-6:X+w-10,(b.y+(b.h>>1))*T-12,16,T*2+4,3);
+    if(b.side==='N')box(c,b.dc,(b.door[0]-1)*T-6,Y-5,T*2+12,17,3);else if(b.sign&&b.k!=='church'&&b.k!=='hall'&&!b.part)for(let n=0,q=(w-24)/12;n<12;n++)box(c,n%2?'#e6dcc2':b.dc,X+12+n*q,Y+h-7,q+.5,14,2);if(!b.part)box(c,b.dc,b.back===b.x?X-6:X+w-10,(b.y+(b.h>>1))*T-12,16,T*2+4,3);
     if(b.sign){c.font='800 25px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';const q=c.measureText(b.sign).width+26;box(c,'#1d1512',x-q/2,Y+h-37,q,31,4);c.fillStyle=b.name?OR:'#f6e7cf';c.fillText(b.sign,x,Y+h-13)}c.globalAlpha=1}
 }
 function glowWorld(c){
@@ -1980,7 +2041,7 @@ function pack(m){const rest={},got={};for(const k of MK)if(m[k]){const n=Math.mi
 /* where to find what: chances are weights, the area adds its own */
 const LOOT={bed:{cloth:6,med:1,wood:4},sofa:{cloth:6,elec:2,wood:4},desk:{wood:4,elec:3,cloth:2,powder:4,parts:2},shelf:{wood:5,cloth:2,med:2,elec:2,scrap:2,powder:2},stove:{scrap:7,med:2,fuel:1},hay:{wood:5,cloth:3,fuel:2},crates:{wood:9,scrap:4,powder:2,fuel:1,parts:1,elec:1},vend:{elec:4,scrap:4},locker:{med:3,cloth:3,powder:3,parts:3},cart:{scrap:4,wood:6,fuel:1},car:{scrap:7,fuel:4,elec:1.6,parts:.7},cabinet:{med:6,elec:5},stall:{cloth:3,parts:2,powder:2,elec:2},logs:{wood:1}};
 for(const[k,l]of Object.entries({bed:['hbed','bed2','bunk','tub'],sofa:['couch','chairs','telly','pew'],desk:['dresser','piano','dining','sdesks','altar','barcnt','pooltab','table'],shelf:['bookcase','wardrobe','china','goods','toys'],locker:['filing','safe'],cabinet:['medsh','toilet'],stove:['kitchen','fire','fridge2','washers','fridge'],hay:['hayr','coop'],crates:['barrels','boxes','woodpile','dumpster','stand'],vend:['juke','arcade'],cart:['workb','tools','tyres','barrow','planter'],car:['camper','truck','tractor']}))for(const a of l)LOOT[a]=LOOT[k];
-const AREALOOT={sub:{cloth:1,wood:3,elec:1},woods:{wood:3},farm:{wood:2,fuel:2,cloth:1},motel:{cloth:2,med:1},scrap:{scrap:4,fuel:3},hospital:{med:7,elec:7},post:{powder:6,parts:2},town:{wood:2,cloth:2,med:2,elec:4,powder:1},air:{fuel:4,parts:4,elec:3},power:{elec:12,scrap:3},radio:{elec:8,scrap:2},drive:{fuel:3,scrap:2,elec:3},lake:{cloth:2,med:3,wood:2},fair:{cloth:2,parts:4,powder:3,elec:2},grave:{cloth:2,med:3,powder:1},quarry:{powder:5,scrap:4,fuel:1}},PILE={wood:[4,7],scrap:[4,8],cloth:[2,4],elec:[2,3],fuel:[1,2],med:[1,2],powder:[2,5],parts:[1,2]};
+const AREALOOT={sub:{cloth:1,wood:3,elec:1},woods:{wood:3},farm:{wood:2,fuel:2,cloth:1},motel:{cloth:2,med:1},scrap:{scrap:4,fuel:3},hospital:{med:7,elec:7},post:{powder:6,parts:2},under:{scrap:6,elec:6,parts:2},town:{wood:2,cloth:2,med:2,elec:4,powder:1},air:{fuel:4,parts:4,elec:3},power:{elec:12,scrap:3},radio:{elec:8,scrap:2},drive:{fuel:3,scrap:2,elec:3},lake:{cloth:2,med:3,wood:2},fair:{cloth:2,parts:4,powder:3,elec:2},grave:{cloth:2,med:3,powder:1},quarry:{powder:5,scrap:4,fuel:1}},PILE={wood:[4,7],scrap:[4,8],cloth:[2,4],elec:[2,3],fuel:[1,2],med:[1,2],powder:[2,5],parts:[1,2]};
 function rollLoot(s){
   const w={...LOOT[s.what]};if(s.what!=='logs')for(const[k,n]of Object.entries(AREALOOT[zoneAt(s.x,s.y)?.k]||{}))w[k]=(w[k]||0)+n;const o={},n=s.what==='logs'?2:s.d>2?2+(Math.random()<.5):(Math.random()<(s.d>1?.95:.88))+(Math.random()<.45)+(Math.random()<.15*s.d),hos=s.d>2&&zoneAt(s.x,s.y)?.k==='hospital';if(hos)w.wood=w.cloth=0;
   for(let i=0;i<n;i++){let q=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((q-=w[k])<=0){const[a,b]=PILE[k];addMat(o,k,Math.round((a+(Math.random()*(b-a+1)|0))*(s.d>2?1.5:1)));break}}if(!WLD.mast&&!WLD.made&&!o.wood&&!o.scrap){const k=(WLD.bag.wood||0)<10&&(WLD.bag.scrap||0)>=(WLD.bag.wood||0)?'wood':'scrap';addMat(o,k,4)}return o;
@@ -2021,7 +2082,7 @@ const canPay=c=>Object.keys(c).every(k=>have(k)>=c[k]);
 function payMats(c){for(const k in c){const n=Math.min(c[k],WLD.bag[k]||0);if(n)addMat(WLD.bag,k,-n);if(c[k]>n)addMat(WLD.chest.m,k,n-c[k])}}
 let sackAt=false,sackPick='',craftT=[];const CRAFT=2000,stopCraft=()=>{craftT.forEach(clearTimeout);craftT=[];for(const b of document.querySelectorAll('.make.busy'))b.classList.remove('busy')};
 function openSack(chest){
-  if(state==='play')pause();if(state!=='paused'||!MAP.world)return;brewing=false;bench='';WLD.tale.bag=true;sackAt=!!chest;sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent=chest?'Chest':'Backpack';drawSack();$('sack').scrollTop=0;
+  if(state==='play')pause();if(state!=='paused'||!MAP.world)return;trainAt=null;brewing=false;bench='';WLD.tale.bag=true;sackAt=!!chest;sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent=chest?'Chest':'Backpack';drawSack();$('sack').scrollTop=0;
 }
 function grid_(p,m,n,tap,say_){
   const r=el(p,'div','','slots');let i=0;for(const k of MK)for(let q=m[k]||0,z=n?STUFF[k][1]:1e9;q>0;q-=z){const v=Math.min(q,z),b=el(r,'button','',sackPick===k&&!sackAt?'on':'');b.innerHTML=micon(k);el(b,'b',String(v));b.dataset.tip='mat:'+k;b.setAttribute('aria-label',say_(k,Math.min(v,STUFF[k][1])));b.onclick=()=>tap(k,v);i++}
@@ -2037,7 +2098,7 @@ function makeRow(o,n,d,c,f,use,icon,done){
 }
 function drawSack(){
   stopCraft();const o=$('sackb'),W_=WLD,done=()=>{S.ui();drawSack()};o.textContent='';
-  if(brewing){drawBrew(o);return}if(bench){drawGunBench(o);return}
+  if(brewing){drawBrew(o);return}if(bench){drawGunBench(o);return}if(trainAt){drawTrains(o);return}
   if(sackAt){
     const g_=W_.chest.g;el(o,'h3','In the chest');if(!slotsOf(W_.chest.m)&&!g_.length)el(o,'p','Nothing yet. There is room for everything.');grid_(o,W_.chest.m,0,k=>{const n=Math.min(W_.chest.m[k],STUFF[k][1],spaceFor(k));if(!n){S.no();return}addMat(W_.chest.m,k,-n);addMat(W_.bag,k,n);done()},(k,v)=>`Take ${v} ${STUFF[k][0]}`);
     if(g_.length)gunGrid(o,g_,0,(w,i)=>{const sp=P.guns.findIndex(q=>q.spare);if(sp>=0)P.guns[sp]=w,P.gi=sp,g_.splice(i,1);else if(P.guns.length<gunSlots()){P.guns.push(w);g_.splice(i,1);P.gi=P.guns.length-1}else{const x=P.guns[P.gi];P.guns[P.gi]=w;g_[i]=x}P.rl=0;done()},'Take');
@@ -2049,7 +2110,7 @@ function drawSack(){
   else if(sackPick&&W_.bag[sackPick]){const m=STUFF[sackPick],n=(W_.bag[sackPick]-1)%m[1]+1,d=el(o,'div','','info');el(d,'b',m[0]);el(d,'span',m[3]);const b=el(d,'button','Throw away '+n);b.onclick=()=>{addMat(W_.bag,sackPick,-n);if(!W_.bag[sackPick])sackPick='';done()}}
   el(o,'h3','Make by hand');for(const[n,d,c,f,use]of HAND)makeRow(o,n,d,c,f,use);
 }
-const closeSack=()=>{brewing=false;bench='';stopCraft();show('');$('hud').hidden=false;hc={};saveWorld();resume()};
+const closeSack=()=>{trainAt=null;brewing=false;bench='';stopCraft();show('');$('hud').hidden=false;hc={};saveWorld();resume()};
 /* ---------- What zombies leave behind ---------- */
 const CARRY={z:{cloth:3,scrap:3,wood:4,powder:5,med:1,elec:1},brute:{scrap:4,parts:3,powder:3,fuel:2}};
 function dropLoot(z){
@@ -2119,7 +2180,7 @@ function mendUse(){
 /* ---------- Build mode: the game stands still, tap a tile to place, drag to look around ---------- */
 let kitC=0,kitK='mast',kitSel=null,kitNote='',bcam={x:0,y:0},bdrag=null;
 function startBuild(){
-  if(state!=='play'||call||P.down>0)return;if(zs.some(z=>!z.dead&&!z.idle&&hyp(z.x-P.x,z.y-P.y)<330)){S.no();toast('Zombies are too close to build');return}
+  if(state!=='play'||call||P.down>0)return;if(deepP()){S.no();toast('You cannot build underground');return}if(zs.some(z=>!z.dead&&!z.idle&&hyp(z.x-P.x,z.y-P.y)<330)){S.no();toast('Zombies are too close to build');return}
   releaseInput();state='build';kitSel=null;kitNote='';if(!WLD.mast){kitC=0;kitK='mast'}else if(kitK==='mast'){kitC=1;kitK='wall'}bcam={x:P.x,y:P.y+vh*.13/scale};if(msgT>0){msgT=0;$('msg').classList.remove('on')}S.ui();$('hud').hidden=true;$('kit').hidden=false;drawKit();
 }
 function endBuild(){if(state!=='build')return;state='play';bdrag=null;$('kit').hidden=true;$('hud').hidden=false;hc={};wat=-1;flowKey=-1;releaseInput();S.ui();saveWorld()}
@@ -2234,7 +2295,7 @@ function learn(k){if(knows(k))return false;WLD.bp.push(k);if(!noXp()){plans.push
 const apart=w=>{const o={};for(const k in GUNMAT[w.k]){const n=GUNMAT[w.k][k]>>1;if(n)o[k]=n}if(w.k!=='pistol')o.parts=Math.max(1,o.parts||0)+(w.lv-1)*2;return o};
 const roomForGun=()=>P.guns.length<gunSlots()||boxOn()&&WLD.chest.g.length<GUNBOX;
 let bench='';
-function openBench(k){const near=boxOn();if(state==='play')pause();if(state!=='paused')return;sackAt=near;brewing=false;bench=k;sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent=BENCH[k].n;drawSack();$('sack').scrollTop=0}
+function openBench(k){const near=boxOn();if(state==='play')pause();if(state!=='paused')return;sackAt=near;brewing=false;trainAt=null;bench=k;sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent=BENCH[k].n;drawSack();$('sack').scrollTop=0}
 function gunRow(o,k,lv,...a){const b=makeRow(o,...a),v=document.createElement('canvas');v.className='gp';pic(v,k,mr(k));b.prepend(v);b.dataset.tip=`gun:${k}:${lv}`;return b}
 function drawGunBench(o){
   const B=BENCH[bench],mine=[...P.guns.map(w=>[w,0]),...(sackAt?WLD.chest.g.map(w=>[w,1]):[])],used=()=>{WLD.tale.gun=true;saveWorld()},ks=['wood','scrap','elec','powder','parts',...(bench==='pb'?['fuel','cloth']:[])];
@@ -2250,16 +2311,17 @@ function drawGunBench(o){
 }
 /* ---------- Perk machines ----------
    One stands in every area but the town. A started one gives its perk and can be brewed at home from then on. */
-const OUTM=[['Willow Estate','legs'],['Cedar Hill','quiet'],['Maple Court','static'],['Old Pine Forest','hands'],["Harper's Farm",'revive'],['The Lantern Motel','cap'],['Scrapyard','room'],['St. Agnes Hospital','tough'],['Checkpoint','twice']],
+const OUTM=[['Willow Estate','legs'],['Cedar Hill','quiet'],['Maple Court','static'],['Old Pine Forest','hands'],["Harper's Farm",'revive'],['Mirror Lake','cap'],['Scrapyard','room'],['St. Agnes Hospital','tough'],['Checkpoint','twice']],
   STARTT=30,HOLD=310,brewCost=k=>['tough','twice','room'].includes(k)?{med:3,elec:3}:{med:2,cloth:3},startCost=m=>({elec:m.d+1,fuel:m.d}),costText=c=>Object.keys(c).map(k=>c[k]+' '+STUFF[k][0].toLowerCase()).join(', ');
 /* a free outdoor tile with room all around, near the middle of an area; the same one every time for the same world */
 function openTile(z,salt,not){
   const a=hash(z.x,z.y,WLD.seed%9973+salt)*TAU;for(let i=0;i<900;i++){const r=3+Math.sqrt(i)*.75,x=Math.round(z.x+Math.cos(a+i*2.4)*r),y=Math.round(z.y+Math.sin(a+i*2.4)*r),c=y*WN+x;if(x<z.x0+2||y<z.y0+2||x>z.x0+z.w-3||y>z.y0+z.h-3||not.has(c))continue;
     let ok=true;for(let b=-1;b<2&&ok;b++)for(let q=-1;q<2;q++)if(WLD.grid[c+b*WN+q]!==FLOOR||WLD.bid[c+b*WN+q])ok=false;if(!ok||['road','water'].includes(WLOOK[WLD.look[c]])||WLD.houses.some(h=>hyp(h.door[0]-x,h.door[1]-y)<4))continue;return c}return-1;
 }
+const fixedTile=(p,not)=>{const q=WLD.fixed[p],c=q&&q[1]*WN+q[0];return q&&WLD.grid[c]===FLOOR&&!not.has(c)?c:0};
 function setMachines(s){
   for(const m of WLD.pm||[]){WLD.grid[m.c]=FLOOR;solid.delete(m.c)}WLD.pm=[];WLD.def=null;const not=new Set((Array.isArray(s?.pcs)?s.pcs:[]).map(q=>q?.[0]));for(const p of[s?.pos,s?.home,s?.box,[s?.supply?.x,s?.supply?.y]])if(p&&Number.isFinite(p[0]))not.add(cellAt(p[0],p[1]));
-  const put=(zn,p,salt,k,o)=>{const z=ZONES.find(z=>z.n===zn),old=s?.pm?.[p],c=Number.isInteger(old?.[0])&&WLD.grid[old[0]]===FLOOR&&!WLD.bid[old[0]]?old[0]:openTile(z,salt,not);if(c<0)return;const x=(c%WN+.5)*T,y=((c/WN|0)+.5)*T;WLD.grid[c]=LOW;solid.set(c,[x-T/2+3,y-4,x+T/2-3,y+18]);not.add(c);WLD.pm.push({k,p,c,x,y:y+14,d:z.d,z:z.n,on:!!old?.[1],paid:!!old?.[2],seen:!!(old?.[3]??(old?.[1]||old&&s?.found?.includes(z.n))),...o})};
+  const put=(zn,p,salt,k,o)=>{const z=ZONES.find(z=>z.n===zn),old=s?.pm?.[p],c=Number.isInteger(old?.[0])&&WLD.grid[old[0]]===FLOOR&&!WLD.bid[old[0]]&&!WLD.fixed[p]&&zoneAt((old[0]%WN+.5)*T,((old[0]/WN|0)+.5)*T)===z?old[0]:fixedTile(p,not)||openTile(z,salt,not);if(c<0)return;const x=(c%WN+.5)*T,y=((c/WN|0)+.5)*T;WLD.grid[c]=LOW;solid.set(c,[x-T/2+3,y-4,x+T/2-3,y+18]);not.add(c);WLD.pm.push({k,p,c,x,y:y+14,d:z.d,z:z.n,on:!!old?.[1],paid:!!old?.[2],seen:!!(old?.[3]??(old?.[1]||old&&s?.found?.includes(z.n))),...o})};
   OUTM.forEach(([z,p],i)=>put(z,p,i+1,'pm'));put('Main Street','desk',31,'desk');put('Checkpoint','log',32,'log');Object.keys(PLANAT).forEach((k,i)=>put(PLANAT[k],'plan-'+k,41+i,'plan',{g:k}));SECRET.forEach(([z],i)=>put(z,'secret-'+i,71+i,'sec',{i}));flowKey=-1;
 }
 const theM=p=>WLD.pm.find(m=>m.p===p),knownPerks=()=>WLD.pm.filter(m=>m.k==='pm'&&m.on).map(m=>m.p);
@@ -2314,19 +2376,19 @@ function taleTick(dt){
   if(q.done()){const told=s.said;s.i++;s.said=false;if(told){gain(50,'story');S.up();s.w=14}else s.w=0;return}
   if(!s.said&&!isNight()&&!WLD.def&&!zs.some(z=>!z.dead&&!z.idle&&hyp(z.x-P.x,z.y-P.y)<380)){s.said=true;S.reload();talk('Dot, on the radio',q.l,()=>saveWorld())}
 }
-const taleGoal=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?TALE[s.i].g():''},taleSpot=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?.at?.()||null};
+const taleGoal=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?TALE[s.i].g():''},taleSpot=()=>{const s=WLD.tale;return tips&&s.said&&TALE[s.i]?.at?.()||null},wayTo=o=>o&&deepP()?stHere(P.x,P.y).in:o;
 function cleanTale(t,s){let n=whole(t?.i,0,TALE.length-1);if(t&&!t.v&&n>10)n++; // the bench was added later
   return{v:2,lost:whole(t?.lost,0,99),gun:!!t?.gun,i:n,said:!!t?.said,n:t?whole(t.n,0,99):Object.keys(s?.st||{}).length,bag:!!t?.bag||!!s&&!t,brew:!!t?.brew,desk:!!t?.desk,log:!!t?.log,w:3}}
 /* an arrow around the player towards the place Dot means, and the circle around a machine that warms up */
 function drawTale(c){
-  c.globalCompositeOperation='source-over';c.globalAlpha=1;const o=taleSpot(),f=WLD.def;
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;const o=wayTo(taleSpot()),f=WLD.def;
   if(f){c.strokeStyle=hyp(P.x-f.m.x,P.y-f.m.y)<HOLD?'#ffb84dcc':'#ff4b3a';c.lineWidth=3;c.setLineDash([12,9]);c.beginPath();c.arc(f.m.x,f.m.y-10,HOLD,0,TAU);c.stroke();c.setLineDash([]);box(c,'#120d0c',f.m.x-26,f.m.y-86,52,9,3);box(c,OR,f.m.x-24,f.m.y-84,48*(1-f.t/STARTT),5,2)}
   else if(o&&state==='play'&&!call){const q=hyp(o[0]-P.x,o[1]-P.y),a=Math.atan2(o[1]-P.y+20,o[0]-P.x);if(q>150){c.save();c.translate(P.x,P.y-22);c.rotate(a);c.translate(62+Math.sin(clock*4)*4,0);c.fillStyle=OR;c.strokeStyle='#120d0c';c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(14,0);c.lineTo(-9,-12);c.lineTo(-3,0);c.lineTo(-9,12);c.closePath();c.stroke();c.fill();c.restore()}}
   c.globalCompositeOperation='lighter';
 }
 /* the page of the perk machine at home */
 let brewing=false;
-function openBrew(){const near=boxOn();if(state==='play')pause();if(state!=='paused')return;sackAt=near;brewing=true;bench='';sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent='Perk machine';drawSack();$('sack').scrollTop=0}
+function openBrew(){const near=boxOn();if(state==='play')pause();if(state!=='paused')return;sackAt=near;trainAt=null;brewing=true;bench='';sackPick='';show('sack');$('hud').hidden=true;$('sackh').textContent='Perk machine';drawSack();$('sack').scrollTop=0}
 function drawBrew(o){
   const l=knownPerks(),n=OUTM.length-l.length;el(o,'p',l.length?'Drinks last until you pass out.':'No drinks yet.');const m=el(o,'div','','stock');for(const k of['med','cloth','elec']){const e=el(m,'span');e.dataset.tip='mat:'+k;e.innerHTML=micon(k);el(e,'b',String(have(k)));e.setAttribute('aria-label',have(k)+' '+STUFF[k][0])}
   for(const p of l){const k=PERK[p],on=has(p);makeRow(o,k.n,on?'You have it':k.d[0].toUpperCase()+k.d.slice(1),brewCost(p),()=>{drinkUp(p);WLD.tale.brew=true;saveWorld()},()=>!has(p),`<svg class="pk" viewBox="0 0 40 40" fill="${k.c}" aria-hidden="true">${k.i}</svg>`).dataset.tip='perk:'+p}
@@ -2337,7 +2399,7 @@ function drawBrew(o){
 const DAY=480,FULL=720,DUSK=420,WAVES=[5,65,125,180],wavesOf=n=>n<5?3:4,dayOf=t=>Math.floor(t/FULL)+1,clockOf=t=>t%FULL,isNight=()=>!!MAP.world&&clockOf(WLD.t)>=DAY,bigNight=n=>n%7===0;
 const waveSize=n=>Math.min(46,Math.ceil((4+n*2.6)*(bigNight(n)?1.4:1))),harder=()=>Math.min(8,(dayOf(WLD.t)-1)*.5|0);
 /* 0 by day, 1 in the middle of the night */
-const darkness=()=>{const t=clockOf(WLD.t);return clamp(t<DAY?(t-DUSK)/(DAY-DUSK):(FULL-t)/14,0,1)};
+const darkness=()=>{if(P&&deepP())return .8;const t=clockOf(WLD.t);return clamp(t<DAY?(t-DUSK)/(DAY-DUSK):(FULL-t)/14,0,1)};
 const DUSKLINE=['Get indoors, sugar. And count your bullets.','They are waking up. I can hear them on the other line.','Pick a house with few doors. Then pick a corner.','Evening. The late guests are about to check in.','Load everything you have. I will leave the radio on.'];
 const mixCol=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q);
 function skyCol(){
@@ -2360,7 +2422,7 @@ function morning(made){
   WLD.made++;if(bigNight(n-1))WLD.red++;gain(80+30*(n-1),'rounds');S.clear();S.up();const c=supplyAt();if(c){WLD.supply=c;wat=-1}say('Day '+n,c?'You made it. Dot has sent a supply crate. The map shows the place.':'You made it.',5);saveWorld();
 }
 function supplyAt(){
-  const cx=P.x/T|0,cy=P.y/T|0;for(let i=0;i<400;i++){const x=cx+(rnd(34,-34)|0),y=cy+(rnd(34,-34)|0),q=hyp(x-cx,y-cy);if(q<16||q>38||x<4||y<4||x>WN-5||y>WN-5)continue;const X=(x+.5)*T,Y=(y+.5)*T;if(!walk(X,Y)||houseAt(X,Y)||flowAt(X,Y)>43)continue;
+  const u=deepP(),o_=above([P.x,P.y]),cx=o_[0]/T|0,cy=o_[1]/T|0;for(let i=0;i<400;i++){const x=cx+(rnd(34,-34)|0),y=cy+(rnd(34,-34)|0),q=hyp(x-cx,y-cy);if(q<16||q>38||x<4||y<4||x>WN-5||y>WN-5)continue;const X=(x+.5)*T,Y=(y+.5)*T;if(!walk(X,Y)||houseAt(X,Y)||!u&&flowAt(X,Y)>43)continue;
     const n=dayOf(WLD.t),m={},s={what:'crates',d:3,x:X,y:Y};for(let j=0;j<3+(bigNight(n-1)?3:0);j++){const g=rollLoot(s);for(const k in g)addMat(m,k,g[k])}addMat(m,'powder',4);addMat(m,'parts',bigNight(n-1)?6:1);if(bigNight(n-1))addMat(m,'elec',6);return{x:X,y:Y,m,fresh:true}}return null;
 }
 function supplyUse(){
@@ -2378,8 +2440,8 @@ function hunterTick(h,d){
       const n=dayOf(WLD.t),r0=round;round=Math.min(30,Math.round(1.3+n*.8)+(d-1)*2);const z=mk(v.big>0||Math.random()<(bigNight(n)?.1:n>2?.03+Math.min(.05,n*.004):0)?'brute':kind(),X,Y);if(v.big>0)v.big--;round=r0;z.hunter=true;z.sp=Math.max(z.sp,58);zs.push(z);v.left--;break}}
 }
 function worldTick(dt){
-  nightTick(dt);baseTick(dt);defTick(dt);taleTick(dt);huntTick(dt);  nearWorld();const h=houseAt(P.x,P.y),z0=zoneAt(P.x,P.y),d=dangerAt(P.x,P.y);round=[1,2,5,9][d]+harder();
-  if(z0&&!WLD.found.includes(z0.n)){WLD.found.push(z0.n);gain(50,'story');say(z0.n,ZTIP[z0.k],3);S.clear()}
+  tripTick(dt);nightTick(dt);baseTick(dt);defTick(dt);taleTick(dt);huntTick(dt);  nearWorld();const h=houseAt(P.x,P.y),z0=zoneAt(P.x,P.y),d=dangerAt(P.x,P.y);round=[1,2,5,9][d]+harder();
+  if(z0&&!z0.st&&!WLD.found.includes(z0.n)){WLD.found.push(z0.n);gain(50,'story');say(z0.n,ZTIP[z0.k],3);S.clear()}
   if((wsave-=dt)<=0){wsave=30;saveWorld()}
   for(const m of SPOTS)if(m.p&&m.seen===false&&onScreen(m,-20)&&hyp(m.x-P.x,m.y-P.y)<480){m.seen=true;if(m.k==='pm')toast('On the map: '+PERK[m.p].n);else if(m.k==='plan'&&!m.on&&!knows(m.g)){S.tick();toast('On the map: a blueprint')}}
   for(const v of WLD.graves)if(hyp(v.x-P.x,v.y-P.y)<40&&P.down<=0){
@@ -2387,10 +2449,10 @@ function worldTick(dt){
     const n=v.guns.length;v.guns=v.guns.filter(w=>!takeGun(w));const[got,rest]=pack(v.m),t=listMats(got);v.m=rest||{};if(!P.guns.length)P.guns.push({...newGun('pistol'),spare:true});P.gi=Math.min(P.gi,P.guns.length-1);
     if(t||v.guns.length<n){S.up();toast(rest||v.guns.length?'Your hands are full. The rest stays here.':'You have your things back');saveWorld()}v.no=!rest&&!v.guns.length}
   if(WLD.graves.some(v=>v.no))WLD.graves=WLD.graves.filter(v=>!v.no);
-  if((WLD.respawn-=dt)<=0){WLD.respawn=20;dropN=Math.max(0,dropN-1);for(let i=0;i<14;i++){const c=Math.random()*CN*CN|0;if(WLD.pop[c]<WLD.base[c]&&hyp((c%CN+.5)*CS*T-P.x,((c/CN|0)+.5)*CS*T-P.y)>1700)WLD.pop[c]++}}
-  if((wtick-=dt)>0)return;wtick=.35;let gone=false;for(const z of zs)if(!z.dead&&!z.hunter&&hyp(z.x-P.x,z.y-P.y)>1500){WLD.pop[Math.min(CN-1,z.y/T/CS|0)*CN+Math.min(CN-1,z.x/T/CS|0)]++;z.gone=gone=true}if(gone)zs=zs.filter(z=>!z.gone);
+  if((WLD.respawn-=dt)<=0){WLD.respawn=20;dropN=Math.max(0,dropN-1);for(let i=0;i<14;i++){const c=Math.random()*NC|0;if(WLD.pop[c]<WLD.base[c]&&hyp((c%CN+.5)*CS*T-P.x,((c/CN|0)+.5)*CS*T-P.y)>1700)WLD.pop[c]++}}
+  if((wtick-=dt)>0)return;wtick=.35;let gone=false;for(const z of zs)if(!z.dead&&!z.hunter&&hyp(z.x-P.x,z.y-P.y)>1500){WLD.pop[cellOf(z)]++;z.gone=gone=true}if(gone)zs=zs.filter(z=>!z.gone);
   if(isNight()&&!call)hunterTick(h,d);
-  const cx=P.x/T/CS|0,cy=P.y/T/CS|0,o=[];for(let y=Math.max(0,cy-2);y<=Math.min(CN-1,cy+2);y++)for(let x=Math.max(0,cx-2);x<=Math.min(CN-1,cx+2);x++)if(WLD.pop[y*CN+x])o.push([hyp(x-cx,y-cy)+Math.random()*.5,x,y]);o.sort((a,b)=>a[0]-b[0]);
+  const cx=P.x/T/CS|0,cy=P.y/T/CS|0,o=[];for(let y=Math.max(0,cy-2);y<=Math.min(CNY-1,cy+2);y++)for(let x=Math.max(0,cx-2);x<=Math.min(CN-1,cx+2);x++)if(WLD.pop[y*CN+x])o.push([hyp(x-cx,y-cy)+Math.random()*.5,x,y]);o.sort((a,b)=>a[0]-b[0]);
   for(const[,x,y]of o){if(zs.length>(isNight()?12+d*4:26+d*5))break;let more=dangerAt((x+.5)*CS*T,(y+.5)*CS*T);const c=y*CN+x;for(let i=0;i<8;i++){const X=(x*CS+Math.random()*CS)*T,Y=(y*CS+Math.random()*CS)*T,ho=houseAt(X,Y);if(!walk(X,Y)||flowAt(X,Y)>9000||onScreen({x:X,y:Y},70)||(ho&&ho===h)||hyp(X-P.x,Y-P.y)>(d>2?950:1350)||(WLD.calm&&hyp(X-WLD.calm[0],Y-WLD.calm[1])<520)||nearMast(X,Y,RANGE+2))continue;
     const r0=round;round=[1,2,5,9][dangerAt(X,Y)]+harder();const z=mk(Math.random()<.02&&round>8?'brute':kind(),X,Y);round=r0;z.idle=true;z.wt=rnd(4);z.wa=rnd(TAU);zs.push(z);if(--WLD.pop[c]<1||--more<1)break}}
 }
@@ -2401,12 +2463,12 @@ function idleStep(z,d,dt){
 }
 function wake(z){if(!z.idle)return;z.idle=false;z.lost=0;meet(z.k);if(onScreen(z)&&Math.random()<.5)S.snarl(z)}
 function worldDeath(){
-  const bed=bedSide(),h=bed||floorNear(WLD.home),x=P.x,y=P.y,guns=P.guns.filter(w=>!w.spare),some=slotsOf(WLD.bag)>0||guns.length>0;if(some){WLD.graves.push({x,y,guns,m:WLD.bag});if(WLD.graves.length>5)WLD.graves.shift();WLD.bag={}}if(guns.length){P.guns=[{...newGun('pistol'),spare:true}];P.gi=0}hunt=null;for(const z of zs)if(!z.dead&&!z.hunter){const c=Math.min(CN-1,z.y/T/CS|0)*CN+Math.min(CN-1,z.x/T/CS|0);WLD.pop[c]++}
+  const bed=bedSide(),h=bed||floorNear(WLD.home),x=P.x,y=P.y,guns=P.guns.filter(w=>!w.spare),some=slotsOf(WLD.bag)>0||guns.length>0;if(some){WLD.graves.push({x,y,guns,m:WLD.bag});if(WLD.graves.length>5)WLD.graves.shift();WLD.bag={}}if(guns.length){P.guns=[{...newGun('pistol'),spare:true}];P.gi=0}hunt=null;for(const z of zs)if(!z.dead&&!z.hunter){WLD.pop[cellOf(z)]++}
   zs=[];bs=[];thrown=[];pools=[];nades=[];{const q=P.toy;clearGear();P.toy=q}P.rl=0;for(const w of P.guns)w.res=Math.max(w.res,Math.min(resOf(w),magOf(w)*3));P.perks=[];setMax();P.hp=P.max;P.inv=4;const late=isNight();if(late){WLD.tale.lost++;WLD.t=dayOf(WLD.t)*FULL;morning(false)}P.safe=0;WLD.def=null;P.x=h[0];P.y=h[1];cam.x=P.x;cam.y=P.y;flowKey=-1;WLD.calm=h;wat=-1;nearWorld();S.boom();S.round();releaseInput();
   say('You passed out',(late?'It is morning. ':'')+(some?'Your guns and your backpack lie where you fell. The map shows the place.':bed?'You wake up in your bed.':'You wake up where you started.'),5);saveWorld();
 }
 function saveWorld(){
-  if(!MAP.world||!WLD||state==='menu')return;save('meta',meta);save('world',{v:4,gv:1,skip:WLD.skip?WLD.skip.split(',').map(Number):[],cut:WLD.cut,box:WLD.boxAt,pcs:[...WLD.pc.values()].map(b=>[b.c,b.k,Math.ceil(b.hp),b.m?1:0,...(b.k==='gen'?[+b.fuel.toFixed(2),b.on?1:0]:[])]),bp:WLD.bp,pm:Object.fromEntries(WLD.pm.map(m=>[m.p,[m.c,m.on?1:0,m.paid?1:0,m.seen?1:0]])),made:WLD.made,red:WLD.red,tale:WLD.tale,night:{...WLD.night,left:WLD.night.left+zs.filter(z=>z.hunter&&!z.dead).length},supply:WLD.supply,t:Math.round(WLD.t),bag:WLD.bag,room:WLD.room,chest:WLD.chest,seed:WLD.seed,pos:[Math.round(P.x),Math.round(P.y)],hp:P.hp,guns:P.guns,gi:P.gi,nades:P.nades,toy:P.toy,sh:P.sh,perks:P.perks,points,earned,kills,st:WLD.st,pop:[...WLD.pop].map(n=>Math.min(35,n).toString(36)).join(''),seen:[...WLD.seen].join(''),found:WLD.found,home:WLD.home,graves:WLD.graves,cheat});
+  if(!MAP.world||!WLD||state==='menu')return;save('meta',meta);save('world',{v:4,gv:2,av:WLD.av,ln:WLD.ln,sf:WLD.sf,skip:WLD.skip?WLD.skip.split(',').map(Number):[],cut:WLD.cut,box:WLD.boxAt,pcs:[...WLD.pc.values()].map(b=>[b.c,b.k,Math.ceil(b.hp),b.m?1:0,...(b.k==='gen'?[+b.fuel.toFixed(2),b.on?1:0]:[])]),bp:WLD.bp,pm:Object.fromEntries(WLD.pm.map(m=>[m.p,[m.c,m.on?1:0,m.paid?1:0,m.seen?1:0]])),made:WLD.made,red:WLD.red,tale:WLD.tale,night:{...WLD.night,left:WLD.night.left+zs.filter(z=>z.hunter&&!z.dead).length},supply:WLD.supply,t:Math.round(WLD.t),bag:WLD.bag,room:WLD.room,chest:WLD.chest,seed:WLD.seed,pos:[Math.round(P.x),Math.round(P.y)],hp:P.hp,guns:P.guns,gi:P.gi,nades:P.nades,toy:P.toy,sh:P.sh,perks:P.perks,points,earned,kills,st:WLD.st,pop:[...WLD.pop].map(n=>Math.min(35,n).toString(36)).join(''),seen:[...WLD.seen].join(''),found:WLD.found,home:WLD.home,graves:WLD.graves,cheat});
 }
 const goodPos=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&(walk(p[0],p[1])||tileAt(p[0],p[1])===DOOR);
 /* a world from before the valley grew: everything moves by the width of the new rim */
@@ -2420,13 +2482,15 @@ function oldGround(s){
   const at=[],xy=p=>{if(Array.isArray(p)&&Number.isFinite(p[0]))at.push([p[0]/T|0,p[1]/T|0])},ce=c=>{if(Number.isInteger(c))at.push([c%WN,c/WN|0])};for(const q of Array.isArray(s.pcs)?s.pcs:[])ce(q?.[0]);const own=at.length;for(const q of Object.values(s.pm||{}))ce(q?.[0]);for(const p of[s.pos,s.home,s.box,[s.supply?.x,s.supply?.y],...(Array.isArray(s.graves)?s.graves:[]).map(v=>[v?.x,v?.y])])xy(p);
   const skip=WLD.extra.filter(([,x,y,w,h])=>at.some(([a,b],i)=>{const m=i<own?4:2;return a>=x-m&&b>=y-m&&a<x+w+m&&b<y+h+m})).map(e=>e[0]),cut=[];for(const p of WLD.props)if(p.nu&&at.some(([a,b],i)=>{const m=i<own?2:1;return a>=p.tx-m&&a<p.tx+p.n+m&&Math.abs(b-p.ty)<=m}))cut.push(p.ty*WN+p.tx);return[skip,cut];
 }
+/* a save from before the big motel and the stations: ground they must leave alone, in squares of 4 x 4 tiles */
+function ownGround(s){const l=new Set,add=(x,y)=>{for(const a of[-3,0,3])for(const b of[-3,0,3])l.add((x+a>>2)+(y+b>>2)*105)};for(const q of Array.isArray(s.pcs)?s.pcs:[])if(Number.isInteger(q?.[0]))add(q[0]%WN,q[0]/WN|0);for(const p of[s.home,s.box])if(Array.isArray(p)&&Number.isFinite(p[0]))add(p[0]/T|0,p[1]/T|0);return[...l].sort((a,b)=>a-b)}
 /* the nearest open floor */
 function floorNear(p){for(let q=0;q<12;q++)for(let y=-q;y<=q;y++)for(let x=-q;x<=q;x++)if(Math.max(Math.abs(x),Math.abs(y))===q&&walk(p[0]+x*T,p[1]+y*T))return q?[((p[0]/T|0)+x+.5)*T,((p[1]/T|0)+y+.5)*T]:p;return p}
 function useSave(s){
   WLD.st={};for(const k in s?.st||{}){const v=s.st[k],w=typeof v==='string'||v?.k?cleanGun(v):null,m=!w&&v&&typeof v==='object'?cleanMats(v):null;if(+k<WLD.n&&(Number.isFinite(v)||w||m&&slotsOf(m)))WLD.st[k]=w||m||v}
   WLD.t=clamp(Number(s?.t)||0,0,1e7);if(s&&!(s.v>2))WLD.t=Math.ceil(WLD.t/FULL)*FULL;WLD.night={dusk:whole(s?.night?.dusk,0,1e5),n:whole(s?.night?.n,0,1e5),i:whole(s?.night?.i,0,4),left:whole(s?.night?.left,0,90)};WLD.supply=goodPos([s?.supply?.x,s?.supply?.y])?{x:s.supply.x,y:s.supply.y,m:cleanMats(s.supply.m),fresh:!!s.supply.fresh}:null;WLD.bag=cleanMats(s?.bag);WLD.room=clamp(whole(s?.room,0,BAGMAX+4)||12,12,BAGMAX+4);WLD.chest={m:cleanMats(s?.chest?.m),g:(Array.isArray(s?.chest?.g)?s.chest.g:[]).map(cleanGun).filter(Boolean).slice(0,GUNBOX)};WLD.boxAt=inWorld(s?.box)?s.box:null;hunt=null;loadPieces([]);setMachines(s);loadPieces(s?.pcs);WLD.made=Number.isInteger(s?.made)?s.made:dayOf(WLD.t)-1;WLD.red=whole(s?.red,0,1e4);WLD.tale=cleanTale(s?.tale,s);WLD.bp=(Array.isArray(s?.bp)?s.bp:[]).filter(k=>GUNMAT[k]);
-  WLD.pop=WLD.base.slice();if(s?.v>1&&s.pop?.length===CN*CN)[...s.pop].forEach((q,i)=>WLD.pop[i]=parseInt(q,36)||0);WLD.seen=new Uint8Array(CN*CN);if(s?.seen?.length===CN*CN)[...s.seen].forEach((q,i)=>WLD.seen[i]=q==='1'?1:0);
-  WLD.found=(s?.found||[]).filter(n=>ZONES.some(z=>z.n===n));WLD.home=inWorld(s?.home)?s.home:null;WLD.graves=(Array.isArray(s?.graves)?s.graves:[]).filter(v=>v&&inWorld([v.x,v.y])).slice(-5).map(v=>({x:v.x,y:v.y,guns:(Array.isArray(v.guns)?v.guns:[]).map(cleanGun).filter(Boolean),m:cleanMats(v.m)}));WLD.fogOld=true;WLD.calm=null;
+  WLD.pop=WLD.base.slice();if(s?.v>1&&[NC,CN*CN].includes(s.pop?.length))[...s.pop].forEach((q,i)=>WLD.pop[i]=parseInt(q,36)||0);WLD.seen=new Uint8Array(NC);if([NC,CN*CN].includes(s?.seen?.length))[...s.seen].forEach((q,i)=>WLD.seen[i]=q==='1'?1:0);
+  {const l=q=>(Array.isArray(q)?q:[]).filter((n,i,a)=>WLD.stn.some(z=>z.n===n)&&a.indexOf(n)===i);WLD.ln=l(s?.ln);WLD.sf=l(s?.sf)}trip=null;WLD.found=(s?.found||[]).filter(n=>ZONES.some(z=>z.n===n));WLD.home=inWorld(s?.home)?s.home:null;WLD.graves=(Array.isArray(s?.graves)?s.graves:[]).filter(v=>v&&inWorld([v.x,v.y])).slice(-5).map(v=>{const[x,y]=floorNear([v.x,v.y]);return{...v,x,y}}).map(v=>({x:v.x,y:v.y,guns:(Array.isArray(v.guns)?v.guns:[]).map(cleanGun).filter(Boolean),m:cleanMats(v.m)}));WLD.fogOld=true;WLD.calm=null;
 }
 /* a safe place on the outer ring, in front of a small house */
 function randomStart(){
@@ -2435,13 +2499,13 @@ function randomStart(){
 const reach_=(x,y)=>{field(flow,floorAt(x,y));flowKey=-1;let n=0;for(let i=0;i<flow.length;i++)if(flow[i]<44)n++;return n>700};
 function startWorld(s){
   const old=s;  wakeAudio();slide(0);const seed=s?.seed??(Math.random()*1e9|0);wseed=seed;let skip=(Array.isArray(s?.skip)?s.skip:[]).filter(Number.isInteger),cut=(Array.isArray(s?.cut)?s.cut:[]).filter(Number.isInteger);
-  if(s&&!s.gv){worldReady(seed);[skip,cut]=oldGround(grown(s))}wskip=skip;loadMap('world');WLD.cut=cut;for(const c of cut)if(!WLD.pc.has(c))makeWay(c);save('map','world');fresh=hard=false;resetWorld();s=grown(old);useSave(s);open=new Set(['yard','house']);power=true;hc={};ch=null;tally={};round=1;left=0;restT=0;bossDue=hounds=false;dropN=0;build={step:0,got:[0,0,0],at:[]};phone={ring:0,wait:0,tick:0};
+  if(s&&!s.gv){worldReady(seed);[skip,cut]=oldGround(grown(s))}wskip=skip;wav=s?(s.gv>1?(Array.isArray(s.av)?s.av:[]).filter(Number.isInteger):ownGround(grown(s))):[];loadMap('world');WLD.cut=cut;for(const c of cut)if(!WLD.pc.has(c))makeWay(c);save('map','world');fresh=hard=false;resetWorld();s=grown(old);useSave(s);open=new Set(['yard','house']);power=true;hc={};ch=null;tally={};round=1;left=0;restT=0;bossDue=hounds=false;dropN=0;build={step:0,got:[0,0,0],at:[]};phone={ring:0,wait:0,tick:0};
   points=s?.points||0;earned=s?.earned||0;kills=s?.kills||0;cheat=!!s?.cheat||devActive();if(s){P.guns=(Array.isArray(s.guns)?s.guns:[]).map(cleanGun).filter(Boolean);if(!P.guns.length)P.guns=[newGun('pistol')];P.gi=P.guns[s.gi]?s.gi:0;P.nades=whole(s.nades,0,9);P.perks=(s.perks||[]).filter(k=>PERK[k]);P.toy=s.toy&&TOYS[s.toy.k]?s.toy:null;P.sh=Number(s.sh)||0}
-  setMax();P.hp=clamp(Number(s?.hp)||P.max,1,P.max);if(!WLD.home)WLD.home=randomStart();[P.x,P.y]=goodPos(s?.pos)?s.pos:WLD.home;collide(P,11);if(!s)WLD.calm=WLD.home;P.inv=2;cam.x=P.x;cam.y=P.y;flowKey=-1;wat=-1;wtick=0;wsave=30;nearWorld();state='play';show('');
+  setMax();P.hp=clamp(Number(s?.hp)||P.max,1,P.max);if(!WLD.home)WLD.home=randomStart();[P.x,P.y]=goodPos(s?.pos)?s.pos:inWorld(s?.pos)&&!(s.gv>1)?floorNear(s.pos):WLD.home;collide(P,11);if(!s)WLD.calm=WLD.home;P.inv=2;cam.x=P.x;cam.y=P.y;flowKey=-1;wat=-1;wtick=0;wsave=30;nearWorld();state='play';show('');
   if(s)say(zoneAt(P.x,P.y)?.n||'Off Season','',2);else say('Off Season',tips?'':'Search houses, cars and log piles. Store what you find in the chest beside you. Shots attract zombies. At night they come to you.',tips?2.5:7);saveWorld();
 }
 /* ---------- The new places: what stands there ---------- */
-const TALL={pine:[140,0],pole:[135,60],silo:[150,64],windmill:[175,40],wtower:[170,70],billboard:[141,170],flag:[125,20],gazebo:[115,130],ferris:[330,190],mast2:[330,60],screen:[200,200],stack:[230,90],pylon:[190,60],tower:[190,60],tent:[170,130],carou:[150,110],digger:[130,130],plane:[110,140]};
+const TALL={metro:[130,60],msign:[240,80],shelter:[95,80],stname:[85,60],board:[100,30],stairs:[100,60],pine:[140,0],pole:[135,60],silo:[150,64],windmill:[175,40],wtower:[170,70],billboard:[141,170],flag:[125,20],gazebo:[115,130],ferris:[330,190],mast2:[330,60],screen:[200,200],stack:[230,90],pylon:[190,60],tower:[190,60],tent:[170,130],carou:[150,110],digger:[130,130],plane:[110,140]};
 function drawPlace(c,k,h,w,p){
   const tall=TALL[k]&&TALL[k][0]>140&&Math.abs(P.x-p.x)<h+20&&P.y<p.y-4&&P.y>p.y-TALL[k][0]+20;if(tall)c.globalAlpha=.45;
   const line=(col,lw,...l)=>{c.strokeStyle=col;c.lineWidth=lw;c.beginPath();for(const q of l){c.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)c.lineTo(q[i],q[i+1])}c.stroke()},tri=(col,...q)=>{c.fillStyle=col;c.beginPath();c.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)c.lineTo(q[i],q[i+1]);c.fill()};
@@ -2478,7 +2542,7 @@ function drawPlace(c,k,h,w,p){
   else return false;c.globalAlpha=1;return true;
 }
 /* ---------- Blueprints and secrets: each has its own place ---------- */
-const PLANAT={nail:"Harper's Farm",bow:'Old Pine Forest',twin:'The Lantern Motel',rifle:'Checkpoint',magnum:'St. Agnes Hospital',hose:'Scrapyard',sniper:'Radio Hill',lmg:'Airfield',launcher:'Quarry',saw:'Lucky Land',ember:'Sunset Drive-In',arc:'Hollow Dam Power',vac:'Maple Court',bell:'Quiet Acres',rail:'Main Street'};
+const PLANAT={nail:"Harper's Farm",bow:'Old Pine Forest',twin:'Maple Court',rifle:'Checkpoint',magnum:'St. Agnes Hospital',hose:'Scrapyard',sniper:'Radio Hill',lmg:'Airfield',launcher:'Quarry',saw:'Lucky Land',ember:'Sunset Drive-In',arc:'Hollow Dam Power',vac:'The Lantern Motel',bell:'Quiet Acres',rail:'Last Stop'};
 const SECRET=[
   ['Old Pine Forest','A sofa and a television','The television shows you, from behind. You turn around. When you look back, it shows an empty sofa.'],
   ['Main Street','A phone booth','"Your call is important to us. You are number 4,812 in the line. The line was closed in 1931."'],
@@ -2516,25 +2580,76 @@ function drawPlaceSpot(s){
   c.restore();
 }
 /* ---------- Signs on the map ---------- */
-const MARKS={you:['#fff3d0','<path d="M12 3l7 17-7-4-7 4z"/>'],goal:['#ff8b2c','<path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7-6.200-3.500L5.800 21.200l1.400-7L2 9.400l7-.8z"/>'],start:['#7fc25a','<path d="M5 21V3h2v1h12l-3 4.500 3 4.500H7v8z"/>'],base:['#c79bff','<path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/>'],pack:['#9fdcf5','<path d="M8 6a4 4 0 0 1 8 0c2 1 3 3 3 5v10H5V11c0-2 1-4 3-5zm2 0h4a2 2 0 0 0-4 0zM8 13v3h8v-3z"/>'],supply:['#ffd36b','<path d="M3 11a9 8 0 0 1 18 0l-5 3v7H8v-7zM10 15v4h4v-4z"/>'],pm:['#ff8fb0','<path d="M9 2h6v4l3 4v12H6V10l3-4zM8.500 13v5h7v-5z"/>'],plan:['#6fc3ff','<path d="M3 4h4v16H3zM17 4h4v16h-4zM8 6h8v12H8zM10 9v1.500h4V9zm0 4v1.500h4V13z" fill-rule="evenodd"/>']},
+const MARKS={you:['#fff3d0','<path d="M12 3l7 17-7-4-7 4z"/>'],goal:['#ff8b2c','<path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7-6.200-3.500L5.800 21.200l1.400-7L2 9.400l7-.8z"/>'],start:['#7fc25a','<path d="M5 21V3h2v1h12l-3 4.500 3 4.500H7v8z"/>'],base:['#c79bff','<path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/>'],pack:['#9fdcf5','<path d="M8 6a4 4 0 0 1 8 0c2 1 3 3 3 5v10H5V11c0-2 1-4 3-5zm2 0h4a2 2 0 0 0-4 0zM8 13v3h8v-3z"/>'],supply:['#ffd36b','<path d="M3 11a9 8 0 0 1 18 0l-5 3v7H8v-7zM10 15v4h4v-4z"/>'],pm:['#ff8fb0','<path d="M9 2h6v4l3 4v12H6V10l3-4zM8.500 13v5h7v-5z"/>'],plan:['#6fc3ff','<path d="M3 4h4v16H3zM17 4h4v16h-4zM8 6h8v12H8zM10 9v1.500h4V9zm0 4v1.500h4V13z" fill-rule="evenodd"/>'],train:['#ff6b57','<path d="M6 3h12v14H6zM8 5.500v5h3.200v-5zm4.800 0v5H16v-5zM8 13v2h2v-2zm6 0v2h2v-2zM6 18h3l-2 4H4zm9 0h3l2 4h-3z" fill-rule="evenodd"/>']},
   markSvg=k=>`<svg viewBox="0 0 24 24" fill="${MARKS[k][0]}" fill-rule="evenodd" aria-hidden="true">${MARKS[k][1]}</svg>`,markP=Object.fromEntries(Object.entries(MARKS).map(([k,[,d]])=>[k,new Path2D(d.match(/ d="([^"]+)"/)[1])]));
 function badge(c,k,x,y,r,col){oval(c,'#120d0c',x,y,r+3);c.strokeStyle=col||MARKS[k][0];c.lineWidth=Math.max(2,r*.16);c.beginPath();c.arc(x,y,r+.5,0,TAU);c.stroke();c.save();c.translate(x,y);c.scale(r/16.5,r/16.5);c.translate(-12,-12);c.fillStyle=col||MARKS[k][0];c.fill(markP[k],'evenodd');c.restore()}
 /* everything that is marked right now: kind, place, colour, follows the edge of the small map */
-function marksNow(){
-  const l=[[ 'start',WLD.home]];for(const q of WLD.pm)if(q.k==='pm'&&(q.on||q.seen))l.push(['pm',[q.x,q.y],q.on?'#ff8fb0':'#a88791']);else if(q.k==='plan'&&q.seen&&!q.on&&!knows(q.g))l.push(['plan',[q.x,q.y]]);
-  if(WLD.mast)l.push(['base',[WLD.mast.x,WLD.mast.y],0,1]);if(WLD.supply)l.push(['supply',[WLD.supply.x,WLD.supply.y],0,1]);for(const v of WLD.graves)l.push(['pack',[v.x,v.y],0,1]);const o=taleSpot();if(o)l.push(['goal',o,0,1]);return l;
+function marksNow(all){
+  const l=[[ 'start',WLD.home]];for(const q of WLD.stn)if(WLD.sf.includes(q.n))l.push(['train',q.up,running(q)?0:'#8a7a72']);for(const q of WLD.pm)if(q.k==='pm'&&(q.on||q.seen))l.push(['pm',[q.x,q.y],q.on?'#ff8fb0':'#a88791']);else if(q.k==='plan'&&q.seen&&!q.on&&!knows(q.g))l.push(['plan',[q.x,q.y]]);
+  if(WLD.mast)l.push(['base',[WLD.mast.x,WLD.mast.y],0,1]);if(WLD.supply)l.push(['supply',[WLD.supply.x,WLD.supply.y],0,1]);for(const v of WLD.graves)l.push(['pack',[v.x,v.y],0,1]);const o=taleSpot();if(o)l.push(['goal',o,0,1]);const me=!all&&deepP(),s=me&&stHere(P.x,P.y);if(!me)return l.map(([k,o,...q])=>[k,above(o),...q]);return[['train',s.in,0,1],...l.filter(q=>q[1][1]>WN*T&&stHere(...q[1])===s)];
 }
 /* ---------- Hold a finger on something to read what it is ---------- */
-const WHERE={wood:'Log piles, sheds and furniture.',scrap:'Cars, kitchens and the Scrapyard.',cloth:'Beds, sofas and haystacks.',elec:'Vending machines, desks, Radio Hill and the power station.',fuel:'Cars, the farm and the Airfield.',med:'Lockers, and above all the hospital.',powder:'Desks, lockers, the Checkpoint and the Quarry.',parts:'Lockers and desks in dangerous places, big zombies, and guns you take apart.'},
+const WHERE={wood:'Log piles, sheds and furniture.',scrap:'Cars, kitchens and the Scrapyard.',cloth:'Beds, sofas and haystacks.',elec:'Vending machines, desks, Last Stop and the power station.',fuel:'Cars, the farm and the Airfield.',med:'Lockers, and above all the hospital.',powder:'Desks, lockers, the Checkpoint and the Quarry.',parts:'Lockers and desks in dangerous places, big zombies, and guns you take apart.'},
   GUNTIP={pistol:'Reliable and weak. Everyone starts with one.',carbine:'Slow, precise, goes through two zombies.',double:'Two shells. Very strong from close by.',smg:'Fast, for whole groups.',pump:'Wide shots at short range.',rifle:'Fast and precise. Good at everything.',nail:'Pins zombies to the floor.',bow:'Quiet bolts that explode.',twin:'Two pistols at the same time.',magnum:'Slow, with a heavy punch.',sniper:'Goes through a whole line of zombies.',lmg:'A huge magazine. Reloads slowly.',launcher:'Explodes. Not for small rooms.',saw:'Blades that bounce off the walls.',hose:'A hard jet of water that pushes zombies back.',ember:'Fire bolts that explode.',arc:'Lightning that jumps from one to the next.',vac:'Pulls zombies in and hurts them all.',bell:'One ring pushes everything away.',rail:'Shoots through everything.'};
 function tipText(id){const[t,k,x]=id.split(':');if(t==='mat')return[STUFF[k][0],`${STUFF[k][3]}. ${WHERE[k]}`];if(t==='gun')return[GUN[k].n+(x>1?', level '+x:''),`${GUNTIP[k]||''} Damage ${GUN[k].dmg}, magazine ${GUN[k].mag}.`];if(t==='kit')return[KIT[k][0],KIT[k][4]+(NEED[k]?` Needs ${NEED[k]} power.`:'')];if(t==='perk')return[PERK[k].n,PERK[k].d[0].toUpperCase()+PERK[k].d.slice(1)+'.'];return['','']}
 {let t=0,on=false,x=0,y=0;const tip=$('tip'),off=()=>{clearTimeout(t);t=0},hide=()=>{tip.hidden=true};
   document.addEventListener('pointerdown',e=>{off();hide();on=false;const b=e.target.closest?.('[data-tip]');if(!b)return;x=e.clientX;y=e.clientY;t=setTimeout(()=>{on=true;const[h,s]=tipText(b.dataset.tip),r=b.getBoundingClientRect();tip.textContent='';el(tip,'b',h);el(tip,'span',s);tip.hidden=false;const q=tip.getBoundingClientRect();tip.style.left=clamp(r.left+r.width/2-q.width/2,10,innerWidth-q.width-10)+'px';tip.style.top=(r.top-q.height-10>8?r.top-q.height-10:Math.min(innerHeight-q.height-10,r.bottom+10))+'px'},380)},true);
   document.addEventListener('pointermove',e=>{if(t&&hyp(e.clientX-x,e.clientY-y)>12)off()},true);for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>{off();if(on)setTimeout(()=>{on=false},60)},true);document.addEventListener('click',e=>{if(on){e.stopPropagation();e.preventDefault();on=false}},true)}
+/* ---------- Stations and trains ----------
+   The underground lies in a strip of ground deepP the map (from row UY on), so walking, zombies, loot and nights work there like everywhere else. */
+const FIXCOST={scrap:6,elec:2},FARE={fuel:1},LASTTRAIN=DUSK-20,deepP=()=>!!MAP.world&&P.y>WN*T,stHere=(x,y)=>{let b=null,m=1e9;for(const s of WLD.stn)if(s.u){const q=hyp(s.at[0]-x,s.at[1]-y);if(q<m){m=q;b=s}}return b},
+  /* where something is on the map: things underground are shown at their stairs */
+  above=o=>o&&o[1]>WN*T?stHere(...o)?.up||o:o,running=s=>s.i===0||WLD.ln.includes(s.n);
+let trip=null;
+function moveTo(x,y){
+  for(const z of zs)if(!z.dead){if(z.hunter)WLD.night.left++;else WLD.pop[cellOf(z)]++}zs=[];bs=[];thrown=[];pools=[];nades=[];hunt=null;P.x=x;P.y=y;collide(P,11);cam.x=P.x;cam.y=P.y;flowKey=-1;wat=-1;wtick=0;WLD.calm=[x,y];WLD.mt=0;P.inv=Math.max(P.inv,1.5);nearWorld();
+}
+const cellOf=o=>Math.min(CNY-1,o.y/T/CS|0)*CN+Math.min(CN-1,o.x/T/CS|0);
+function gateUse(s){
+  if(trip)return null;return{t:s.out?'Go up to the street':`Go down: ${s.s.n}`,c:0,f(){const to=s.out?s.s.up:s.s.in;S.step('cement');trip={t:0,l:.9,f(){moveTo(to[0],to[1]+6);S.step('cement');saveWorld()}}}};
+}
+function haltUse(m){
+  const s=m.s;if(trip)return null;if(!running(s))return canPay(FIXCOST)?{t:'Repair the signal: '+costText(FIXCOST),c:0,f(){if(!canPay(FIXCOST))return;payMats(FIXCOST);WLD.ln.push(s.n);S.power();puff(m.x,m.y-50,'#9ff06f',16,150);noise(m.x,m.y,500);gain(50,'story');say(s.n,'The trains stop here again.',3);saveWorld()}}:{t:`The signal is broken. Repair: ${costText(FIXCOST)}`};
+  return{t:'Take a train',c:0,f(){openTrains(s)}};
+}
+let trainAt=null;
+function openTrains(s){const near=boxOn();if(state==='play')pause();if(state!=='paused')return;sackAt=near;brewing=false;bench='';trainAt=s;show('sack');$('hud').hidden=true;$('sackh').textContent=s.n;drawSack();$('sack').scrollTop=0}
+const rideTime=(a,b)=>Math.round(8+hyp(a.up[0]-b.up[0],a.up[1]-b.up[1])/T/420*30);
+function drawTrains(o){
+  const s=trainAt,late=clockOf(WLD.t)>=LASTTRAIN,l=WLD.stn.filter(q=>q!==s&&q.up&&WLD.sf.includes(q.n)),rest=WLD.stn.filter(q=>q.up&&!WLD.sf.includes(q.n)).length;
+  el(o,'p',late?'No trains in the evening or at night. The next one leaves in the morning.':'One fuel for each ride. Zombies stay behind.');
+  if(l.length)el(o,'h3','Where to?');for(const q of l){const ok=running(q),b=el(o,'button','','make'),t=el(b,'span','','what');el(t,'b',q.n);el(t,'span',!ok?'Signal broken. Repair it there first.':q.u?'Underground':'In the open');const c=el(b,'span','','cost'),e=el(c,'span','',have('fuel')>0?'':'few');if(ok){e.innerHTML=micon('fuel');el(e,'b','1')}b.disabled=!ok||late||!canPay(FARE);
+    b.onclick=()=>{if(!canPay(FARE))return;payMats(FARE);closeSack();const n=rideTime(s,q);S.train({x:P.x,y:P.y+60});trip={t:0,l:2.6,n:q.n,f(){WLD.t+=n;moveTo(q.at[0],q.at[1]+10);S.horn({x:P.x+200,y:P.y});say(q.n,'',2);saveWorld()}}}}
+  if(!l.length)el(o,'p','You do not know another station yet.');if(rest)el(o,'p',rest===1?'One more station is out there.':`${rest} more stations are out there. Look for the lit signs and for platforms.`);
+}
+function tripTick(dt){
+  for(const m of SPOTS)if((m.k==='gate'||m.k==='halt')&&!WLD.sf.includes(m.s.n)&&hyp(m.x-P.x,m.y-P.y)<430&&onScreen(m,-10)){WLD.sf.push(m.s.n);gain(25,'story');S.tick();toast('Station found: '+m.s.n)}
+  if(!trip)return;P.inv=Math.max(P.inv,.5);const h=trip.l/2,was=trip.t;trip.t+=dt;if(was<h&&trip.t>=h)trip.f();if(trip.t>=trip.l)trip=null;
+}
+function drawTrip(c){
+  if(!trip)return;const h=trip.l/2,q=clamp((1-Math.abs(trip.t-h)/h)*2.2,0,1);c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=q;c.fillStyle='#070505';c.fillRect(0,0,cv.width,cv.height);
+  if(trip.n){const u=cv.width/390,y=cv.height/2,o=clock*900*u;for(let i=-1;i<8;i++)box(c,i%3?'#ffd98a':'#a5332b',cv.width-(o+i*120*u)%(cv.width+240*u),y-18*u,52*u,24*u,4*u);c.fillStyle='#f6e7cf';c.textAlign='center';c.font=`800 ${26*u}px "Barlow Condensed","Arial Narrow",sans-serif`;c.fillText(trip.n,cv.width/2,y+50*u)}c.globalAlpha=1;
+}
+/* walls under the ground: tiles with a coloured band */
+function deepWall(c,X,Y,x,y){
+  box(c,'#8d9a8e',X,Y+9,T,35);c.fillStyle='#6f7d73';for(let r=0;r<5;r++)c.fillRect(X,Y+15+r*7,T,1);for(let n=0;n<5;n++)c.fillRect(X+n*9,Y+9,1,35);box(c,x<78?'#7a1f1c':['#47646b','#8a6a2c','#4f6f4a','#6b4a6a','#2f5f6b'][(x-78)/52|0]||'#47646b',X,Y+16,T,5);if(hash(x,y,5)<.2)oval(c,'#4b5a4a66',X+hash(x,y,6)*40,Y+36,9,8);if(hash(x,y,7)<.1){c.strokeStyle='#3f4a42';c.lineWidth=1.500;c.beginPath();c.moveTo(X+10,Y+10);c.lineTo(X+18,Y+24);c.lineTo(X+13,Y+36);c.stroke()}
+  if(hash(x,y,8)<.09){box(c,'#d8cbb0',X+12,Y+13,19,25);box(c,FAB[hash(x,y,9)*6|0],X+14,Y+15,15,13);for(let n=0;n<3;n++)box(c,'#7a6d5a',X+14,Y+30+n*2.5,15,1.2)}
+}
+const plateArt=(c,[x,y,t,red])=>{c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';const w=c.measureText(t).width+22;box(c,'#120d0c',x-w/2-2,y+12,w+4,25,4);box(c,red?'#7a1f1c':'#efe3c6',x-w/2,y+14,w,21,3);c.fillStyle=red?'#f6e7cf':'#7a1f1c';c.textAlign='center';c.fillText(t,x,y+30)};
+Object.assign(ART,{
+  stairs(c,h,w){box(c,'#1d1a19',-h,-62,w,64,2);for(let i=0;i<7;i++)box(c,shade('#8f887c',-.5+i*.08),-h+6,-60+i*8.500,w-12,8);box(c,'#d9a441',-h+6,-8,w-12,2);for(const x of[-h,h-6]){box(c,'#59626a',x,-74,6,76,2);oval(c,'#8b9698',x+3,-75,5)}box(c,'#2f5f3f',-26,-92,52,17,3);c.fillStyle='#f6e7cf';c.font='800 14px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';c.fillText('EXIT',0,-79)},
+  metro(c,h,w,p){box(c,'#4a4742',-h-3,-34,w+6,36,3);box(c,'#141110',-h+4,-28,w-8,30);for(let i=0;i<4;i++)box(c,shade('#8f887c',-.65+i*.13),-h+7,-6-i*7,w-14,6);for(const x of[-h-3,h-3]){box(c,'#2f5f6b',x,-52,6,54,2)}box(c,'#2f5f6b',-h-3,-52,w+6,5,2);for(let i=0;i<7;i++)box(c,'#2f5f6b',-h+8+i*12,-50,2.5,22);
+    c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';const q=Math.max(70,c.measureText(p.nm||'').width+20);box(c,'#2b2a2c',-3,-92,6,42);box(c,'#120d0c',-q/2-2,-94,q+4,26,5);box(c,'#7a1f1c',-q/2,-92,q,22,4);c.fillStyle='#f6e7cf';c.fillText(p.nm||'',0,-75);oval(c,'#120d0c',0,-107,14);oval(c,'#efe3c6',0,-107,12);box(c,'#7a1f1c',-7,-113,14,9,2);box(c,'#efe3c6',-5,-111,4,4);box(c,'#efe3c6',1,-111,4,4);box(c,'#7a1f1c',-6,-103,3,3);box(c,'#7a1f1c',3,-103,3,3)},
+  board(c,h,w,p){box(c,'#2b2a2c',-14,-34,5,36);box(c,'#2b2a2c',9,-34,5,36);box(c,'#1b2422',-20,-78,40,46,3);box(c,'#efe3c6',-17,-75,34,40,2);box(c,'#7a1f1c',-17,-75,34,8,2);for(let i=0;i<5;i++){box(c,'#6d6458',-13,-63+i*5.500,15,2);box(c,'#a5332b',6,-63+i*5.500,7,2)}const s=WLD.stn.find(s=>Math.abs(s.at[0]-p.x)<30&&Math.abs(s.at[1]-p.y)<80),ok=s&&running(s);box(c,'#2b2a2c',-6,-92,12,14,4);oval(c,ok?'#9ff06f':clock%1<.5?'#ff4b3a':'#5a1a16',0,-85,4)},
+  shelter(c,h,w){for(const x of[-h+4,-3,h-10])box(c,'#5a3a22',x,-66,7,68);box(c,'#7d5836',-h+6,-54,w-12,36);for(let i=0;i<7;i++)box(c,'#5f422b',-h+6+i*18,-54,2,36);box(c,'#94704a',-h+8,-20,w-16,8,2);poly(c,'#5b2f2a',-h-8,-60,-h+8,-86,h-8,-86,h+8,-60);poly(c,'#74403a',-h-8,-60,-h+8,-86,h-8,-86,h-5,-80,-h+6,-78,-h-4,-60)},
+  buffer(c){box(c,'#3a3632',-14,-10,28,10,2);box(c,'#59626a',-16,-34,6,34,2);box(c,'#59626a',10,-34,6,34,2);box(c,'#efe3c6',-20,-38,40,13,3);for(let i=0;i<4;i++)if(i%2)box(c,'#a5332b',-20+i*10,-38,10,13);oval(c,'#ff4b3a',0,-42,4)},
+  stname(c,h,w,p){for(const x of[-h+8,h-13])box(c,'#5a3a22',x,-60,5,62);box(c,'#120d0c',-h-8,-76,w+16,30,3);box(c,'#efe3c6',-h-6,-74,w+12,26,2);c.fillStyle='#7a1f1c';c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.textAlign='center';c.fillText(p.nm||'',0,-55,w+6)},
+  msign(c,h,w){const on=Math.sin(clock*1.7)*Math.sin(clock*5.300)>-.55;for(const x of[-26,20])box(c,'#4a4742',x,-190,7,192,2);box(c,'#2b1512',-66,-206,132,66,8);box(c,'#7a1f1c',-62,-202,124,58,6);c.textAlign='center';c.fillStyle=on?'#ffe2a0':'#a98a6a';c.font='800 23px "Barlow Condensed","Arial Narrow",sans-serif';c.fillText('THE LANTERN',0,-179);c.font='800 27px "Barlow Condensed","Arial Narrow",sans-serif';c.fillText('MOTEL',0,-153);box(c,'#2b1512',-50,-136,100,24,5);c.font='800 17px "Barlow Condensed","Arial Narrow",sans-serif';c.fillStyle='#5a2a26';c.fillText('NO',-32,-118);c.fillStyle=on?'#ff6b57':'#6a2a24';c.fillText('VACANCY',12,-118);poly(c,'#d9a441',-58,-206,0,-232,58,-206);oval(c,on?'#ffd36b':'#8a6a34',0,-217,7)}
+});
 /* ---------- Maps on screen ---------- */
 function drawMap(c,size,cx,cy,span){
-  if(WLD.fogOld){WLD.fogOld=false;const f=WLD.fog.getContext('2d'),m=f.createImageData(CN,CN);for(let i=0;i<CN*CN;i++)m.data.set([18,13,12,WLD.seen[i]?0:255],i*4);f.putImageData(m,0,0)}
-  const s=size/span,x=v=>(v/T-cx)*s+size/2,y=v=>(v/T-cy)*s+size/2;c.setTransform(1,0,0,1,0,0);c.fillStyle='#120d0c';c.fillRect(0,0,size,size);c.imageSmoothingEnabled=s<3;c.drawImage(WLD.img,size/2-cx*s,size/2-cy*s,WN*s,WN*s);c.imageSmoothingEnabled=true;c.drawImage(WLD.fog,size/2-cx*s,size/2-cy*s,WN*s,WN*s);
+  if(WLD.fogOld){WLD.fogOld=false;const f=WLD.fog.getContext('2d'),m=f.createImageData(CN,CNY);for(let i=0;i<NC;i++)m.data.set([18,13,12,WLD.seen[i]?0:255],i*4);f.putImageData(m,0,0)}
+  const s=size/span,x=v=>(v/T-cx)*s+size/2,y=v=>(v/T-cy)*s+size/2;c.setTransform(1,0,0,1,0,0);c.fillStyle='#120d0c';c.fillRect(0,0,size,size);c.imageSmoothingEnabled=s<3;c.drawImage(WLD.img,size/2-cx*s,size/2-cy*s,WN*s,WH*s);c.imageSmoothingEnabled=true;c.drawImage(WLD.fog,size/2-cx*s,size/2-cy*s,WN*s,WH*s);
   const mark=(o,k,r,edge,col)=>{let a=x(o[0]),b=y(o[1]);const q=hyp(a-size/2,b-size/2),m=size/2-r-5;if(edge!==undefined&&q>m){if(!edge)return;a=size/2+(a-size/2)/q*m;b=size/2+(b-size/2)/q*m}badge(c,k,a,b,r,col)};return{x,y,mark,s};
 }
 function miniMap(){
@@ -2545,11 +2660,11 @@ function miniMap(){
 function bigMap(){
   if(state==='play')pause();if(state!=='paused'||!MAP.world)return;show('wmap');const v=$('wm'),c=v.getContext('2d'),m=drawMap(c,v.width,WN/2,WN/2,WN);c.textAlign='center';c.font='800 25px "Barlow Condensed","Arial Narrow",sans-serif';c.lineWidth=7;c.strokeStyle='#120d0c';
   // names first, signs on top of them
-  const l=marksNow().map(([k,o,col])=>[k,m.x(o[0]),m.y(o[1]),col]);
+  const me_=above([P.x,P.y]),l=marksNow(1).map(([k,o,col])=>[k,above(o),col]).map(([k,o,col])=>[k,m.x(o[0]),m.y(o[1]),col]);
   for(let n=0;n<30;n++)for(const a of l)for(const b of l){const d=hyp(a[1]-b[1],a[2]-b[2]);if(a!==b&&d<37){const u=d>1?(a[1]-b[1])/d:1,v=d>1?(a[2]-b[2])/d:0,q=(37-d)/4+.1;a[1]+=u*q;a[2]+=v*q;b[1]-=u*q;b[2]-=v*q}}
-  for(const z of ZONES){if(!WLD.found.includes(z.n))continue;const w=c.measureText(z.n).width/2+8,x=clamp(m.x(z.x*T),w,v.width-w),top=m.y(z.y0*T),low=m.y((z.y0+z.h)*T);let best=0,bv=1e9;for(const y of[top-6,low+22,top-32,low+48,m.y(z.y*T)+8]){if(y<24||y>v.height-8)continue;const hit=l.filter(q=>Math.abs(q[1]-x)<w+18&&Math.abs(q[2]-y+8)<29).length;if(hit<bv){bv=hit;best=y}}c.strokeText(z.n,x,best);c.fillStyle='#fff3d0';c.fillText(z.n,x,best)}
-  for(const[k,x,y,col]of l)badge(c,k,clamp(x,20,v.width-20),clamp(y,20,v.height-20),k==='goal'?19:16,col||undefined);badge(c,'you',m.x(P.x),m.y(P.y),17);
-  const q=$('wml');q.textContent='';for(const[k,n]of[['you','You'],['goal','Goal'],['base','Base'],['start','Start'],['pack','Your things'],['supply','Supplies'],['pm','Perk machine'],['plan','Blueprint']])if(k==='you'||l.some(o=>o[0]===k)){const e=el(q,'span');e.innerHTML=markSvg(k);e.append(n)}
+  for(const z of ZONES){if(z.u||!WLD.found.includes(z.n))continue;const w=c.measureText(z.n).width/2+8,x=clamp(m.x(z.x*T),w,v.width-w),top=m.y(z.y0*T),low=m.y((z.y0+z.h)*T);let best=0,bv=1e9;for(const y of[top-6,low+22,top-32,low+48,m.y(z.y*T)+8]){if(y<24||y>v.height-8)continue;const hit=l.filter(q=>Math.abs(q[1]-x)<w+18&&Math.abs(q[2]-y+8)<29).length;if(hit<bv){bv=hit;best=y}}c.strokeText(z.n,x,best);c.fillStyle='#fff3d0';c.fillText(z.n,x,best)}
+  for(const[k,x,y,col]of l)badge(c,k,clamp(x,20,v.width-20),clamp(y,20,v.height-20),k==='goal'?19:16,col||undefined);badge(c,'you',m.x(me_[0]),m.y(me_[1]),17);
+  const q=$('wml');q.textContent='';for(const[k,n]of[['you','You'],['goal','Goal'],['base','Base'],['start','Start'],['pack','Your things'],['supply','Supplies'],['pm','Perk machine'],['plan','Blueprint'],['train','Station']])if(k==='you'||l.some(o=>o[0]===k)){const e=el(q,'span');e.innerHTML=markSvg(k);e.append(n)}
   $('wmn').textContent=`${WLD.found.length} of ${ZONES.length} places and ${secretsN()} of ${SECRET.length} secrets found`;$('hud').hidden=true;
 }
 const closeMap=()=>{show('');$('hud').hidden=false;resume()};
@@ -2568,7 +2683,7 @@ function nextStory(){
 }
 // [label, action, unavailable?]; an action that returns true closes the menu and goes back to the game
 const flip=k=>()=>{dev[k]=!dev[k]};
-const TOOLS=[['Open world'],['Show the whole map',()=>{WLD.seen.fill(1);WLD.fogOld=true;WLD.found=ZONES.map(z=>z.n)}],['Skip to dusk',()=>{WLD.t=Math.floor(WLD.t/FULL)*FULL+(clockOf(WLD.t)>=DUSK?FULL:0)+DUSK;return true}],['Skip to nightfall',()=>{WLD.t=Math.floor(WLD.t/FULL)*FULL+(clockOf(WLD.t)>=DAY-3?FULL:0)+DAY-3;WLD.night.dusk=dayOf(WLD.t);return true}],['Skip to morning',()=>{WLD.t=dayOf(WLD.t)*FULL-1;return true}],['Red night next',()=>{WLD.t=(Math.ceil(dayOf(WLD.t)/7)*7-1)*FULL+DUSK;return true}],['Next story step',()=>{WLD.tale.i=Math.min(TALE.length-1,WLD.tale.i+1);WLD.tale.said=false;WLD.tale.w=1;return true}],['Go to the story goal',()=>{const o=taleSpot();if(!o)return;for(let q=1;q<9;q++)for(const[a,b]of[[0,q],[q,0],[-q,0],[0,-q]]){const X=o[0]+a*T,Y=o[1]+b*T;if(walk(X,Y)){P.x=X;P.y=Y;cam.x=X;cam.y=Y;flowKey=-1;wat=-1;zs=[];return true}}},()=>!taleSpot()],['Show all signs on the map',()=>{for(const m of WLD.pm)m.seen=true}],['Learn every blueprint',()=>{WLD.bp=Object.keys(GUNMAT)}],['Start every perk machine',()=>{for(const m of WLD.pm)if(m.k==='pm')m.on=true}],['Fill the chest',()=>{for(const k of MK)addMat(WLD.chest.m,k,200)}],['Fill the backpack',()=>{for(const k of MK)if(spaceFor(k))addMat(WLD.bag,k,Math.min(spaceFor(k),STUFF[k][1]))}],[()=>'Go to '+ZONES[(WLD.go||0)%ZONES.length].n,()=>{const z=ZONES[(WLD.go||0)%ZONES.length];WLD.go=(WLD.go||0)+1;let best=null,m=1e9;for(let y=z.y-14;y<z.y+14;y++)for(let x=z.x-14;x<z.x+14;x++)if(grid[y*WN+x]===FLOOR&&!WLD.bid[y*WN+x]&&hyp(x-z.x,y-z.y)<m){m=hyp(x-z.x,y-z.y);best=[(x+.5)*T,(y+.5)*T]}[P.x,P.y]=best;cam.x=P.x;cam.y=P.y;zs=[];flowKey=-1;wat=-1;nearWorld();P.inv=2;return true}],['Full ammo',()=>grab('ammo')],['Cheats'],['Immortality',flip('god'),0,'god'],['Endless ammo',flip('ammo'),0,'ammo'],['One-hit kills',flip('kill'),0,'kill'],['Freeze zombies',flip('freeze'),0,'freeze'],
+const TOOLS=[['Open world'],['Show the whole map',()=>{WLD.seen.fill(1);WLD.fogOld=true;WLD.found=ZONES.map(z=>z.n);WLD.sf=WLD.stn.map(s=>s.n)}],['Skip to dusk',()=>{WLD.t=Math.floor(WLD.t/FULL)*FULL+(clockOf(WLD.t)>=DUSK?FULL:0)+DUSK;return true}],['Skip to nightfall',()=>{WLD.t=Math.floor(WLD.t/FULL)*FULL+(clockOf(WLD.t)>=DAY-3?FULL:0)+DAY-3;WLD.night.dusk=dayOf(WLD.t);return true}],['Skip to morning',()=>{WLD.t=dayOf(WLD.t)*FULL-1;return true}],['Red night next',()=>{WLD.t=(Math.ceil(dayOf(WLD.t)/7)*7-1)*FULL+DUSK;return true}],['Next story step',()=>{WLD.tale.i=Math.min(TALE.length-1,WLD.tale.i+1);WLD.tale.said=false;WLD.tale.w=1;return true}],['Go to the story goal',()=>{const o=taleSpot();if(!o)return;for(let q=1;q<9;q++)for(const[a,b]of[[0,q],[q,0],[-q,0],[0,-q]]){const X=o[0]+a*T,Y=o[1]+b*T;if(walk(X,Y)){P.x=X;P.y=Y;cam.x=X;cam.y=Y;flowKey=-1;wat=-1;zs=[];return true}}},()=>!taleSpot()],['Show all signs on the map',()=>{for(const m of WLD.pm)m.seen=true}],['Open every station',()=>{WLD.sf=WLD.stn.map(s=>s.n);WLD.ln=WLD.sf.slice()}],['Learn every blueprint',()=>{WLD.bp=Object.keys(GUNMAT)}],['Start every perk machine',()=>{for(const m of WLD.pm)if(m.k==='pm')m.on=true}],['Fill the chest',()=>{for(const k of MK)addMat(WLD.chest.m,k,200)}],['Fill the backpack',()=>{for(const k of MK)if(spaceFor(k))addMat(WLD.bag,k,Math.min(spaceFor(k),STUFF[k][1]))}],[()=>'Go to '+ZONES[(WLD.go||0)%ZONES.length].n,()=>{const z=ZONES[(WLD.go||0)%ZONES.length];WLD.go=(WLD.go||0)+1;let best=null,m=1e9;for(let y=z.y-14;y<z.y+14;y++)for(let x=z.x-14;x<z.x+14;x++)if(grid[y*WN+x]===FLOOR&&!WLD.bid[y*WN+x]&&hyp(x-z.x,y-z.y)<m){m=hyp(x-z.x,y-z.y);best=[(x+.5)*T,(y+.5)*T]}[P.x,P.y]=best;cam.x=P.x;cam.y=P.y;zs=[];flowKey=-1;wat=-1;nearWorld();P.inv=2;return true}],['Full ammo',()=>grab('ammo')],['Cheats'],['Immortality',flip('god'),0,'god'],['Endless ammo',flip('ammo'),0,'ammo'],['One-hit kills',flip('kill'),0,'kill'],['Freeze zombies',flip('freeze'),0,'freeze'],
   ['Points'],['+1,000',()=>{points+=1000}],['+10,000',()=>{points+=10000}],
   ['Rounds'],['Skip this round',()=>{goRound(round+1);return true},()=>final],['Skip 5 rounds',()=>{goRound(round+5);return true},()=>final],['Next boss round',()=>{goRound((round/10|0)*10+10);return true},()=>final],['Back to round 1',()=>{goRound(1);return true},()=>final],
   ...Object.keys(SPECIAL).map(k=>[SPECIAL[k][0]+' round',()=>{forceSpecial=k;goRound(round);return true},()=>final]),
@@ -2815,7 +2930,7 @@ function findUse(){
   for(const s of SPOTS.filter(s=>first(s)).sort((a,b)=>far(a)-far(b))){if(fix?.hold&&(isNight()||fix.d<far(s)))return fix;if(tech&&tech.d<far(s))return tech; // at night a broken wall comes first
     if(first(bx,72)&&far(bx)<far(s))break; // whatever is nearest counts, the crate too
     if(s.k==='perk'){const k=PERK[s.p];if(has(s.p))continue;if(!power&&s.p!=='revive')return{t:k.n+' needs power'};return{t:`${k.n}: ${k.d}`,c:perkCost(k),f(){P.perks.push(s.p);quest.bought=true;note('perk');setMax();if(s.p==='tough')P.hp=P.max;S.drink()}}}
-    if(s.k==='stash'){const u=stashUse(s);if(u)return u;continue}if(s.k==='supply'&&WLD.supply)return supplyUse();if(s.k==='pm'){const u=machineUse(s);if(u)return u;continue}if(s.k==='desk'||s.k==='log'){const u=findUse2(s);if(u)return u;continue}if(s.k==='plan'||s.k==='sec'){const u=placeUse(s);if(u)return u;continue}if(s.k==='chest')return{t:'Open the chest',c:0,f(){openSack(true)}};if(s.k==='gate')return{t:s.n+': opens in a later update'};
+    if(s.k==='stash'){const u=stashUse(s);if(u)return u;continue}if(s.k==='supply'&&WLD.supply)return supplyUse();if(s.k==='pm'){const u=machineUse(s);if(u)return u;continue}if(s.k==='desk'||s.k==='log'){const u=findUse2(s);if(u)return u;continue}if(s.k==='plan'||s.k==='sec'){const u=placeUse(s);if(u)return u;continue}if(s.k==='chest')return{t:'Open the chest',c:0,f(){openSack(true)}};if(s.k==='gate'){const u=gateUse(s);if(u)return u;continue}if(s.k==='halt'){const u=haltUse(s);if(u)return u;continue}
     if(s.k==='trap')return trapUse(s.i);if(s.k==='bench')return benchUse();
     if(s.k==='wall'){const w=P.guns.find(w=>w.k===s.gun);if(w){if(w.res>=resOf(w))return{t:'Ammo full'};return{t:'Ammo for '+GUN[s.gun].n,c:w.up?4500:s.cost/2,f(){w.res=resOf(w)}}}return{t:'Buy '+GUN[s.gun].n,c:s.cost,f(){giveGun(s.gun)}}}
     if(s.k==='power'&&!power)return{t:'Turn on the power',c:0,f(){power=true;S.power();shake=8;say('Power is on','The perk machines now work.',3);if(onLast()&&!quest.st)quest.st=1;openGate()}};
@@ -3137,7 +3252,7 @@ function draw(){
   if(phone.ring>0&&state==='play'){c.strokeStyle='#ffb84d';c.lineWidth=3;for(let i=0;i<2;i++){const q=(clock*1.5+i/2)%1;c.globalAlpha=1-q;c.beginPath();c.arc(PHONE.x,PHONE.y-32,14+q*24,-2.4,-.7);c.stroke()}c.globalAlpha=1;
     if(hyp(PHONE.x-P.x,PHONE.y-P.y)>150){const a=Math.atan2(PHONE.y-P.y,PHONE.x-P.x);c.save();c.translate(P.x+Math.cos(a)*62,P.y-24+Math.sin(a)*62);c.rotate(a);c.fillStyle='#ffb84d';c.beginPath();c.moveTo(12,0);c.lineTo(-6,-9);c.lineTo(-1,0);c.lineTo(-6,9);c.fill();c.restore()}}
   // screen space: hurt edges, reload ring, thumb sticks
-  if(state==='menu')return;
+  if(state==='menu')return;if(MAP.world)drawTrip(c);if(trip)return;
   if(P.rl>0&&P.down<=0){c.strokeStyle='#00000088';c.lineWidth=5;c.beginPath();c.arc(P.x,P.y-74,9,0,TAU);c.stroke();c.strokeStyle=INK;c.lineWidth=4;c.beginPath();c.arc(P.x,P.y-74,9,-Math.PI/2,-Math.PI/2+TAU*(1-P.rl/P.rlM));c.stroke()}
   c.setTransform(dpr,0,0,dpr,0,0);const h=1-P.hp/P.max;if(h>.02){const m=Math.max(vw,vh),q=c.createRadialGradient(vw/2,vh/2,m*(.42-h*.16),vw/2,vh/2,m*.62);q.addColorStop(0,'#8c0f0f00');q.addColorStop(1,'#8c0f0f');c.globalAlpha=Math.min(1,h*1.1);c.fillStyle=q;c.fillRect(0,0,vw,vh);c.globalAlpha=1}
   if(state==='over')return;edgeArrows(c);
@@ -3154,7 +3269,7 @@ function frame(now){
 resize();menu();requestAnimationFrame(frame);
 // chalk and signs use web fonts, so repaint once they arrive
 document.fonts?.load('20px "Rubik Dirt"').then(()=>{if(state==='menu')paintGround()}).catch(()=>{});
-window.deadVacancy={get W(){return WLD},WN,RIM,grown,CORE,PLANAT,SECRET,placeUse,takeGun,cleanGun,marksNow,secretsN,ZONES,startWorld,worldTick,houseAt,zoneAt,worldDeath,saveWorld,genWorld,stashUse,chunkPics,pack,openSack,slotsOf,chestSpot,searched,view:()=>[cam.x,cam.y,scale],hurtZ,nightTick,darkness,setPiece,dropPiece,GUNMAT,BENCH,learn,knows,openBench,get plans(){return plans},TALE,theM,taleTick,taleSpot,openBrew,get tips(){return tips},baseTick,rollLoot,watts,genUse,get cat(){return kitC},tapTile,startBuild,endBuild,noPlace,KIT,bash,get kit(){return{kitK,kitSel,kitNote,bcam}},set kitK(v){kitK=v},dayOf,isNight,bigNight,waveSize,note,CHAL,hideParts,benchUse,giveToy,throwNade,songBar,SONGS,makeNote,notes,get bossNeed(){return[...missing('manager'),...missing('train')]},need_,cleanMeta,drawChals,get gear(){return{radio,fires,turrets,build,ch}},findUse,hurtP,ending,setMax,pt,doorCost,trapUse,hud,shortGoal,goRound,collide,solid,update,spawn,pool,kind,gunShape,mk,spawnWalker,startLine,enterCar,noise,MAPS,loadMap,TRK,checkTickets,trainTick,start,get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,fresh,meta,tally,maxNades:maxNades(),lvl:lvl(),free:free(),dev,cheat,best,quest,phone,call,PHONE,bellAt,restT,fuses,waves,setup,aim,bs,thrown,pools,train,check,traps,special,MAP,ends2,walkDue,LAST:{CAB,MOTOR,SUIT,FUSES,RAIL,BRAKE,SEAT},PROPS,ROOMS,LAMPS,grid,GW,OFF}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round;if('special'in o)forceSpecial=o.special},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf,giveGun,sfx,S,SFX,bank,get song(){return song_},get ac(){return ac},newGun,need,MNEED,GIFT,magOf,resOf,crateCost,PERK,GUN,UNLOCKS,proc,stun,owned,crateGuns,blast,pay}; // for automated tests
+window.deadVacancy={get W(){return WLD},get trip(){return trip},UZ,deepP,above,gateUse,haltUse,openTrains,moveTo,running,WH,WN,RIM,grown,CORE,PLANAT,SECRET,placeUse,takeGun,cleanGun,marksNow,secretsN,ZONES,startWorld,worldTick,houseAt,zoneAt,worldDeath,saveWorld,genWorld,stashUse,chunkPics,pack,openSack,slotsOf,chestSpot,searched,view:()=>[cam.x,cam.y,scale],hurtZ,nightTick,darkness,setPiece,dropPiece,GUNMAT,BENCH,learn,knows,openBench,get plans(){return plans},TALE,theM,taleTick,taleSpot,openBrew,get tips(){return tips},baseTick,rollLoot,watts,genUse,get cat(){return kitC},tapTile,startBuild,endBuild,noPlace,KIT,bash,get kit(){return{kitK,kitSel,kitNote,bcam}},set kitK(v){kitK=v},dayOf,isNight,bigNight,waveSize,note,CHAL,hideParts,benchUse,giveToy,throwNade,songBar,SONGS,makeNote,notes,get bossNeed(){return[...missing('manager'),...missing('train')]},need_,cleanMeta,drawChals,get gear(){return{radio,fires,turrets,build,ch}},findUse,hurtP,ending,setMax,pt,doorCost,trapUse,hud,shortGoal,goRound,collide,solid,update,spawn,pool,kind,gunShape,mk,spawnWalker,startLine,enterCar,noise,MAPS,loadMap,TRK,checkTickets,trainTick,start,get s(){return{state,P,zs,round,left,points,kills,open,power,near,crate,drops,mvS,useHeld,WINS,DOORS,SPOTS,BOX,egg,DOLLS,GATE,EXIT,HOMES,LECT,ABOOK,final,defend,vents,ends,hard,fresh,meta,tally,maxNades:maxNades(),lvl:lvl(),free:free(),dev,cheat,best,quest,phone,call,PHONE,bellAt,restT,fuses,waves,setup,aim,bs,thrown,pools,train,check,traps,special,MAP,ends2,walkDue,LAST:{CAB,MOTOR,SUIT,FUSES,RAIL,BRAKE,SEAT},PROPS,ROOMS,LAMPS,grid,GW,OFF}},set(o){if('points'in o)points=o.points;if('left'in o)left=o.left;if('round'in o)round=o.round;if('special'in o)forceSpecial=o.special},hurtZ,hurtP,useDown,flowAt,grab,zHp,spawnBoss,lockDoor,shuffleSetup,deal,buildGrid,HIDE,roomOf,giveGun,sfx,S,SFX,bank,get song(){return song_},get ac(){return ac},newGun,need,MNEED,GIFT,magOf,resOf,crateCost,PERK,GUN,UNLOCKS,proc,stun,owned,crateGuns,blast,pay}; // for automated tests
 // offline support when hosted on its own site; ignored inside embedded viewers
 if('serviceWorker'in navigator&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
